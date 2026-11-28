@@ -29,6 +29,7 @@ final class AppIcons extends Drawable {
         case "dislike":c.rotate(180,12,12);path(c,8,10,12,3,14,3,14,9,20,9,21,12,18,21,8,21,8,10);path(c,3,10,6,10,6,21,3,21,3,10);break;
         case "check":path(c,5,12,10,17,20,6);break;
         case "refresh":c.drawArc(4,4,20,20,40,285,false,p);path(c,17,3,20,6,16,7);break;
+        case "bell":path(c,5,17,7,14,7,8,9,5,15,5,17,8,17,14,19,17,5,17);c.drawArc(10,18,14,21,0,180,false,p);break;
         case "comment":path(c,4,4,20,4,20,17,9,17,4,21,4,4);c.drawLine(8,9,16,9,p);c.drawLine(8,13,14,13,p);break;
         case "link":c.save();c.rotate(-40,12,12);c.drawRoundRect(2,8,13,16,4,4,p);c.drawRoundRect(11,8,22,16,4,4,p);c.restore();break;
         case "chevron":path(c,9,6,15,12,9,18);break;

@@ -64,6 +64,7 @@ public final class YoutubeRepository {
     private synchronized Continuation continuation(String key) throws ApiException {
         Continuation c=pages.get(key);if(c==null)throw new ApiException("This page expired. Refresh the list.");return c;
     }
+    public String resolveChannelId(String url)throws Exception{initialize();String id=UploadFeed.uc(url);if(!id.isEmpty())return id;ChannelInfo info=ChannelInfo.getInfo(ServiceList.YouTube,url);String resolved=info.getId();if(resolved!=null&&resolved.matches("UC[A-Za-z0-9_-]{22}"))return resolved;resolved=UploadFeed.uc(info.getUrl());if(resolved.isEmpty())throw new ApiException("Channel identifier unavailable");return resolved;}
     public Page popular(String token)throws Exception{return popular("music",token,false);}
     public Page popular(String chart,String token,boolean refresh)throws Exception {
         initialize();String category=HomePolicy.chart(chart),language=prefs.text("language","en"),region=prefs.text("region","US");String key=category+":"+language+":"+region;

@@ -24,7 +24,7 @@ abstract class BaseActivity extends Activity {
     String tx(String source){return I18n.text(this,source);}
     protected void onImportStatusChanged(){}
     protected void onImportsChanged(){}
-    @Override protected void onResume(){super.onResume();if(appliedLanguage!=null&&!appliedLanguage.equals(AppLanguage.effective(this))){recreate();return;}if(app.imports!=null){seenImportVersion=app.imports.version();app.imports.listen(importListener);}}
+    @Override protected void onResume(){super.onResume();if(appliedLanguage!=null&&!appliedLanguage.equals(AppLanguage.effective(this))){recreate();return;}if(app.updates!=null)app.updates.configure();if(app.imports!=null){seenImportVersion=app.imports.version();app.imports.listen(importListener);}}
     @Override protected void onPause(){if(app.imports!=null)app.imports.unlisten(importListener);super.onPause();}
     @Override protected void onCreate(Bundle state) {
         appliedLanguage=AppLanguage.effective(this);app=(SimpleToobApp)getApplication(); ui=new Ui(this,app.prefs);

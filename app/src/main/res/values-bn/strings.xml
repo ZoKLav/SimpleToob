@@ -19,7 +19,7 @@
     <string name="ui_60_minutes_ee8eb1" formatted="false">"৬০ মিনিট"</string>
     <string name="ui_6_hours_1e35c2" formatted="false">"৬ ঘণ্টা"</string>
     <string name="ui_a_session_is_saved_but_its_account_identity_need_6ba223" formatted="false">"একটি সেশন সংরক্ষিত আছে, তবে অ্যাকাউন্টের পরিচয় যাচাই করতে হবে।"</string>
-    <string name="ui_about_simpletoob_0_6_1_9ffa77" formatted="false">"SimpleToob 0.8.1 সম্পর্কে"</string>
+    <string name="ui_about_simpletoob_0_6_1_9ffa77" formatted="false">"SimpleToob সম্পর্কে"</string>
     <string name="ui_accent_1_s_6d6c3e">"অ্যাকসেন্ট %1$s"</string>
     <string name="ui_accent_color_e49578" formatted="false">"অ্যাকসেন্ট রং"</string>
     <string name="ui_account_imports_25ea2a" formatted="false">"অ্যাকাউন্ট থেকে আমদানি"</string>
@@ -668,4 +668,84 @@
     <string name="ui_feature_9c52974e39a1" formatted="false">"SponsorBlock দিয়ে স্পনসর অংশ এড়ান। ভিডিও হ্যাশের প্রথম চার অক্ষর পাঠায়; অ্যাকাউন্ট কুকি বা দেখার প্রতিবেদন নয়। শুরুতে বন্ধ।"</string>
     <string name="ui_feature_2c90b5aea5b8" formatted="false">"সাইন ইন ছাড়া প্রায় প্রতি ঘণ্টায় প্রকাশ্য ভিডিও দেখুন। প্রথম পরীক্ষায় বিজ্ঞপ্তি আসে না। প্রতিবার সর্বোচ্চ দশ চ্যানেল; Android দেরি করতে পারে। শুধু সক্রিয় প্রোফাইল।"</string>
     <string name="ui_feature_d04924bde60e" formatted="false">"ডাউনলোড ব্যর্থ। আবার শুরু করে চেষ্টা করুন; অনুপলব্ধ ফরম্যাটে নতুন ডাউনলোড লাগতে পারে।"</string>
+    <string name="ui_account_notifications_d3f123" formatted="false">"অ্যাকাউন্টের বিজ্ঞপ্তি"</string>
+    <string name="ui_android_notification_settings_b9e037" formatted="false">"Android বিজ্ঞপ্তির সেটিংস"</string>
+    <string name="ui_android_notifications_are_blocked_enable_permiss_277aab" formatted="false">"Android বিজ্ঞপ্তি বন্ধ আছে। সতর্কতা পেতে Android সেটিংসে অনুমতি দিন।"</string>
+    <string name="ui_browse_your_uploads_and_listen_with_the_native_p_85c8dc" formatted="false">"নিজের আপলোড দেখুন এবং অ্যাপের প্লেয়ারে শুনুন"</string>
+    <string name="ui_check_interval_a55ccc" formatted="false">"পরীক্ষার ব্যবধান"</string>
+    <string name="ui_check_interval_1_s_minutes_c48ed5">"পরীক্ষার ব্যবধান: %1$s মিনিট"</string>
+    <string name="ui_check_now_2ce5dd" formatted="false">"এখন পরীক্ষা করুন"</string>
+    <string name="ui_check_public_subscription_feeds_first_checks_est_6afba1" formatted="false">"পটভূমিতে সাবস্ক্রাইব করা চ্যানেলের পৃষ্ঠা পড়ে। অ্যাকাউন্ট লাগে না; প্রথম সফল পরীক্ষায় বিজ্ঞপ্তি ছাড়াই প্রাথমিক রেকর্ড তৈরি হয়।"</string>
+    <string name="ui_checked_1_s_of_2_s_subscriptions_3_s_failed_70f351">"%2$sটি সদস্যতার মধ্যে %1$sটি পরীক্ষা হয়েছে · %3$sটি ব্যর্থ"</string>
+    <string name="ui_checking_account_notifications_33fe9f" formatted="false">"অ্যাকাউন্টের বিজ্ঞপ্তি পরীক্ষা করা হচ্ছে…"</string>
+    <string name="ui_checking_the_selected_account_09d96d" formatted="false">"নির্বাচিত অ্যাকাউন্ট পরীক্ষা করা হচ্ছে…"</string>
+    <string name="ui_checking_updates_dbb9d5" formatted="false">"আপডেট পরীক্ষা করা হচ্ছে…"</string>
+    <string name="ui_checks_are_approximate_not_instant_push_up_to_64_c90e66" formatted="false">"সব সাবস্ক্রাইব করা চ্যানেল পরীক্ষা হয়, একসঙ্গে সর্বোচ্চ দুটি পৃষ্ঠার অনুরোধ পাঠিয়ে। Android কাজ থামালে সম্পূর্ণ ফলাফল সংরক্ষিত থাকে। Android বা সংযোগের কারণে পটভূমির বিজ্ঞপ্তিতে দেরি হতে পারে।"</string>
+    <string name="ui_clear_sign_in_web_data_08a1a1" formatted="false">"সাইন-ইনের ওয়েব ডেটা মুছুন"</string>
+    <string name="ui_clear_website_cookies_and_storage_only_your_save_4b9580" formatted="false">"শুধু ওয়েবসাইটের কুকি ও স্টোরেজ মুছুন। অ্যাপে সংরক্ষিত অ্যাকাউন্ট ও স্থানীয় সংগ্রহ থাকবে।"</string>
+    <string name="ui_comment_and_account_notifications_1c2fab" formatted="false">"মন্তব্য ও অ্যাকাউন্টের বিজ্ঞপ্তি"</string>
+    <string name="ui_comments_replies_and_notification_checks_131ac0" formatted="false">"মন্তব্য, উত্তর ও বিজ্ঞপ্তি পরীক্ষা"</string>
+    <string name="ui_comments_replies_and_other_account_alerts_8abdb3" formatted="false">"মন্তব্য, উত্তর ও অ্যাকাউন্টের অন্যান্য সতর্কতা"</string>
+    <string name="ui_comments_replies_and_other_account_alerts_from_y_f4aa8d" formatted="false">"YouTube-এর মন্তব্য, উত্তর ও অন্যান্য সতর্কতা। এখানে খুললে YouTube-এ পঠিত হিসেবে চিহ্নিত হয় না।"</string>
+    <string name="ui_enter_a_youtube_channel_link_3c2cf7" formatted="false">"একটি YouTube চ্যানেলের লিঙ্ক দিন।"</string>
+    <string name="ui_finding_your_channel_4df6a6" formatted="false">"আপনার চ্যানেল খোঁজা হচ্ছে…"</string>
+    <string name="ui_finish_sign_in_d788fa" formatted="false">"সাইন-ইন শেষ করুন"</string>
+    <string name="ui_restart_account_window_b1728b" formatted="false">"অ্যাকাউন্টের উইন্ডো পুনরায় খুলুন"</string>
+    <string name="ui_last_attempt_82aee1" formatted="false">"শেষ চেষ্টা"</string>
+    <string name="ui_loading_saved_notifications_927742" formatted="false">"সংরক্ষিত বিজ্ঞপ্তি লোড হচ্ছে…"</string>
+    <string name="ui_my_channel_81c315" formatted="false">"আমার চ্যানেল"</string>
+    <string name="ui_new_upload_notifications_fd8483" formatted="false">"নতুন আপলোডের বিজ্ঞপ্তি"</string>
+    <string name="ui_newest_known_upload_first_channels_without_cache_16f5f0" formatted="false">"জানা সর্বশেষ আপলোড আগে দেখাবে। ক্যাশে তারিখ না থাকা চ্যানেল নিচে থাকবে।"</string>
+    <string name="ui_no_account_notifications_returned_36ac88" formatted="false">"অ্যাকাউন্টের কোনো বিজ্ঞপ্তি পাওয়া যায়নি।"</string>
+    <string name="ui_notification_settings_f512a1" formatted="false">"বিজ্ঞপ্তির সেটিংস"</string>
+    <string name="ui_notifications_753a22" formatted="false">"বিজ্ঞপ্তি"</string>
+    <string name="ui_notifications_and_updates_24731f" formatted="false">"বিজ্ঞপ্তি ও আপডেট"</string>
+    <string name="ui_open_notification_inbox_a4e5e9" formatted="false">"বিজ্ঞপ্তির ইনবক্স খুলুন"</string>
+    <string name="ui_recent_account_notifications_66b77a" formatted="false">"অ্যাকাউন্টের সাম্প্রতিক বিজ্ঞপ্তি"</string>
+    <string name="ui_requires_sign_in_includes_replies_comments_and_o_723d24" formatted="false">"সাইন-ইন দরকার। YouTube-এর দেওয়া উত্তর, মন্তব্য ও অন্যান্য সতর্কতা দেখায়।"</string>
+    <string name="ui_set_channel_link_d4f35e" formatted="false">"চ্যানেলের লিঙ্ক সেট করুন"</string>
+    <string name="ui_sign_in_to_view_account_notifications_f9838b" formatted="false">"অ্যাকাউন্টের বিজ্ঞপ্তি দেখতে সাইন-ইন করুন।"</string>
+    <string name="ui_sort_subscriptions_by_latest_upload_8f6043" formatted="false">"সর্বশেষ আপলোড অনুযায়ী সদস্যতা সাজান"</string>
+    <string name="ui_switch_to_the_original_profile_and_account_to_op_f5f047" formatted="false">"এই বিজ্ঞপ্তি খুলতে আগের প্রোফাইল ও অ্যাকাউন্টে ফিরুন।"</string>
+    <string name="ui_this_notification_has_no_supported_video_or_chan_763761" formatted="false">"এই বিজ্ঞপ্তিতে সমর্থিত ভিডিও বা চ্যানেলের লিঙ্ক নেই।"</string>
+    <string name="ui_upload_alerts_work_without_an_account_account_al_26f593" formatted="false">"আপলোডের সতর্কতা অ্যাকাউন্ট ছাড়াই কাজ করে। অ্যাকাউন্টের সতর্কতায় YouTube ইনবক্সের মন্তব্য ও উত্তর থাকে।"</string>
+    <string name="ui_version_2da600" formatted="false">"সংস্করণ"</string>
+    <string name="ui_youtube_notifications_8193c1" formatted="false">"YouTube বিজ্ঞপ্তি"</string>
+    <string name="ui_no_checks_completed_yet_7b3e4c" formatted="false">"এখনও কোনো পরীক্ষা শেষ হয়নি।"</string>
+    <string name="ui_account_notifications_checked_2b3ec7" formatted="false">"অ্যাকাউন্টের বিজ্ঞপ্তি পরীক্ষা হয়েছে।"</string>
+    <string name="ui_some_update_checks_failed_previous_data_was_kept_bf6fa8" formatted="false">"কিছু আপডেট পরীক্ষা ব্যর্থ হয়েছে। আগের তথ্য রাখা হয়েছে।"</string>
+    <string name="ui_couldn_t_check_updates_previous_data_was_kept_d59025" formatted="false">"আপডেট পরীক্ষা করা যায়নি। আগের তথ্য রাখা হয়েছে।"</string>
+    <string name="ui_update_workers_are_busy_try_again_shortly_b41474" formatted="false">"আপডেটের কাজ ব্যস্ত আছে। একটু পরে চেষ্টা করুন।"</string>
+    <string name="ui_a_notification_channel_is_blocked_in_android_set_2fd922" formatted="false">"Android সেটিংসে একটি বিজ্ঞপ্তির চ্যানেল বন্ধ আছে।"</string>
+    <string name="ui_account_alerts_need_sign_in_upload_alerts_work_w_7fea82" formatted="false">"অ্যাকাউন্টের সতর্কতার জন্য সাইন-ইন দরকার। আপলোডের সতর্কতা অ্যাকাউন্ট ছাড়াই চলে।"</string>
+    <string name="ui_upload_notification_settings_a3a421" formatted="false">"আপলোডের বিজ্ঞপ্তির সেটিংস"</string>
+    <string name="ui_youtube_did_not_return_a_channel_link_for_this_a_8c012d" formatted="false">"YouTube এই অ্যাকাউন্টের চ্যানেলের লিঙ্ক দেয়নি।"</string>
+    <string name="ui_youtube_returned_an_unsupported_notification_inb_076ae4" formatted="false">"YouTube অসমর্থিত বিজ্ঞপ্তির ইনবক্স ফিরিয়েছে। সংরক্ষিত ইনবক্স রাখা হয়েছে।"</string>
+    <string name="ui_your_public_channel_works_without_signing_in_609e59" formatted="false">"আপনার প্রকাশ্য চ্যানেল। সাইন-ইন ছাড়াই চলে।"</string>
+    <string name="ui_my_channel_link_c698a5" formatted="false">"আমার চ্যানেলের লিঙ্ক"</string>
+    <string name="ui_not_set_93039e" formatted="false">"সেট করা নেই"</string>
+    <string name="ui_24_hours_cb4780" formatted="false">"২৪ ঘণ্টা"</string>
+    <string name="ui_the_default_is_every_6_hours_check_now_checks_the_full__c4d558" formatted="false">"ডিফল্ট ব্যবধান ৬ ঘণ্টা। এখন পরীক্ষা করুন সঙ্গে সঙ্গে পুরো তালিকা পরীক্ষা করে।"</string>
+    <string name="ui_checking_1_s_of_2_s_subscriptions_3_s_failed_281adc">"%2$sটি সাবস্ক্রিপশনের মধ্যে %1$sটি পরীক্ষা হচ্ছে · %3$sটি ব্যর্থ"</string>
+    <string name="ui_channel_check_failed_49a1c2" formatted="false">"চ্যানেল পরীক্ষা ব্যর্থ"</string>
+    <string name="ui_recently_failed_channel_pages_will_be_retried_check_now_576c7a" formatted="false">"সম্প্রতি ব্যর্থ চ্যানেল পৃষ্ঠাগুলো আবার পরীক্ষা করা হবে। এখন পরীক্ষা করুন সঙ্গে সঙ্গে আবার চেষ্টা করে।"</string>
+    <string name="ui_check_paused_completed_channels_were_saved_remaining_ch_adbcb6" formatted="false">"পরীক্ষা থেমেছে। সম্পূর্ণ চ্যানেলগুলো সংরক্ষিত; পরের পরীক্ষায় বাকি চ্যানেলগুলো চলবে।"</string>
+    <string name="ui_account_notifications_could_not_be_checked_public_subsc_4e4a00" formatted="false">"অ্যাকাউন্টের বিজ্ঞপ্তি পরীক্ষা করা যায়নি। প্রকাশ্য সাবস্ক্রিপশনে সাইন ইন লাগে না।"</string>
+    <string name="ui_the_channel_upload_data_could_not_be_read_77e5ac" formatted="false">"চ্যানেলের আপলোডের তথ্য পড়া যায়নি।"</string>
+    <string name="ui_invalid_youtube_page_address_73cc8b" formatted="false">"YouTube পৃষ্ঠার ঠিকানা সঠিক নয়।"</string>
+    <string name="ui_youtube_redirected_the_channel_page_too_many_times_c5fb9c" formatted="false">"YouTube চ্যানেল পৃষ্ঠাটি অতিরিক্ত বার পুনর্নির্দেশ করেছে।"</string>
+    <string name="ui_youtube_returned_a_consent_or_verification_page_f71966" formatted="false">"YouTube সম্মতি বা যাচাইয়ের পৃষ্ঠা ফিরিয়েছে।"</string>
+    <string name="ui_youtube_is_limiting_requests_try_again_later_a9f6a8" formatted="false">"YouTube অনুরোধ সীমিত করছে। পরে আবার চেষ্টা করুন।"</string>
+    <string name="ui_youtube_blocked_this_page_request_32bf77" formatted="false">"YouTube এই পৃষ্ঠার অনুরোধ বন্ধ করেছে।"</string>
+    <string name="ui_this_channel_or_video_page_is_unavailable_162a50" formatted="false">"এই চ্যানেল বা ভিডিও পৃষ্ঠা উপলভ্য নয়।"</string>
+    <string name="ui_youtube_returned_an_unsuccessful_page_response_272bcb" formatted="false">"YouTube পৃষ্ঠার অনুরোধ সফল হয়নি।"</string>
+    <string name="ui_youtube_returned_a_page_that_was_too_large_3f69f8" formatted="false">"YouTube অতিরিক্ত বড় পৃষ্ঠা ফিরিয়েছে।"</string>
+    <string name="ui_the_channel_page_request_timed_out_270496" formatted="false">"চ্যানেল পৃষ্ঠার অনুরোধের সময় শেষ হয়েছে।"</string>
+    <string name="ui_the_channel_page_could_not_be_loaded_check_the_connecti_2511e4" formatted="false">"চ্যানেল পৃষ্ঠা লোড হয়নি। সংযোগ পরীক্ষা করুন।"</string>
+    <string name="ui_youtube_returned_a_consent_verification_or_unsupported__7d713f" formatted="false">"YouTube সম্মতি, যাচাই বা অসমর্থিত চ্যানেল পৃষ্ঠা ফিরিয়েছে।"</string>
+    <string name="ui_the_channel_page_did_not_identify_its_channel_055068" formatted="false">"চ্যানেল পৃষ্ঠায় চ্যানেলের পরিচয় পাওয়া যায়নি।"</string>
+    <string name="ui_youtube_returned_a_different_channel_page_4714ad" formatted="false">"YouTube অন্য চ্যানেলের পৃষ্ঠা ফিরিয়েছে।"</string>
+    <string name="ui_youtube_did_not_open_the_channel_s_videos_tab_1ba2f9" formatted="false">"YouTube চ্যানেলের ভিডিও ট্যাব খোলেনি।"</string>
+    <string name="ui_youtube_did_not_return_newest_uploads_first_7b8549" formatted="false">"YouTube নতুন আপলোডগুলো আগে ফেরায়নি।"</string>
+    <string name="ui_the_channel_upload_layout_was_not_recognized_82ab91" formatted="false">"চ্যানেলের আপলোডের বিন্যাস চেনা যায়নি।"</string>
 </resources>

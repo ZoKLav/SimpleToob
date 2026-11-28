@@ -19,7 +19,7 @@
     <string name="ui_60_minutes_ee8eb1" formatted="false">"60 minutes"</string>
     <string name="ui_6_hours_1e35c2" formatted="false">"6 hours"</string>
     <string name="ui_a_session_is_saved_but_its_account_identity_need_6ba223" formatted="false">"A session is saved, but its account identity needs verification."</string>
-    <string name="ui_about_simpletoob_0_6_1_9ffa77" formatted="false">"About SimpleToob 0.8.1"</string>
+    <string name="ui_about_simpletoob_0_6_1_9ffa77" formatted="false">"About SimpleToob"</string>
     <string name="ui_accent_1_s_6d6c3e">"Accent %1$s"</string>
     <string name="ui_accent_color_e49578" formatted="false">"Accent color"</string>
     <string name="ui_account_imports_25ea2a" formatted="false">"Account imports"</string>
@@ -668,4 +668,84 @@
     <string name="ui_feature_9c52974e39a1" formatted="false">"Skip sponsor segments using SponsorBlock. Sends a four-character video hash prefix; no account cookies or viewing reports. Off by default."</string>
     <string name="ui_feature_2c90b5aea5b8" formatted="false">"Check public uploads about hourly, without signing in. First checks establish a quiet baseline. Up to ten channels are checked per run; Android may delay checks. Uses the active profile only."</string>
     <string name="ui_feature_d04924bde60e" formatted="false">"Download failed. Resume to retry; unavailable formats may need a new download."</string>
+    <string name="ui_account_notifications_d3f123" formatted="false">"Account notifications"</string>
+    <string name="ui_android_notification_settings_b9e037" formatted="false">"Android notification settings"</string>
+    <string name="ui_android_notifications_are_blocked_enable_permiss_277aab" formatted="false">"Android notifications are blocked. Enable permission in Android settings to receive alerts."</string>
+    <string name="ui_browse_your_uploads_and_listen_with_the_native_p_85c8dc" formatted="false">"Browse your uploads and listen with the native player"</string>
+    <string name="ui_check_interval_a55ccc" formatted="false">"Check interval"</string>
+    <string name="ui_check_interval_1_s_minutes_c48ed5">"Check interval: %1$s minutes"</string>
+    <string name="ui_check_now_2ce5dd" formatted="false">"Check now"</string>
+    <string name="ui_check_public_subscription_feeds_first_checks_est_6afba1" formatted="false">"Read subscription channel pages in the background. No account is needed; the first successful check establishes a quiet baseline."</string>
+    <string name="ui_checked_1_s_of_2_s_subscriptions_3_s_failed_70f351">"Checked %1$s of %2$s subscriptions · %3$s failed"</string>
+    <string name="ui_checking_account_notifications_33fe9f" formatted="false">"Checking account notifications…"</string>
+    <string name="ui_checking_the_selected_account_09d96d" formatted="false">"Checking the selected account…"</string>
+    <string name="ui_checking_updates_dbb9d5" formatted="false">"Checking updates…"</string>
+    <string name="ui_checks_are_approximate_not_instant_push_up_to_64_c90e66" formatted="false">"All subscription channels are checked with at most two page requests at a time. Completed results are saved if Android pauses the job. Background delivery can be delayed by Android or the connection."</string>
+    <string name="ui_clear_sign_in_web_data_08a1a1" formatted="false">"Clear sign-in web data"</string>
+    <string name="ui_clear_website_cookies_and_storage_only_your_save_4b9580" formatted="false">"Clear website cookies and storage only. Your saved app account and local collections stay."</string>
+    <string name="ui_comment_and_account_notifications_1c2fab" formatted="false">"Comment and account notifications"</string>
+    <string name="ui_comments_replies_and_notification_checks_131ac0" formatted="false">"Comments, replies and notification checks"</string>
+    <string name="ui_comments_replies_and_other_account_alerts_8abdb3" formatted="false">"Comments, replies and other account alerts"</string>
+    <string name="ui_comments_replies_and_other_account_alerts_from_y_f4aa8d" formatted="false">"Comments, replies and other account alerts from YouTube. Opening an item does not mark it read on YouTube."</string>
+    <string name="ui_enter_a_youtube_channel_link_3c2cf7" formatted="false">"Enter a YouTube channel link."</string>
+    <string name="ui_finding_your_channel_4df6a6" formatted="false">"Finding your channel…"</string>
+    <string name="ui_finish_sign_in_d788fa" formatted="false">"Finish sign-in"</string>
+    <string name="ui_restart_account_window_b1728b" formatted="false">"Restart account window"</string>
+    <string name="ui_last_attempt_82aee1" formatted="false">"Last attempt"</string>
+    <string name="ui_loading_saved_notifications_927742" formatted="false">"Loading saved notifications…"</string>
+    <string name="ui_my_channel_81c315" formatted="false">"My channel"</string>
+    <string name="ui_new_upload_notifications_fd8483" formatted="false">"New upload notifications"</string>
+    <string name="ui_newest_known_upload_first_channels_without_cache_16f5f0" formatted="false">"Newest known upload first. Channels without cached dates stay at the bottom."</string>
+    <string name="ui_no_account_notifications_returned_36ac88" formatted="false">"No account notifications returned."</string>
+    <string name="ui_notification_settings_f512a1" formatted="false">"Notification settings"</string>
+    <string name="ui_notifications_753a22" formatted="false">"Notifications"</string>
+    <string name="ui_notifications_and_updates_24731f" formatted="false">"Notifications and updates"</string>
+    <string name="ui_open_notification_inbox_a4e5e9" formatted="false">"Open notification inbox"</string>
+    <string name="ui_recent_account_notifications_66b77a" formatted="false">"Recent account notifications"</string>
+    <string name="ui_requires_sign_in_includes_replies_comments_and_o_723d24" formatted="false">"Requires sign-in. Includes replies, comments and other alerts YouTube supplies."</string>
+    <string name="ui_set_channel_link_d4f35e" formatted="false">"Set channel link"</string>
+    <string name="ui_sign_in_to_view_account_notifications_f9838b" formatted="false">"Sign in to view account notifications."</string>
+    <string name="ui_sort_subscriptions_by_latest_upload_8f6043" formatted="false">"Sort subscriptions by latest upload"</string>
+    <string name="ui_switch_to_the_original_profile_and_account_to_op_f5f047" formatted="false">"Switch to the original profile and account to open this notification."</string>
+    <string name="ui_this_notification_has_no_supported_video_or_chan_763761" formatted="false">"This notification has no supported video or channel link."</string>
+    <string name="ui_upload_alerts_work_without_an_account_account_al_26f593" formatted="false">"Upload alerts work without an account. Account alerts include comments and replies supplied by your YouTube notification inbox."</string>
+    <string name="ui_version_2da600" formatted="false">"Version"</string>
+    <string name="ui_youtube_notifications_8193c1" formatted="false">"YouTube notifications"</string>
+    <string name="ui_no_checks_completed_yet_7b3e4c" formatted="false">"No checks completed yet."</string>
+    <string name="ui_account_notifications_checked_2b3ec7" formatted="false">"Account notifications checked."</string>
+    <string name="ui_some_update_checks_failed_previous_data_was_kept_bf6fa8" formatted="false">"Some update checks failed. Previous data was kept."</string>
+    <string name="ui_couldn_t_check_updates_previous_data_was_kept_d59025" formatted="false">"Couldn't check updates. Previous data was kept."</string>
+    <string name="ui_update_workers_are_busy_try_again_shortly_b41474" formatted="false">"Update workers are busy. Try again shortly."</string>
+    <string name="ui_a_notification_channel_is_blocked_in_android_set_2fd922" formatted="false">"A notification channel is blocked in Android settings."</string>
+    <string name="ui_account_alerts_need_sign_in_upload_alerts_work_w_7fea82" formatted="false">"Account alerts need sign-in. Upload alerts work without an account."</string>
+    <string name="ui_upload_notification_settings_a3a421" formatted="false">"Upload notification settings"</string>
+    <string name="ui_youtube_did_not_return_a_channel_link_for_this_a_8c012d" formatted="false">"YouTube did not return a channel link for this account."</string>
+    <string name="ui_youtube_returned_an_unsupported_notification_inb_076ae4" formatted="false">"YouTube returned an unsupported notification inbox. Your saved inbox was kept."</string>
+    <string name="ui_your_public_channel_works_without_signing_in_609e59" formatted="false">"Your public channel. Works without signing in."</string>
+    <string name="ui_my_channel_link_c698a5" formatted="false">"My channel link"</string>
+    <string name="ui_not_set_93039e" formatted="false">"Not set"</string>
+    <string name="ui_24_hours_cb4780" formatted="false">"24 hours"</string>
+    <string name="ui_the_default_is_every_6_hours_check_now_checks_the_full__c4d558" formatted="false">"The default is every 6 hours. Check now checks the full list immediately."</string>
+    <string name="ui_checking_1_s_of_2_s_subscriptions_3_s_failed_281adc">"Checking %1$s of %2$s subscriptions · %3$s failed"</string>
+    <string name="ui_channel_check_failed_49a1c2" formatted="false">"Channel check failed"</string>
+    <string name="ui_recently_failed_channel_pages_will_be_retried_check_now_576c7a" formatted="false">"Recently failed channel pages will be retried. Check now retries immediately."</string>
+    <string name="ui_check_paused_completed_channels_were_saved_remaining_ch_adbcb6" formatted="false">"Check paused. Completed channels were saved; remaining channels resume on the next check."</string>
+    <string name="ui_account_notifications_could_not_be_checked_public_subsc_4e4a00" formatted="false">"Account notifications could not be checked. Public subscriptions do not need sign-in."</string>
+    <string name="ui_the_channel_upload_data_could_not_be_read_77e5ac" formatted="false">"The channel upload data could not be read."</string>
+    <string name="ui_invalid_youtube_page_address_73cc8b" formatted="false">"Invalid YouTube page address."</string>
+    <string name="ui_youtube_redirected_the_channel_page_too_many_times_c5fb9c" formatted="false">"YouTube redirected the channel page too many times."</string>
+    <string name="ui_youtube_returned_a_consent_or_verification_page_f71966" formatted="false">"YouTube returned a consent or verification page."</string>
+    <string name="ui_youtube_is_limiting_requests_try_again_later_a9f6a8" formatted="false">"YouTube is limiting requests. Try again later."</string>
+    <string name="ui_youtube_blocked_this_page_request_32bf77" formatted="false">"YouTube blocked this page request."</string>
+    <string name="ui_this_channel_or_video_page_is_unavailable_162a50" formatted="false">"This channel or video page is unavailable."</string>
+    <string name="ui_youtube_returned_an_unsuccessful_page_response_272bcb" formatted="false">"YouTube returned an unsuccessful page response."</string>
+    <string name="ui_youtube_returned_a_page_that_was_too_large_3f69f8" formatted="false">"YouTube returned a page that was too large."</string>
+    <string name="ui_the_channel_page_request_timed_out_270496" formatted="false">"The channel page request timed out."</string>
+    <string name="ui_the_channel_page_could_not_be_loaded_check_the_connecti_2511e4" formatted="false">"The channel page could not be loaded. Check the connection."</string>
+    <string name="ui_youtube_returned_a_consent_verification_or_unsupported__7d713f" formatted="false">"YouTube returned a consent, verification or unsupported channel page."</string>
+    <string name="ui_the_channel_page_did_not_identify_its_channel_055068" formatted="false">"The channel page did not identify its channel."</string>
+    <string name="ui_youtube_returned_a_different_channel_page_4714ad" formatted="false">"YouTube returned a different channel page."</string>
+    <string name="ui_youtube_did_not_open_the_channel_s_videos_tab_1ba2f9" formatted="false">"YouTube did not open the channel's Videos tab."</string>
+    <string name="ui_youtube_did_not_return_newest_uploads_first_7b8549" formatted="false">"YouTube did not return newest uploads first."</string>
+    <string name="ui_the_channel_upload_layout_was_not_recognized_82ab91" formatted="false">"The channel upload layout was not recognized."</string>
 </resources>
