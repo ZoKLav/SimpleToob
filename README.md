@@ -15,19 +15,9 @@ The official YouTube app is not required. Normal use does not require your own A
 | Requirement | Version |
 | --- | --- |
 | Minimum Android version | Android 8.0 Oreo, API 26 |
-| Current application version | 0.9.0 |
+| Current application version | 0.10.1 |
 | Application source | Java 17 |
 | Compile and target SDK | Android API 36 |
-
-## What is new in 0.9.0
-
-- **SponsorBlock:** optional sponsor-segment skipping in video and audio playback, with an undo action.
-- **Resumable downloads:** a persistent per-profile queue that retains verified partial files and refreshes expired stream links when retrying.
-- **Subscription notifications:** optional background checks for public uploads from your subscriptions, without requiring sign-in.
-- **Video chapters:** native chapter selection in both the video player and Audio.
-- **Playlist downloads:** queue local, imported, or supported remote playlists into a folder chosen through Android’s file picker.
-
-The application remains Java, and this revision adds no runtime dependencies. It also strengthens lifecycle cancellation, stale-result checks, connection cleanup, and ownership of background resources.
 
 SponsorBlock and subscription notifications are **off by default**.
 
