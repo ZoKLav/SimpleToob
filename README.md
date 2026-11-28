@@ -1,6 +1,6 @@
 # SimpleToob
 
-## Version 0.1.1.0 - Subscription Behaviours Update
+## Version 0.10.1 - Subscription Behaviours Update
 
 I built SimpleToob for people who want to watch YouTube without surrendering the interface to a marketing department.
 
