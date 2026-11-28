@@ -1,6 +1,6 @@
 # SimpleToob
 
-## Version 0.9.0 — Creature Comforts
+## Version 0.1.1.0 - Subscription Behaviours Update
 
 I built SimpleToob for people who want to watch YouTube without surrendering the interface to a marketing department.
 
@@ -417,8 +417,6 @@ The interface belongs on your phone. It should not require permission from a pro
 
 Install on Android 8.0 or newer from the Releases section.
 
-The supplied 0.9.0 debug APK uses the same development signing identity as the supplied 0.8.1 build. Android updates require matching application identity and signing certificates.
-
 ### Search and open videos
 
 Use the search field and search button.
@@ -602,20 +600,6 @@ Expensive network, parsing, media preparation, image, import, and database work 
 
 The app uses bounded worker pools and queues. Rejected work reports a busy state rather than running expensive operations on the UI thread.
 
-The 0.9.0 changes add or strengthen:
-
-- Cancellation of Activity-owned background work on destruction.
-- Removal of pending UI callbacks and pruning of completed tasks.
-- Generation checks that reject stale playback and SponsorBlock results.
-- Disconnection of replaced or canceled SponsorBlock requests.
-- Cleanup of audio and download callbacks when their owners stop.
-- Closure of transfer connections and file streams.
-- Joining of transfer workers before partial files are removed or reused.
-- Serialized download commands and service-instance handoff.
-- Release of download wake locks.
-- Closure or release of SQLite helpers, cursors, media extractors, and muxers.
-- A shared bounded sample buffer for the two tracks during muxing.
-
 These are resource-ownership safeguards. Device heap profiling has not yet established that the entire application is free of memory leaks.
 
 ## Beta limits and troubleshooting
@@ -656,7 +640,79 @@ Screenshots illustrate the interface; appearance depends on settings, device siz
 
 Entries describe the behavior introduced in each release. Current feature descriptions above supersede older limitations and policies.
 
-### 0.9.0 — Creature Comforts
+### 0.10.1 - website-based subscription checks
+
+- Replaced the failing XML-feed subscription checker with normal YouTube channel-page requests. The app extracts upload data from the page and displays it through the native interface.
+- Removed the 64-channel cutoff and the previous 90-second scan budget. Checks now work through the full subscription list.
+- Limited simultaneous channel checks to two worker requests, reduced to one during video or audio playback.
+- Changed the default check interval to **six hours**. Available intervals are 15 minutes, 30 minutes, one hour, two hours, six hours, twelve hours, and 24 hours. Previously saved interval selections are preserved.
+- Changed **Check now** to immediately check the complete list, bypassing the normal interval and recent-failure cooldown.
+- Added progress updates while channels are being checked.
+- Separated subscription-check failures from account-notification failures. An account inbox problem no longer increases the failed-subscription count.
+- Added clearer failure messages for connection problems, timeouts, unavailable channels, request limiting, blocked requests, consent or verification pages, and unsupported page layouts.
+- Added a short cooldown for recently failed automatic checks. Manual checks can retry immediately.
+- Added support for current channel video-card layouts, including cards with a single metadata row and abbreviated upload ages.
+- Added upload-age parsing for seconds through years, plus ISO publication dates.
+- Added publication-date extraction from the newest video’s watch-page metadata when available.
+- Cached the newest video’s publication information so unchanged channels do not need another watch-page lookup on every check.
+- Changed website upload detection to compare video IDs against locally stored history. Relative upload ages no longer determine whether an already-seen video is new.
+- Retained quiet first-check baselines, including channels that initially have no videos.
+- Added filtering for advertisements, identifiable upcoming premieres, and live/upcoming badges in the channel upload reader.
+- Added validation that returned pages identify the expected channel and expose the Videos tab.
+- Added compressed HTML requests, response-size limits, timeouts, cancellation handling, and restricted redirects. Public channel requests do not send account cookies or load the page’s images, scripts, or video streams.
+- Preserved completed channel results when Android interrupts a background check. Remaining work can continue on a later check.
+- Allowed background date updates for latest-upload sorting even when upload notifications are disabled.
+- Connected the main Settings sorting toggle to update scheduling immediately.
+- Updated notification settings explanations and error messages across all seven interface languages.
+
+### 0.10.0 - version reporting
+
+- Fixed the outdated About-page version.
+- Changed About and Diagnostics to read the installed package’s actual version.
+- Removed hardcoded release numbers from translated About labels.
+- Changed the fallback build script to derive the APK version and filename from the project’s version configuration.
+
+### 0.10.0 - notifications and subscription sorting
+- Added separate opt-in controls for subscription upload notifications and signed-in account notifications.
+- Added a native notification inbox, accessible from the toolbar bell and Account page.
+- Added support for comment, reply, and other notices supplied by the selected account’s YouTube notification inbox.
+- Added manual inbox refresh, saved recent notifications, and unread indicators.
+- Added native notification actions that open supported videos, comments panels, or channels inside SimpleToob.
+- Added Android notification permission handling, notification-channel status messages, and a shortcut to Android’s notification settings.
+- Added configurable background checking, manual checks, check status, and last-attempt information.
+- Added **Sort subscriptions by latest upload**, using cached publication dates. Channels without known dates appear last; equal dates use alphabetical ordering.
+- Added local upload snapshots and notification history to prevent repeated alerts. First successful checks establish a silent baseline.
+- Preserved existing cached information when checks fail.
+- Added separate background workers for update checking and retained serialized database access.
+- Allowed subscription checks during playback.
+- Initially introduced XML-feed checking with a 64-channel limit and rotating batches. **That implementation failed in reported use and was replaced in 0.10.1.**
+
+### 0.10.0 - My channel
+
+- Added **My channel** to the Account page.
+- Added automatic discovery of the selected account’s public channel link when YouTube provides it.
+- Added a manually configurable public channel URL or handle.
+- Made saved public-channel access available without signing in.
+- Kept channel bookmarks separate by local profile and account.
+- Made explicitly saved channel links take priority over automatic discovery.
+- Opened the channel through the existing native channel-video interface, with normal video and Audio playback available.
+
+### 0.10.0 - sign-in and account handling
+
+- Reworked sign-in verification so a constantly redirecting page does not have to settle before its session can be checked.
+- Preserved explicit Google account-selection hints and checked that returned account context matches.
+- Added a verified account-name confirmation before replacing the saved app session.
+- Reused an existing signed-in landing page where available.
+- Added support for older website configuration fields.
+- Added **Restart account window** and **Clear sign-in web data** recovery options.
+- Preserved the existing saved app account when a replacement session fails verification.
+- Kept local collections intact during sign-in recovery.
+- Added safeguards against stale callbacks, account changes during requests, and older inbox refreshes overwriting newer results.
+- Separated private inbox caches and notification actions by profile, account, and session revision.
+- Cancelled obsolete account work and notification cards when the active session changes.
+- Used private lock-screen visibility for notification content.
+
+### 0.9.0 - Creature Comforts
 
 Added:
 
@@ -694,7 +750,7 @@ Changed and strengthened:
 - Keep download-job metadata free of expiring stream URLs.
 - Preserve Java, native UI, optional sign-in, the Android 8.0 minimum, existing runtime dependencies, and the development signer.
 
-### 0.8.1 — Account-switch/import fixes and video details
+### 0.8.1 - Account-switch/import fixes and video details
 
 Fixed and changed:
 
@@ -729,7 +785,7 @@ Added:
 - Slow-loop, handoff-selection, account/channel mismatch, collection-request, metadata, and SQL account-scope checks.
 - Android session-vault and account-view test coverage.
 
-### 0.8.0 — Recommendations and regional Home charts
+### 0.8.0 - Recommendations and regional Home charts
 
 Added:
 
@@ -761,7 +817,7 @@ Fixed and changed:
 - Use consistent selected-account/delegation context for initial and continuation requests.
 - Keep local watch history local.
 
-### 0.7.0 — Interface languages and original audio
+### 0.7.0 - Interface languages and original audio
 
 Added:
 
@@ -788,7 +844,7 @@ Fixed and changed:
 - Add content-language and region choices without changing saved defaults.
 - Use explicit UTF-8 for Java compilation and translation maintenance.
 
-### 0.6.1 — Android Back navigation
+### 0.6.1 - Android Back navigation
 
 Fixed:
 
@@ -802,7 +858,7 @@ Fixed:
 - Preserve the opened playlist across recreation.
 - Retain normal task/activity Back behavior after section history is exhausted.
 
-### 0.6.0 — Avatars, screen-off audio, and transfer work
+### 0.6.0 - Avatars, screen-off audio, and transfer work
 
 Added:
 
@@ -836,7 +892,7 @@ Fixed and changed:
 - Release service/player resources and respond to unplug/audio-focus changes.
 - Scroll playlist actions horizontally on narrow displays.
 
-### 0.5.0 — Shared collections and account imports
+### 0.5.0 - Shared collections and account imports
 
 Added:
 
@@ -879,7 +935,7 @@ Fixed and changed:
 - Keep local-only and YouTube-and-local additions in one selection flow.
 - Preserve existing local data during the database upgrade.
 
-### 0.4.3 — Account verification and useful error messages
+### 0.4.3 - Account verification and useful error messages
 
 Changed and fixed:
 
@@ -902,7 +958,7 @@ Removed and simplified:
 - Return to the native app after successful verification.
 - Add a brief success toast.
 
-### 0.4.2 — Account-page rendering compatibility
+### 0.4.2 - Account-page rendering compatibility
 
 Added and changed:
 
@@ -914,7 +970,7 @@ Added and changed:
 - Allow copying sanitized display diagnostics.
 - Extend offline viewport tests to both rendering modes.
 
-### 0.4.1 — Sign-in loops, session persistence, and page sizing
+### 0.4.1 - Sign-in loops, session persistence, and page sizing
 
 Changed and fixed:
 
@@ -933,7 +989,7 @@ Changed and fixed:
 - Handle renderer loss without automatically reloading.
 - Add navigation diagnostics and login-flow regression tests.
 
-### 0.4.0 — Major interface rework
+### 0.4.0 - Major interface rework
 
 Added:
 
@@ -969,7 +1025,7 @@ Removed from the main layout:
 - The oversized multi-row action grid.
 - Nested inline comment scrolling.
 
-### 0.3.0 — Native web sessions and expanded functionality
+### 0.3.0 - Native web sessions and expanded functionality
 
 Added:
 
@@ -1015,7 +1071,7 @@ Removed:
 - External browser handoffs for web, account, and comment actions.
 - Automatic fallback to an embedded ad-supported player.
 
-### 0.2.1 — Startup crash fix
+### 0.2.1 - Startup crash fix
 
 Fixed:
 
@@ -1029,7 +1085,7 @@ Added:
 
 - A cold-launch and Activity-recreation regression test.
 
-### 0.2.0 — Native playback and a useful local library
+### 0.2.0 - Native playback and a useful local library
 
 Added:
 
@@ -1065,7 +1121,7 @@ Removed:
 - Personal API-key setup and stored key preferences.
 - Terms of Service and privacy-policy entries from Settings.
 
-### 0.1.0 — Initial implementation
+### 0.1.0 - Initial implementation
 
 Added:
 
@@ -1108,3 +1164,5 @@ I offer my original, independently distributed work under my [No Faults Software
 The current NewPipe-based combined application is distributed under **GPL-3.0-or-later**. Third-party components retain their own licenses, and the bundled notices apply.
 
 If you have any licensing issues, suck my tits.
+
+
