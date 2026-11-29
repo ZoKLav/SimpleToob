@@ -30,7 +30,7 @@ public final class WebSessionActivity extends BaseActivity {
         web.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
                 if(!r.isForMainFrame())return false;if(pending!=null)return true;String url=r.getUrl().toString();
-                if(!WebJson.loginHost(url)){notice("This account window only opens Google and YouTube pages.");return true;}
+                if(url.startsWith("vnd.youtube:")||url.startsWith("youtube:")||url.startsWith("intent:")){if(YoutubeLinks.parse(url)!=null)startActivity(new Intent(WebSessionActivity.this,MainActivity.class).setAction(Intent.ACTION_VIEW).setData(android.net.Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP));return true;}if(!WebJson.loginHost(url)){notice("This account window only opens Google and YouTube pages.");return true;}
                 // A redirect can inherit a gesture flag; that must not renew its redirect budget.
                 if(r.hasGesture()&&!r.isRedirect())navigation.reset();if(navigation.stopped())return true;
                 String path=r.getUrl().getPath();if(path!=null&&(path.startsWith("/upload")||path.startsWith("/create"))||"studio.youtube.com".equals(r.getUrl().getHost())){notice("Uploads are not included.");return true;}return false;

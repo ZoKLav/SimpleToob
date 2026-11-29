@@ -802,6 +802,8 @@ final class I18n {
         LABELS.put("YouTube subscription",R.string.ui_youtube_subscription_a671d2);
         LABELS.put("YouTube URL, embed code or video ID",R.string.ui_youtube_url_embed_code_or_video_id_190223);
         LABELS.put("Zoom",R.string.ui_zoom_9b3cbe);
+        LABELS.put("Open YouTube links",R.string.ui_open_youtube_links_1957be);
+        LABELS.put("Choose SimpleToob in Android\u2019s supported-link settings.",R.string.ui_choose_simpletoob_in_android_s_supported_link_se_1bfe77);
         // END GENERATED LABELS
     }
     private I18n(){}

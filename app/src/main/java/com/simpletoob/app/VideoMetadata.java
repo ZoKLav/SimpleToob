@@ -102,13 +102,84 @@ final class ChannelUrls {
         try{URI u=URI.create(s);String h=u.getHost(),p=u.getPath();if(!"https".equalsIgnoreCase(u.getScheme())||u.getUserInfo()!=null||h==null||!(h.equals("youtube.com")||h.equals("www.youtube.com")||h.equals("m.youtube.com")))return null;
             if(p.matches("/channel/UC[A-Za-z0-9_-]{22}/?"))return "https://www.youtube.com"+p.replaceAll("/$","");
             if(p.matches("/@[\\p{L}\\p{N}_.%~-]{1,100}/?"))return "https://www.youtube.com"+p.replaceAll("/$","");
+            if(p.matches("/(c|user)/[\\p{L}\\p{N}_.%~-]{1,100}/?"))return "https://www.youtube.com"+p.replaceAll("/$","");
         }catch(Exception ignored){}return null;
     }
 }
 
 // -----------------------------------------------------------------------------
-// VideoChapters
+// YoutubeLinks
 // -----------------------------------------------------------------------------
+final class YoutubeLinks {
+    static final class Target {
+        final String video,playlist,channel,screen,query;
+        final long position;
+        Target(String video,String playlist,String channel,String screen,String query,long position){this.video=video;this.playlist=playlist;this.channel=channel;this.screen=screen;this.query=query;this.position=position;}
+    }
+    private YoutubeLinks(){}
+    static Target parse(String input){return parse(input,0);}
+    private static Target parse(String input,int depth){
+        if(input==null||input.length()>8192||depth>2)return null;
+        try{
+            String text=input.trim();
+            if(text.startsWith("intent:")){
+                int marker=text.indexOf("#Intent;");if(marker<0||!text.endsWith(";end"))return null;
+                String scheme="",fallback="";
+                for(String part:text.substring(marker+8,text.length()-4).split(";")){
+                    if(part.startsWith("scheme="))scheme=part.substring(7);
+                    else if(part.startsWith("S.browser_fallback_url="))fallback=URLDecoder.decode(part.substring(23),"UTF-8");
+                }
+                if(Arrays.asList("http","https","youtube","vnd.youtube").contains(scheme)){
+                    Target target=parse(scheme+":"+text.substring(7,marker),depth+1);if(target!=null)return target;
+                }
+                return fallback.isEmpty()?null:parse(fallback,depth+1);
+            }
+            URI uri=URI.create(text);String scheme=Objects.toString(uri.getScheme(),"").toLowerCase(Locale.ROOT);
+            if(scheme.equals("youtube")||scheme.equals("vnd.youtube")){
+                String rest=uri.getRawSchemeSpecificPart();while(rest.startsWith("/"))rest=rest.substring(1);
+                String id=rest.split("[?&#/]",2)[0];
+                if(VideoIds.valid(id))text="https://www.youtube.com/watch?v="+id+(rest.contains("?")?"&"+rest.substring(rest.indexOf('?')+1):"");
+                else if(rest.startsWith("www.youtube.com/")||rest.startsWith("m.youtube.com/")||rest.startsWith("youtube.com/")||rest.startsWith("music.youtube.com/")||rest.startsWith("youtu.be/"))text="https://"+rest;
+                else text="https://www.youtube.com/"+rest;
+                if(uri.getRawFragment()!=null)text+="#"+uri.getRawFragment();
+                uri=URI.create(text);scheme="https";
+            }
+            if(!(scheme.equals("https")||scheme.equals("http"))||uri.getUserInfo()!=null||uri.getHost()==null||uri.getPort()!=-1&&uri.getPort()!=80&&uri.getPort()!=443)return null;
+            String host=uri.getHost().toLowerCase(Locale.ROOT);
+            if(!Arrays.asList("youtube.com","www.youtube.com","m.youtube.com","music.youtube.com","youtu.be","www.youtu.be","youtube-nocookie.com","www.youtube-nocookie.com").contains(host))return null;
+            // Normalize only recognized YouTube hosts. Never send an intent to a package supplied by a link.
+            String normalized="https://"+(host.equals("www.youtu.be")?"youtu.be":host.equals("youtube-nocookie.com")?"www.youtube-nocookie.com":host)+Objects.toString(uri.getRawPath(),"")+(uri.getRawQuery()==null?"":"?"+uri.getRawQuery());
+            String video=VideoIds.parse(normalized);
+            if(video!=null)return new Target(video,"","","","",position(uri));
+            Map<String,String> params=params(uri.getRawQuery());String path=Objects.toString(uri.getPath(),"");
+            if(params.containsKey("list")&&params.get("list").matches("[A-Za-z0-9_-]{2,160}"))return new Target("","https://www.youtube.com/playlist?list="+params.get("list"),"","","",0);
+            String channel=ChannelUrls.parse("https://www.youtube.com"+path.replaceFirst("/(videos|shorts|streams|featured|playlists|community|about|releases)/?$",""));
+            if(channel!=null)return new Target("","",channel,"Search","",0);
+            if(path.equals("/results")&&params.containsKey("search_query"))return new Target("","","","Search",params.get("search_query"),0);
+            String screen=path.equals("/feed/subscriptions")?"Subs":path.equals("/feed/library")||path.equals("/feed/you")?"Library":path.isEmpty()||path.equals("/")||path.equals("/feed/trending")?"Home":"";
+            return screen.isEmpty()?null:new Target("","","",screen,"",0);
+        }catch(Exception invalid){return null;}
+    }
+    static Target shared(String text){
+        Target direct=parse(text);if(direct!=null)return direct;if(text==null||text.length()>8192)return null;
+        for(String word:text.split("\\s+")){Target target=parse(word);if(target!=null)return target;}
+        String id=VideoIds.parse(text);return id==null?null:new Target(id,"","","","",0);
+    }
+    private static Map<String,String> params(String query)throws Exception{
+        Map<String,String> values=new LinkedHashMap<>();if(query!=null)for(String pair:query.split("&")){String[] parts=pair.split("=",2);if(parts.length==2)values.put(URLDecoder.decode(parts[0],"UTF-8"),URLDecoder.decode(parts[1],"UTF-8"));}return values;
+    }
+    private static long position(URI uri)throws Exception{
+        Map<String,String> values=params(uri.getRawQuery());if(uri.getRawFragment()!=null)for(Map.Entry<String,String> entry:params(uri.getRawFragment()).entrySet())values.putIfAbsent(entry.getKey(),entry.getValue());
+        String value=values.getOrDefault("t",values.getOrDefault("start",values.getOrDefault("time_continue","")));if(value.isEmpty())return 0;
+        long seconds=0;if(value.matches("[0-9]{1,7}"))seconds=Long.parseLong(value);
+        else if(value.matches("(?i)(?:[0-9]{1,4}h)?(?:[0-9]{1,4}m)?(?:[0-9]{1,4}s)?")){
+            java.util.regex.Matcher part=Pattern.compile("([0-9]+)([hms])",Pattern.CASE_INSENSITIVE).matcher(value);
+            while(part.find())seconds+=Long.parseLong(part.group(1))*(part.group(2).equalsIgnoreCase("h")?3600:part.group(2).equalsIgnoreCase("m")?60:1);
+        }
+        return Math.min(7L*86400,seconds)*1000;
+    }
+}
+
 final class VideoChapters {
     static final class Chapter {final String title;final long start;Chapter(String title,long start){this.title=title;this.start=start;}}
     static List<Chapter> from(List<StreamSegment> segments,long duration){

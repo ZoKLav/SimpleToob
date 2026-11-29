@@ -81,7 +81,7 @@ final class Avatars {
     private final Map<String,List<WeakReference<ImageView>>> waiting=new HashMap<>();
     private final LinkedHashMap<String,JSONObject> saved=new LinkedHashMap<>();
     Avatars(SimpleToobApp app){this.app=app;worker.execute(()->{try{JSONObject data=new JSONObject(app.prefs.text("channel_art_v1","{}"));Iterator<String> keys=data.keys();while(keys.hasNext()){String k=keys.next();JSONObject v=data.optJSONObject(k);if(v!=null&&System.currentTimeMillis()-v.optLong("time")<7L*86400000&&AccountCollections.imageUrl(v.optString("url"))){saved.put(k,v);known.put(k,v.optString("url"));}}}catch(Exception ignored){}});}
-    static ImageView view(android.content.Context context,Ui ui){ImageView v=new ImageView(context);v.setScaleType(ImageView.ScaleType.CENTER_CROP);ui.artwork(v,100);v.setContentDescription(I18n.text(context,"Channel avatar"));return v;}
+    static ImageView view(android.content.Context context,Ui ui){ImageView v=new AvatarView(context,ui.square);v.setScaleType(ImageView.ScaleType.CENTER_CROP);ui.artwork(v,ui.square?0:100);v.setContentDescription(I18n.text(context,"Channel avatar"));return v;}
     void image(String url,ImageView target,int tint){target.setTag(null);target.setImageDrawable(new AppIcons("account",tint,new ThemeStyle(app.prefs,(target.getResources().getConfiguration().uiMode&android.content.res.Configuration.UI_MODE_NIGHT_MASK)==android.content.res.Configuration.UI_MODE_NIGHT_YES)));if(AccountCollections.imageUrl(url))app.thumbnails.load(url,target,true);}
     void bind(String channel,String supplied,ImageView target,int tint,boolean resolve){
         String key=ChannelUrls.parse(channel);if(key==null)key="";String url=AccountCollections.imageUrl(supplied)?supplied:known.getOrDefault(key,"");image(url,target,tint);
@@ -93,6 +93,15 @@ final class Avatars {
     }
     private void saveLater(String key,String url){try{worker.execute(()->save(key,url));}catch(RejectedExecutionException ignored){}}
     private void save(String key,String url){try{JSONObject entry=new JSONObject().put("url",url).put("time",System.currentTimeMillis());saved.remove(key);saved.put(key,entry);while(saved.size()>256)saved.remove(saved.keySet().iterator().next());app.prefs.put("channel_art_v1",new JSONObject(saved).toString());}catch(Exception ignored){}}
+}
+
+/** Clip the actual bitmap and gloss together, independently of the theme's background drawable. */
+final class AvatarView extends ImageView {
+    private final boolean square;
+    private final Path shape=new Path();
+    AvatarView(android.content.Context context,boolean square){super(context);this.square=square;setOutlineProvider(new android.view.ViewOutlineProvider(){@Override public void getOutline(android.view.View view,Outline outline){float radius=square?0:Math.min(view.getWidth(),view.getHeight())/2f;outline.setRoundRect(0,0,view.getWidth(),view.getHeight(),radius);outline.setAlpha(1);}});setClipToOutline(true);}
+    @Override protected void onSizeChanged(int width,int height,int oldWidth,int oldHeight){super.onSizeChanged(width,height,oldWidth,oldHeight);shape.reset();float radius=square?0:Math.min(width,height)/2f;shape.addRoundRect(0,0,width,height,radius,radius,Path.Direction.CW);invalidateOutline();}
+    @Override public void draw(Canvas canvas){if(square){super.draw(canvas);return;}int save=canvas.save();canvas.clipPath(shape);super.draw(canvas);canvas.restoreToCount(save);}
 }
 
 // -----------------------------------------------------------------------------

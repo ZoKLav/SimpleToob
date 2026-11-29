@@ -49,18 +49,33 @@ public final class MainActivity extends BaseActivity {
         LinearLayout brand=ui.row();brandTitle=ui.heading("SimpleToob",22);brandTitle.setPadding(ui.dp(4),0,0,0);brand.addView(brandTitle,new LinearLayout.LayoutParams(0,ui.dp(52),1));brandTitle.setGravity(Gravity.CENTER_VERTICAL);brandTitle.setMaxLines(1);brandTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);brandTitle.setId(R.id.main_title);ui.title(brandTitle);
         brand.addView(ui.icon("queue",tx("Watch queue"),()->WatchQueueActivity.open(this)));
         brand.addView(ui.icon("bell",tx("Notifications"),()->startActivity(new Intent(this,UpdatesActivity.class))));brand.addView(ui.icon("search",tr(R.string.ui_search_bce064),()->{channel="";show("Search");search.requestFocus();((android.view.inputmethod.InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(search,android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);}));
-        FrameLayout avatar= new FrameLayout(this);avatar.setBackground(ui.touch(Color.TRANSPARENT,24));avatar.setContentDescription(tr(R.string.ui_youtube_account_cba2dc));avatar.setOnClickListener(v->startActivity(new Intent(this,AccountActivity.class)));accountIcon=new ImageView(this);accountIcon.setScaleType(ImageView.ScaleType.CENTER_CROP);ui.artwork(accountIcon,16);avatar.addView(accountIcon,new FrameLayout.LayoutParams(ui.dp(32),ui.dp(32),Gravity.CENTER));brand.addView(avatar,new LinearLayout.LayoutParams(ui.dp(48),ui.dp(48)));header.addView(brand);
+        FrameLayout avatar= new FrameLayout(this);avatar.setBackground(ui.touch(Color.TRANSPARENT,ui.square?0:24));avatar.setContentDescription(tr(R.string.ui_youtube_account_cba2dc));avatar.setOnClickListener(v->startActivity(new Intent(this,AccountActivity.class)));accountIcon=Avatars.view(this,ui);avatar.addView(accountIcon,new FrameLayout.LayoutParams(ui.dp(32),ui.dp(32),Gravity.CENTER));brand.addView(avatar,new LinearLayout.LayoutParams(ui.dp(48),ui.dp(48)));header.addView(brand);
         headerSearch=ui.row();headerSearch.setPadding(ui.dp(4),ui.dp(4),ui.dp(4),ui.dp(4));headerSearch.setBackground(ui.searchSurface());
         search=ui.searchInput(tr(R.string.ui_search_or_paste_a_link_87f212));search.setId(R.id.search_field);search.setText(query);search.setImeOptions(EditorInfo.IME_ACTION_SEARCH);search.setOnEditorActionListener((v,id,e)->{if(id==EditorInfo.IME_ACTION_SEARCH){submit();return true;}return false;});
         headerSearch.addView(ui.searchAction("search",tr(R.string.ui_run_search_181269),this::submit));headerSearch.addView(search,new LinearLayout.LayoutParams(0,ui.dp(48),1));headerSearch.addView(ui.searchAction("link",tr(R.string.ui_open_a_video_or_playlist_link_85f78d),this::pasteLink));header.addView(headerSearch);root.addView(header);
         body=ui.column();root.addView(body,new LinearLayout.LayoutParams(-1,0,1));nav=ui.row();nav.setPadding(ui.dp(4),ui.dp(4),ui.dp(4),ui.dp(4));root.addView(nav);show(screen);
-        if(state==null)receive(getIntent());
+        if(state==null&&(Intent.ACTION_VIEW.equals(getIntent().getAction())||Intent.ACTION_SEND.equals(getIntent().getAction())||"Audio".equals(getIntent().getStringExtra("open_screen"))))receive(getIntent());
     }
     @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);b.putString("homeProfile",uiProfile);b.putString("homeMode",homeMode);b.putString("homeChart",homeChart);b.putString("navigation",navigation.save());b.putString("settingsCategory",settingsCategory);b.putString("screen",screen);b.putString("query",query);b.putString("channel",channel);rememberSettingsScroll();b.putBundle("settingsOffsets",settingsOffsets);if(audioPanel!=null)audioUiState=audioPanel.save();b.putBundle("audioUiState",audioUiState);}
     @Override protected void onNewIntent(Intent i){super.onNewIntent(i);setIntent(i);receive(i);}
     private void receive(Intent intent){
         if("Audio".equals(intent.getStringExtra("open_screen"))){if(!screen.equals("Audio")||audioPanel==null)show("Audio");audioPanel.accept(intent);return;}
-        if(Intent.ACTION_SEND.equals(intent.getAction())){String id=VideoIds.parse(intent.getStringExtra(Intent.EXTRA_TEXT));if(id!=null)play(Video.link(id),false);else toast(tr(R.string.ui_no_supported_video_link_found_c284bf));}
+        if(Intent.ACTION_VIEW.equals(intent.getAction())){if(!openLink(YoutubeLinks.parse(intent.getDataString())))toast(tr(R.string.ui_no_supported_video_link_found_c284bf));return;}
+        if(Intent.ACTION_SEND.equals(intent.getAction())){if(!openLink(YoutubeLinks.shared(intent.getStringExtra(Intent.EXTRA_TEXT))))toast(tr(R.string.ui_no_supported_video_link_found_c284bf));return;}
+        String requestedChannel=ChannelUrls.parse(intent.getStringExtra("channel"));
+        if(requestedChannel!=null){channel=requestedChannel;query="";search.setText("");show("Search");return;}
+        String requestedScreen=intent.getStringExtra("open_screen");if(Arrays.asList("Home","Subs","Library","Settings").contains(requestedScreen)){if("Home".equals(requestedScreen)&&HomePolicy.FOR_YOU.equals(intent.getStringExtra("home_mode")))homeMode=HomePolicy.FOR_YOU;show(requestedScreen);}
+    }
+    private boolean openLink(YoutubeLinks.Target link){
+        if(link==null)return false;
+        if(!link.video.isEmpty()){Intent player=new Intent(this,PlayerActivity.class).putExtra("video",Video.link(link.video).json().toString());if(link.position>0)player.putExtra("position",link.position);startActivity(player);}
+        else if(!link.playlist.isEmpty())startActivity(new Intent(this,PlaylistsActivity.class).putExtra("url",link.playlist));
+        else{channel=link.channel;query=link.query;search.setText(query);show(link.screen);}
+        return true;
+    }
+    private void openLinkSettings(){
+        Intent settings=new Intent(android.os.Build.VERSION.SDK_INT>=31?android.provider.Settings.ACTION_APP_OPEN_BY_DEFAULT_SETTINGS:android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:"+getPackageName()));
+        try{startActivity(settings);}catch(ActivityNotFoundException unavailable){startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:"+getPackageName())));}
     }
     @Override protected void onStart(){super.onStart();started=true;if(audioPanel!=null)audioPanel.start();}
     @Override protected void onStop(){started=false;if(audioPanel!=null)audioPanel.stop();super.onStop();}
@@ -253,7 +268,7 @@ public final class MainActivity extends BaseActivity {
         setting(p,tr(R.string.ui_optional_invidious_ratings_source_8b8a9e),app.prefs.text("ratings_instance","").isEmpty()?tr(R.string.ui_not_configured_811931):app.prefs.text("ratings_instance",""),()->input(tr(R.string.ui_https_instance_url_f0ca6a),"https://your-instance.example",value->{String base=RatingsRepository.instance(value);if(base==null)throw new IllegalArgumentException("Enter a public HTTPS instance URL");app.prefs.put("ratings_instance",base);app.votes.clear();show(screen);}));
         setting(p,tr(R.string.ui_remove_optional_ratings_source_6b4e83),tr(R.string.ui_keep_youtube_and_ryd_41bbdd),()->{app.prefs.put("ratings_instance","");app.votes.clear();show(screen);});
         setting(p,tr(R.string.ui_rating_source_information_dc2253),tr(R.string.ui_youtube_reported_likes_and_labeled_provider_esti_6eba33),()->ui.dialog().setTitle(tr(R.string.ui_ratings_sources_892353)).setMessage(tr(R.string.ui_return_youtube_dislike_https_returnyoutubedislik_298eb8)).setPositiveButton(tr(R.string.ui_close_bbfa77),null).show());
-        section(p,"Content and account behavior");setting(p,tx("My channel link"),AccountActivity.channelLink(app).isEmpty()?tx("Not set"):AccountActivity.channelLink(app),()->startActivity(new Intent(this,AccountActivity.class).putExtra("edit_my_channel",true)));
+        section(p,"Content and account behavior");setting(p,tx("Open YouTube links"),tx("Choose SimpleToob in Android’s supported-link settings."),this::openLinkSettings);setting(p,tx("My channel link"),AccountActivity.channelLink(app).isEmpty()?tx("Not set"):AccountActivity.channelLink(app),()->startActivity(new Intent(this,AccountActivity.class).putExtra("edit_my_channel",true)));
         setting(p,tr(R.string.ui_home_discovery_query_dafc3a),app.prefs.text("home_query","new videos"),()->input(tr(R.string.ui_home_topic_fa8a18),tr(R.string.ui_search_topic_dbf185),v->{if(v.isEmpty())throw new IllegalArgumentException("Enter a topic");app.prefs.put("home_query",v);show(screen);}));
         option(p,tr(R.string.ui_content_language_9dc835),"language","en",new String[]{"en","zh-CN","hi","es","ar","fr","bn","de","it","pt","ja","ko"},false);
         option(p,tr(R.string.ui_content_region_0b4abc),"region","US",new String[]{"US","GB","CA","AU","DE","FR","JP","BR","CN","IN","SA","BD"},false);

@@ -792,4 +792,6 @@
     <string name="ui_youtube_subscription_a671d2" formatted="false">"YouTube subscription"</string>
     <string name="ui_youtube_url_embed_code_or_video_id_190223" formatted="false">"YouTube URL, embed code or video ID"</string>
     <string name="ui_zoom_9b3cbe" formatted="false">"Zoom"</string>
+    <string name="ui_open_youtube_links_1957be" formatted="false">"Open YouTube links"</string>
+    <string name="ui_choose_simpletoob_in_android_s_supported_link_se_1bfe77" formatted="false">"Choose SimpleToob in Android’s supported-link settings."</string>
 </resources>

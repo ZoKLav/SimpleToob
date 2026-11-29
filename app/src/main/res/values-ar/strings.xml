@@ -792,4 +792,6 @@
     <string name="ui_youtube_subscription_a671d2" formatted="false">"اشتراك YouTube"</string>
     <string name="ui_youtube_url_embed_code_or_video_id_190223" formatted="false">"رابط YouTube أو رمز تضمين أو معرّف فيديو"</string>
     <string name="ui_zoom_9b3cbe" formatted="false">"تكبير"</string>
+    <string name="ui_open_youtube_links_1957be" formatted="false">"فتح روابط YouTube"</string>
+    <string name="ui_choose_simpletoob_in_android_s_supported_link_se_1bfe77" formatted="false">"اختر SimpleToob في إعدادات الروابط المدعومة في Android."</string>
 </resources>
