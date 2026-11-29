@@ -1,6 +1,6 @@
 # SimpleToob
 
-## Version 0.10.1 - Subscription Behaviours Update
+## Version 0.12.2 - Themes and Queue Update
 
 I built SimpleToob for people who want to watch YouTube without surrendering the interface to a marketing department. It has native video playback, local subscriptions and playlists, downloads, comments, background audio, optional account integration, and enough customization to keep somebody else's design committee out of your way.
 
