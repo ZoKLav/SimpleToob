@@ -246,6 +246,11 @@ I keep the release history below. The feature descriptions above describe the cu
 
 <details>
 <summary>Full release history</summary>
+## 0.12.3 - final touches
+  
+- Patched the likely video-to-Audio crash path and preserved playback position.
+- Added YouTube link handling for videos, Shorts, playlists and channels.
+- Fixed avatar clipping. Square/rounded now follows the button shape setting in both themes.
 
 ## 0.12.2 - Classic Gloss completion
 
