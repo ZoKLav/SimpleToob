@@ -214,8 +214,6 @@ I have not added an analytics SDK, and I do not upload the local watch-history d
 
 ## Screenshots
 
-## Screenshots
-
 ### Flat
 
 <p align="center">
