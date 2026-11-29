@@ -233,38 +233,116 @@ I keep the release history below. The feature descriptions above describe the cu
 <details>
 <summary>Full release history</summary>
 
-### 0.10.1 - website-based subscription checks
+## 0.12.2 - Classic Gloss completion
 
-- Replaced the failing XML-feed subscription checker with normal YouTube channel-page requests. The app extracts upload data from the page and displays it through the native interface.
-- Removed the 64-channel cutoff and the previous 90-second scan budget. Checks now work through the full subscription list.
-- Limited simultaneous channel checks to two worker requests, reduced to one during video or audio playback.
-- Changed the default check interval to **six hours**. Available intervals are 15 minutes, 30 minutes, one hour, two hours, six hours, twelve hours, and 24 hours. Previously saved interval selections are preserved.
-- Changed **Check now** to immediately check the complete list, bypassing the normal interval and recent-failure cooldown.
-- Added progress updates while channels are being checked.
-- Separated subscription-check failures from account-notification failures. An account inbox problem no longer increases the failed-subscription count.
-- Added clearer failure messages for connection problems, timeouts, unavailable channels, request limiting, blocked requests, consent or verification pages, and unsupported page layouts.
-- Added a short cooldown for recently failed automatic checks. Manual checks can retry immediately.
-- Added support for current channel video-card layouts, including cards with a single metadata row and abbreviated upload ages.
-- Added upload-age parsing for seconds through years, plus ISO publication dates.
+- Completed Classic Gloss styling for Home controls, including Popular now, For you, Music, Gaming, and Trailers.
+- Centered the empty search hint horizontally and vertically, with balanced controls on either side.
+- Added raised surfaces to video cards and subscription rows.
+- Fixed thumbnail loading covering the themed background. Frames and glass reflections now remain above loaded images.
+- Extended artwork framing to channel pictures, account pictures, audio artwork, and watch-queue thumbnails.
+- Added glossy music transport buttons with matching play/pause glyphs.
+- Added styled active states for shuffle and repeat.
+- Added glossy tab headers and embossed titles.
+- Themed Sign in / switch account, Verify saved session, and Remove saved session.
+- Fixed Classic Gloss outlined buttons losing their gradients and bevels.
+- Adjusted borders and bevels to scale with display density.
+- Preserved content padding inside framed rows.
+- Added matching Gaming and Trailers icons.
+
+## 0.12.1 - Audio integration and interface fixes
+
+- Moved Audio into the main tab interface with the shared navigation bar.
+- Removed the duplicate Audio player shortcut from Settings.
+- Connected Audio to normal Back navigation and tab-state restoration.
+- Preserved the displayed audio queue while its media controller reconnects after app switching.
+- Reworked app-resume handling to address disappearing interface sections.
+- Changed Subscriptions, Saved, and History to refresh their data in place while preserving the current list position.
+- Preserved settings scroll position after toggles, option changes, theme changes, and interface recreation.
+- Preserved scroll position in notification and import settings.
+- Changed notification-check progress to update without rebuilding the entire settings page.
+- Cleared stale search focus and dismissed the keyboard when changing tabs.
+- Removed background dimming from option dialogs.
+- Corrected the flat button-appearance and corner-radius icons.
+
+## 0.12.0 - Temporary watch queue and channel playback
+
+- Added a dedicated, memory-only watch queue that clears when the app closes.
+- Kept watch queues separate for each local profile.
+- Added **Add to queue** to video menus throughout browsing, Saved, History, and playlists.
+- Added an **Add to queue** action beneath the video player.
+- Added watch-queue access from the main toolbar, video player, and Library.
+- Added queue playback, reordering, individual removal, and clearing.
+- Added thumbnails, numbered entries, channel names, and a current-video indicator to the queue.
+- Connected the video player's previous/next controls to the current watch queue.
+- Added automatic watch-queue advancement, enabled by default, with its own Playback setting.
+- Added channel **Play all**, which queues up to 50 public videos in channel order and starts playback.
+- Preserved unrelated queued videos when adding a channel batch and avoided duplicate entries.
+- Kept channel collection on background workers, fetching listing metadata without extracting streams for every queued video.
+- Added three-dot menus to playlist video rows.
+- Added custom queue and add-to-queue icons.
+- Fixed Text icon-color mode to consistently use the theme's text color.
+- Added translations for the new queue controls and messages across all seven interface languages.
+
+## 0.11.0 - Theme packs, custom icons, and subscription dots
+
+### Appearance
+
+- Introduced **Flat minimal** and **Classic gloss** theme packs.
+- Added separate icon styles for both packs.
+- Added independent theme-pack and icon-pack selection.
+- Added **Follow theme**, **Outlined**, and **Filled** button styles.
+- Added Pack colors, Accent, Text, and Custom icon-color modes.
+- Added custom hexadecimal icon colors and adjustable gloss strength.
+- Integrated the packs with the existing light/dark mode, dark-gray brightness, tone, accent, font, radius, and square-button settings.
+- Added custom styling for shared buttons, switches, sliders, dialogs, selectors, toolbars, and player actions.
+- Added Flat minimal and Classic gloss launcher-icon choices alongside the existing launcher icons.
+- Replaced generic notification icons with custom upload, account, download, and music icons.
+- Added custom media-notification transport icons.
+- Added scalable, cached vector drawing for application icons.
+- Made appearance changes refresh previously opened screens when returning to them.
+
+### Subscription dots
+
+- Added unread dots beside subscribed channels whose latest known upload has not been played.
+- Tracked viewed state locally without requiring an account.
+- Cleared the corresponding dot when video or audio playback starts.
+- Used existing watch history to recognize previously played uploads.
+- Kept viewed markers working when ordinary watch-history recording is disabled.
+- Kept viewed state separate for each local profile.
+- Added long-press actions to open the latest upload and mark it viewed or unviewed.
+- Added **Mark all latest uploads viewed**.
+- Added a toggle for subscription unread dots.
+- Connected dot updates to scheduled subscription checks independently of Android notification permission.
+- Added translations for theme controls and viewed-state actions across all seven interface languages.
+
+## 0.10.1 - Website-based subscription checking
+
+- I replaced the failing XML-feed checker with background requests to public YouTube channel Videos pages.
+- Removed the previous 64-channel cutoff and 90-second scan budget so checks work through the complete subscription list.
+- Used two channel-checking workers, reduced to one during video or audio playback.
+- Changed the default checking interval to **six hours**, while preserving previously saved interval selections.
+- Expanded interval choices to 15 minutes, 30 minutes, one hour, two hours, six hours, twelve hours, and 24 hours.
+- Changed **Check now** to check the complete list immediately, bypassing the normal interval and recent-failure cooldown.
+- Added live progress updates during subscription checks.
+- Separated channel-check failures from account-notification failures.
+- Added clearer messages for connection failures, timeouts, unavailable channels, request limiting, verification pages, and unsupported layouts.
+- Added a cooldown for failed automatic checks, with immediate retries available manually.
+- Added support for newer channel-card layouts, abbreviated upload ages, and ISO publication dates.
 - Added publication-date extraction from the newest video's watch-page metadata when available.
-- Cached the newest video's publication information so unchanged channels do not need another watch-page lookup on every check.
-- Changed website upload detection to compare video IDs against locally stored history. Relative upload ages no longer determine whether an already-seen video is new.
-- Retained quiet first-check baselines, including channels that initially have no videos.
-- Added filtering for advertisements, identifiable upcoming premieres, and live/upcoming badges in the channel upload reader.
-- Checked that returned pages identify the expected channel and expose the Videos tab.
-- Added compressed HTML requests, response-size limits, timeouts, cancellation handling, and restricted redirects. Public channel requests do not send account cookies or load the page's images, scripts, or video streams.
-- Preserved completed channel results when Android interrupts a background check. Remaining work can continue on a later check.
-- Allowed background date updates for latest-upload sorting even when upload notifications are disabled.
-- Connected the main Settings sorting toggle to update scheduling immediately.
-- Updated notification settings explanations and error messages across all seven interface languages.
+- Cached known publication dates for unchanged latest uploads.
+- Changed new-upload detection to compare video IDs against locally stored history, preventing changing relative ages from making old videos appear new.
+- Preserved quiet first-check baselines, including channels that initially have no uploads.
+- Filtered advertisements, identifiable upcoming premieres, and live/upcoming badges from upload checks.
+- Checked that returned pages identify the expected channel and selected Videos tab.
+- Added compressed requests, timeouts, cancellation handling, response-size controls, and restricted redirects.
+- Preserved completed channel results when a background check is interrupted.
+- Allowed latest-upload sorting to refresh without enabling upload notifications.
+- Connected the sorting toggle directly to update scheduling.
+- Updated notification explanations and error messages across all seven interface languages.
+- Consolidated internal helper files for easier source uploads through GitHub's web uploader.
+- Standardized source downloads to contain only `app/src/main`.
 
-### 0.10.0 - version reporting
-
-- Fixed the outdated About-page version.
-- Changed About and Diagnostics to read the installed package's actual version.
-- Removed hardcoded release numbers from translated About labels.
-
-### 0.10.0 - notifications and subscription sorting
+### 0.10.0 - notifications, version reporting, and subscription sorting
 
 - Added separate opt-in controls for subscription upload notifications and signed-in account notifications.
 - Added a native notification inbox, accessible from the toolbar bell and Account page.
@@ -279,31 +357,9 @@ I keep the release history below. The feature descriptions above describe the cu
 - Added separate background workers for update checking and retained serialized database access.
 - Allowed subscription checks during playback.
 - Initially introduced XML-feed checking with a 64-channel limit and rotating batches. I replaced that implementation in 0.10.1 after it failed in practice.
-
-### 0.10.0 - My channel
-
-- Added **My channel** to the Account page.
-- Added automatic discovery of the selected account's public channel link when YouTube provides it.
-- Added a manually configurable public channel URL or handle.
-- Made saved public-channel access available without signing in.
-- Kept channel bookmarks separate by local profile and account.
-- Made explicitly saved channel links take priority over automatic discovery.
-- Opened the channel through the existing native channel-video interface, with normal video and Audio playback available.
-
-### 0.10.0 - sign-in and account handling
-
-- Reworked sign-in verification so a constantly redirecting page does not have to settle before its session can be checked.
-- Preserved explicit Google account-selection hints and checked that returned account context matches.
-- Added a verified account-name confirmation before replacing the saved app session.
-- Reused an existing signed-in landing page where available.
-- Added support for older website configuration fields.
-- Added **Restart account window** and **Clear sign-in web data** recovery options.
-- Preserved the existing saved app account when a replacement session fails verification.
-- Kept local collections intact during sign-in recovery.
-- Added safeguards against stale callbacks, account changes during requests, and older inbox refreshes overwriting newer results.
-- Separated private inbox caches and notification actions by profile, account, and session revision.
-- Cancelled obsolete account work and notification cards when the active session changes.
-- Used private lock-screen visibility for notification content.
+- Fixed the outdated About-page version.
+- Changed About and Diagnostics to read the installed package's actual version.
+- Removed hardcoded release numbers from translated About labels.
 
 ### 0.9.0 - Creature Comforts
 
