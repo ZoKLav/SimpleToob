@@ -214,17 +214,33 @@ I have not added an analytics SDK, and I do not upload the local watch-history d
 
 ## Screenshots
 
-<p><img src="./screenshots/1.png" alt="SimpleToob screenshot 1" width="700"></p>
+## Screenshots
 
-<p><img src="./screenshots/2.png" alt="SimpleToob screenshot 2" width="700"></p>
+### Flat
 
-<p><img src="./screenshots/3.png" alt="SimpleToob screenshot 3" width="700"></p>
+<p align="center">
+  <img src="screenshots/flat/1.png" width="32%" />
+  <img src="screenshots/flat/2.png" width="32%" />
+  <img src="screenshots/flat/3.png" width="32%" />
+</p>
+<p align="center">
+  <img src="screenshots/flat/5.png" width="32%" />
+  <img src="screenshots/flat/4.png" width="32%" />
+  <img src="screenshots/flat/6.png" width="32%" />
+</p>
 
-<p><img src="./screenshots/4.png" alt="SimpleToob screenshot 4" width="700"></p>
+### Skeuomorphic
 
-<p><img src="./screenshots/5.png" alt="SimpleToob screenshot 5" width="700"></p>
-
-<p><img src="./screenshots/6.png" alt="SimpleToob screenshot 6" width="700"></p>
+<p align="center">
+  <img src="screenshots/skeumorphic/1.png" width="32%" />
+  <img src="screenshots/skeumorphic/2.png" width="32%" />
+  <img src="screenshots/skeumorphic/3.png" width="32%" />
+</p>
+<p align="center">
+  <img src="screenshots/skeumorphic/4.png" width="32%" />
+  <img src="screenshots/skeumorphic/5.png" width="32%" />
+  <img src="screenshots/skeumorphic/6.png" width="32%" />
+</p>
 
 ## Complete changelog
 
