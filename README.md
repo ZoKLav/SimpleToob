@@ -247,15 +247,70 @@ I keep the release history below. The feature descriptions above describe the cu
 <details>
 <summary>Full release history</summary>
 
-## 0.12.3 B32
+## 0.13.0 - Native account and channel switching
 
-I fixed the sign-in failure that left the app hanging after password submission. The browser was cancelling legitimate Google redirects, including account recovery and setup pages.
+- replaced YouTube's cramped web channel picker with a native account switcher, including account names, pictures, and the currently selected account.
+- added separately saved sessions for multiple Google accounts and YouTube channels. Returning to a saved account restores its own session and imported collections.
+- removed automatic sign-in finishing. The sign-in page stays open until Finish sign-in is tapped, followed by an explicit channel choice and Use this account confirmation.
+- follow YouTube's own supplied channel-selection link when available and verify the resulting identity before saving it. Failed, cancelled, or stale switches keep the previous account active.
+- migrate an existing saved login into the new account list without requiring a fresh sign-in.
+- added Add Google account, Choose a YouTube channel, and Use without an account. Removing one saved account leaves other sessions and local collections intact.
+- refresh account-specific feeds and apply the existing import-after-switch setting when the selected account changes.
+- removed the old desktop-picker layout injection and automatic web-picker routing, and translated the new native controls into all seven interface languages.
+- kept the Java browser/session backend, background request workers, and the working Google sign-in redirect handling.
 
-- Removed hostname filtering from HTTPS sign-in navigation, allowing Google's regional pages, CAPTCHA steps, recovery prompts and organization-managed SSO to continue.
-- Reworked session handling around the Java browser and request engine, including cookie updates and account verification before saving a session.
-- Improved handling of closed sign-in windows and browser helper windows.
-- Added **Sign-in diagnostics** to the account-window menu, with a **Copy report** button. Reports exclude passwords, session cookies and page contents.
-- Removed the unused authentication state machine and legacy rendering compatibility code.
+## 0.12.3 - Fix blocked Google sign-in redirects (build 32)
+
+- removed hostname filtering from the interactive HTTPS sign-in browser. It no longer cancels Google's GDS recovery/profile prompts, regional redirects, CAPTCHA resources, or organization-managed SSO pages because a hostname is missing from a list.
+- separated browser navigation from the existing cookie-storage scope. Native YouTube account requests keep their current transport and cookie rules.
+- removed the unused handoff state machine and the unused software-rendering compatibility overload. The Java browser, session engine, background workers, account confirmation, and in-app diagnostics remain in place.
+
+## 0.12.3 - Browser cancellation diagnostics (build 31)
+
+- added Sign-in diagnostics to the account window menu, with a Copy report button.
+- record the Java browser's navigation decisions, explicit loading cancellations, popup limits, window changes, renderer exits, and account handoff stages in a bounded report.
+- exclude passwords, cookie values, page contents, headers, and URL paths or parameters from the report.
+
+## 0.12.3 - Sign-in completion handoff (build 30)
+
+- made Finish sign-in check the current browser session even when Google's page remains open after the password step. YouTube still verifies the account before I offer to save it.
+- handle the original sign-in window closing instead of leaving its inactive view on screen. The app checks the transferred session and offers Retry if no usable session arrived.
+- keep a background helper window closing from cancelling verification on the foreground page.
+- preserve the pending browser profile across activity recreation after its window closes.
+
+## 0.12.3 - Browser layer and sign-in identity (build 29)
+
+- moved browser windows, history, page loading, popups, and lifecycle handling into a reusable Java browser tab underneath the account interface.
+- restored the installed engine's default identity for interactive sign-in. Native YouTube WEB requests keep their separate request context.
+- enabled normal browser-created helper windows, kept automatic blank helpers behind the active form, and bounded the number of windows.
+- start a fresh pending login instead of restoring a rejection page created with the earlier desktop identity. Existing verified sessions are retained.
+- stop an expired sign-in candidate from falling back to a different saved account's cookie store.
+- included the Gradle configuration alongside the app source so the browser dependency is part of the project.
+
+## 0.12.3 - Browser and session engine rebuild (build 28)
+
+- replaced the hidden sign-in page and native password-form adapter with a full-size interactive browser window. Google handles its own forms and security checks directly.
+- added a Java session engine shared by the sign-in browser and account request workers. Response cookies now rotate in that session instead of being discarded.
+- separated pending sign-ins from the saved account. Closing or failing a sign-in keeps the working account and local collections.
+- gave each account session its own browser profile where the installed browser runtime supports profiles, with a scoped cookie-store fallback for older runtimes.
+- moved public extraction and account requests onto the same bounded Java HTTP transport. Account writes are never automatically replayed after a redirect.
+- removed the sign-in form polling and synthetic password submission. Browser navigation and page state stay in place when switching away and returning.
+- kept the displayed version at 0.12.3 and increased the internal update number.
+
+## 0.12.5 - Stop sign-in warnings from trapping the login page
+
+- removed modal warnings from automatic account-page navigation and load errors, so repeated requests cannot keep covering the form or stealing focus.
+- allowed Google’s published regional account domains and normal cookie sign-in pages inside the account window, while keeping native account requests restricted as before.
+- stopped blank browser-helper URLs and app redirects pointing at the current page from restarting the login document.
+- restricted redirect-counter resets to actual touch or keyboard input. Page navigation flags can no longer reset the counter.
+- added deduplicated sign-in diagnostics containing only destination schemes and hostnames, with no paths, query strings, account details or session values.
+
+## 0.12.4 - Keep sign-in profile selection open
+
+- stopped automatic session detection from hiding the sign-in page before an account or channel has been chosen. Account checking now begins with Finish sign-in.
+- kept YouTube app-opening redirects inside the account window so they cannot close it and jump to Home.
+- changed saved browser sessions to open the channel chooser instead of going straight to the previously selected account.
+- canceled stale checks when the page changes or receives input, and expanded recognition of mobile account and channel selection pages.
 
 ## 0.12.3 - final touches
   
