@@ -1,6 +1,6 @@
 # SimpleToob
 
-## Version 0.13 - Minor Fixes
+## Version 0.14.0 - Minor Fixes
 
 I built SimpleToob for people who want to watch YouTube without surrendering the interface to a marketing department. It has native video playback, local subscriptions and playlists, downloads, comments, background audio, optional account integration, and enough customization to keep somebody else's design committee out of your way.
 
@@ -13,7 +13,7 @@ The official YouTube app is not required, and there is no personal API key or Go
 | Requirement | Version |
 | --- | --- |
 | Minimum Android version | Android 8.0 Oreo, API 26 |
-| Current version | 0.13 |
+| Current version | 0.14 |
 
 SponsorBlock, upload notifications, and account notifications start disabled. Uploading videos is deliberately left out; I built this client for watching and listening.
 
@@ -246,6 +246,55 @@ I keep the release history below. The feature descriptions above describe the cu
 
 <details>
 <summary>Full release history</summary>
+
+## 0.14.0 - Afterburner Tribute
+
+- added Afterburner Tribute as a third theme pack, inspired by A.C.R. Development’s CM9/CM10 Afterburner theme and aircraft instrument panels.
+- drew carbon-fiber gradient surfaces with red and orange illuminated edges, blue exhaust-flame details, and original aviation/HUD icons.
+- themed the search bar, tab headers, navigation, video and subscription cards, audio controls, settings, dialogs, progress bars, switches, selection controls, and unread dots.
+- added separate Glow strength and Carbon fiber strength controls, including zero-effect settings. The pack supports light and dark modes, custom icon colors, and the existing square/rounded button setting.
+- save the Afterburner accent separately so selecting or customizing it preserves the other packs’ accent. Its icon pack can also be used independently.
+- added a matching optional launcher icon with an aircraft/play silhouette and blue exhaust.
+- kept the effects static, reused small carbon textures, and cached vector paths.
+- translated the new appearance controls into all seven interface languages.
+
+## 0.13.4 - YouTube link handling
+
+- registered YouTube website domains with Android App Links so they appear in supported-link settings. Normal web links, typed links, and native YouTube schemes retain separate matching rules.
+- added a native Open YouTube links settings screen with Android’s current per-domain status, a direct setup button, and automatic status refresh after returning from system settings.
+- handle shared styled text, HTML links, and links supplied through Android ClipData, including Discord-style share links.
+- added bounded handling for YouTube attribution and redirect links, plus formatted links copied from messages. Video timestamps, playlists, and channel destinations are preserved.
+- documented Android’s one-time supported-link approval and the handoff needed when another app keeps links in its own browser.
+- translated the new link controls into all seven interface languages.
+
+## 0.13.3 - Finish sign-in correction
+
+- fixed account selection during a first sign-in requiring an already-saved login. Pending browser sessions now use the same candidate-session scope for both loading the picker and checking the chosen account.
+- enabled Use this account when the picker contains one account. The explicit button tap verifies and saves that displayed account; multiple-account selection still asks for a choice and confirmation.
+- disable the footer while a check is running and restore its action after a failed attempt. Expired account lists reload before another confirmation attempt.
+- include early channel-selection scope failures in the diagnostic stage instead of recording only a generic verification failure.
+- retain profile and session-revision checks, so switching profiles, signing out, or replacing the account invalidates old callbacks.
+
+## 0.13.2 - Account-list compatibility and fallback
+
+- added a bounded desktop WEB fallback when the mobile account-list response contains no usable channels. The selected Google account, YouTube channel, and visitor metadata stay intact.
+- read desktop client metadata through a private cookie copy. This does not navigate the visible sign-in page or replace its session.
+- added confirmation through the current-account menu when a full channel list is unavailable. I require a recognized current-account header and a channel link or handle before offering that fallback identity.
+- fixed account sections being mistaken for separate Google accounts. Channels grouped under separate headings retain the selected account unless the response explicitly supplies another account index.
+- read account indices supplied by section headers and recognize bare account rows inside account sections.
+- use the same account-list compatibility path when verifying saved sessions, preserving import ownership and account identity checks.
+- added response-shape flags and row counts to diagnostics without names, email addresses, identifiers, cookies, or page content.
+- keep disabled channels and ambiguous or mismatched identities from becoming a confirmed account through fallback handling.
+
+## 0.13.1 - Preserve the signed-in page during account handoff
+
+- use the request context already loaded by the sign-in page, including its account, channel, browser identity, and mobile or desktop client headers. The handoff no longer discards that selection and blindly fetches another home-page context.
+- keep the sign-in browser visible and running until the account list is ready. Finishing and saving still require explicit taps.
+- use the confirmed account-list response when selecting the currently active channel, without another home-page fetch that could change the selected context.
+- allow longer, bounded read-only sign-in redirect chains for regional Google cookie bridges. Requests retain normal cookie-origin rules, and account writes are never automatically replayed.
+- retain cookies missing from a provider's detailed session export using an origin-scoped fallback, while preserving known cookie attributes.
+- distinguish page metadata, session capture, account-list loading, channel selection, verification, and saving in the diagnostic report. Failures include fixed reason codes and HTTP status without exposing credentials or page content.
+- ignore duplicate completion callbacks after an account check has ended and distinguish a new channel-selection attempt from the initial Finish sign-in action.
 
 ## 0.13.0 - Native account and channel switching
 
