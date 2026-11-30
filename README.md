@@ -1,6 +1,6 @@
 # SimpleToob
 
-## Version 0.14.0 - Minor Fixes
+## Version 0.15.3
 
 I built SimpleToob for people who want to watch YouTube without surrendering the interface to a marketing department. It has native video playback, local subscriptions and playlists, downloads, comments, background audio, optional account integration, and enough customization to keep somebody else's design committee out of your way.
 
@@ -13,7 +13,7 @@ The official YouTube app is not required, and there is no personal API key or Go
 | Requirement | Version |
 | --- | --- |
 | Minimum Android version | Android 8.0 Oreo, API 26 |
-| Current version | 0.14 |
+| Current version | 0.15.3 |
 
 SponsorBlock, upload notifications, and account notifications start disabled. Uploading videos is deliberately left out; I built this client for watching and listening.
 
@@ -246,6 +246,42 @@ I keep the release history below. The feature descriptions above describe the cu
 
 <details>
 <summary>Full release history</summary>
+
+## 0.15.3 - Fix Home grid crashes in touch mode
+
+- fixed the Home crash that requested video -1 from a loaded list. The grid was using an inherited scroll-restoration method that leaves its selected position invalid in touch mode.
+- switched restoration to GridView's own selection path and apply the saved pixel offset after a valid row has been laid out.
+- clamp restored video positions and discard outdated restoration callbacks when a newer position is requested.
+- automatically retry normal cards once after updating from the recovery build, while retaining its saved diagnostic report. Later failures can still use the basic-list fallback.
+
+## 0.15.2 - Video grid recovery and saved diagnostics
+
+- added a basic single-column fallback when video cards fail during binding, measurement, layout, drawing, or resizing. The fallback keeps video playback and the three-dot actions available.
+- remember the fallback after restarting the app so a failed grid does not repeatedly block Home.
+- retain the grid exception type, code location, and rendering stage in the in-app diagnostics. Exception messages, page data, cookies, and passwords are excluded from the saved grid trace.
+- added Copy report and Retry normal video layout to Playback diagnostics. Choosing a video layout also retries the normal renderer.
+- guarded recycled-card tags before reusing them and translated the new controls into all seven interface languages.
+
+## 0.15.1 - Afterburner background and bundled notices
+
+- removed the blue flame drawing from the Afterburner background, including its path and exhaust shader.
+- aligned the carbon-fiber weave horizontally and vertically instead of rotating it diagonally.
+- changed the background to a vertical gradient from dark at the bottom to medium gray at the top, with lighting that remains visible over the carbon texture.
+- consolidated bundled notices, full license text, and informational dependency descriptors into one `NOTICES.txt` asset. I retained the text and removed the separate duplicate resource entries.
+- made Open-source notices display that single bundled file inside the app. Runtime data, registrations, and version metadata remain available to the libraries.
+- removed the obsolete separate license blurb and updated the theme description in all seven interface languages.
+
+## 0.15.0 - Adaptive video layouts and woven carbon
+
+- redrew the carbon-fiber texture with diagonal twill hatching, alternating over-and-under bundles, and fine individual strands. The texture still uses a small cached tile.
+- removed the flame from the Afterburner icon artwork and launcher icon, keeping the jet/play design and blue accent details.
+- replaced the Home-only grid with one responsive video-card layout across Home, search, channels, Saved, history, playlists, and the watch queue.
+- calculate columns from the list’s measured width and update them when a foldable opens or closes, the device rotates, or the window is resized. Reflow uses the loaded rows without requesting another feed page.
+- added Automatic, Single column, and Compact rows modes; separate phone and large-screen column settings; preferred visible rows; automatic minimum card width; card spacing; and video title lines.
+- keep text readable when density settings are too tight. Thumbnails crop rather than stretch, and columns reduce when a window is too narrow.
+- retain loaded browse and playlist pages, continuation state, and scroll position across configuration changes. The watch queue also restores its position.
+- added a quick layout choice to browse menus and replaced the older Home grid and compact-card switches with the shared layout controls. Existing saved choices carry forward.
+- translated the new layout controls into all seven interface languages.
 
 ## 0.14.0 - Afterburner Tribute
 
