@@ -827,6 +827,24 @@ final class I18n {
         LABELS.put("YouTube subscription",R.string.ui_youtube_subscription_a671d2);
         LABELS.put("YouTube URL, embed code or video ID",R.string.ui_youtube_url_embed_code_or_video_id_190223);
         LABELS.put("Zoom",R.string.ui_zoom_9b3cbe);
+        LABELS.put("Switch account",R.string.ui_switch_account_a28b02);
+        LABELS.put("Add Google account",R.string.ui_add_google_account_cf3bdb);
+        LABELS.put("Use without an account",R.string.ui_use_without_an_account_c138ea);
+        LABELS.put("Current account",R.string.ui_current_account_bc97ca);
+        LABELS.put("Saved on this device",R.string.ui_saved_on_this_device_87222e);
+        LABELS.put("Loading saved accounts\u2026",R.string.ui_loading_saved_accounts_a62bc8);
+        LABELS.put("Loading YouTube channels\u2026",R.string.ui_loading_youtube_channels_dba225);
+        LABELS.put("Switching account\u2026",R.string.ui_switching_account_258794);
+        LABELS.put("Loading available accounts\u2026",R.string.ui_loading_available_accounts_3b62c7);
+        LABELS.put("Checking the selected channel\u2026",R.string.ui_checking_the_selected_channel_a5e2dc);
+        LABELS.put("Remove saved account?",R.string.ui_remove_saved_account_faf2b0);
+        LABELS.put("Local playlists, subscriptions and history stay on this device.",R.string.ui_local_playlists_subscriptions_and_history_stay_on_th_715691);
+        LABELS.put("Add an account to keep its session on this device.",R.string.ui_add_an_account_to_keep_its_session_on_this_device_0c22aa);
+        LABELS.put("Saved accounts \u00b7 hold an account to remove it",R.string.ui_saved_accounts_hold_an_account_to_remove_it_6a4a50);
+        LABELS.put("Choose a channel to save and use in SimpleToob.",R.string.ui_choose_a_channel_to_save_and_use_in_simpletoob_de1b2d);
+        LABELS.put("Choose the YouTube channel to use in SimpleToob.",R.string.ui_choose_the_youtube_channel_to_use_in_simpletoob_b7b450);
+        LABELS.put("Use this account in SimpleToob?",R.string.ui_use_this_account_in_simpletoob_76b9f5);
+        LABELS.put("Sign in again",R.string.ui_sign_in_again_7842ff);
         // END GENERATED LABELS
     }
     private I18n(){}

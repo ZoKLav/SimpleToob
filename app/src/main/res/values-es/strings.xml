@@ -817,4 +817,22 @@
     <string name="ui_youtube_subscription_a671d2" formatted="false">"Suscripción de YouTube"</string>
     <string name="ui_youtube_url_embed_code_or_video_id_190223" formatted="false">"URL de YouTube, código de inserción o ID de vídeo"</string>
     <string name="ui_zoom_9b3cbe" formatted="false">"Zoom"</string>
+    <string name="ui_switch_account_a28b02" formatted="false">"Cambiar de cuenta"</string>
+    <string name="ui_add_google_account_cf3bdb" formatted="false">"Añadir cuenta de Google"</string>
+    <string name="ui_use_without_an_account_c138ea" formatted="false">"Usar sin cuenta"</string>
+    <string name="ui_current_account_bc97ca" formatted="false">"Cuenta actual"</string>
+    <string name="ui_saved_on_this_device_87222e" formatted="false">"Guardada en este dispositivo"</string>
+    <string name="ui_loading_saved_accounts_a62bc8" formatted="false">"Cargando cuentas guardadas…"</string>
+    <string name="ui_loading_youtube_channels_dba225" formatted="false">"Cargando canales de YouTube…"</string>
+    <string name="ui_switching_account_258794" formatted="false">"Cambiando de cuenta…"</string>
+    <string name="ui_loading_available_accounts_3b62c7" formatted="false">"Cargando cuentas disponibles…"</string>
+    <string name="ui_checking_the_selected_channel_a5e2dc" formatted="false">"Comprobando el canal seleccionado…"</string>
+    <string name="ui_remove_saved_account_faf2b0" formatted="false">"¿Eliminar la cuenta guardada?"</string>
+    <string name="ui_local_playlists_subscriptions_and_history_stay_on_th_715691" formatted="false">"Las listas, suscripciones y el historial locales se conservan en este dispositivo."</string>
+    <string name="ui_add_an_account_to_keep_its_session_on_this_device_0c22aa" formatted="false">"Añade una cuenta para guardar su sesión en este dispositivo."</string>
+    <string name="ui_saved_accounts_hold_an_account_to_remove_it_6a4a50" formatted="false">"Cuentas guardadas · mantén pulsada una cuenta para eliminarla"</string>
+    <string name="ui_choose_a_channel_to_save_and_use_in_simpletoob_de1b2d" formatted="false">"Elige un canal para guardarlo y usarlo en SimpleToob."</string>
+    <string name="ui_choose_the_youtube_channel_to_use_in_simpletoob_b7b450" formatted="false">"Elige el canal de YouTube que usarás en SimpleToob."</string>
+    <string name="ui_use_this_account_in_simpletoob_76b9f5" formatted="false">"¿Usar esta cuenta en SimpleToob?"</string>
+    <string name="ui_sign_in_again_7842ff" formatted="false">"Volver a iniciar sesión"</string>
 </resources>

@@ -40,8 +40,8 @@ public final class LoginNavigation {
     }
     static boolean helperPage(String url){try{String scheme=URI.create(url).getScheme();return scheme!=null&&Arrays.asList("about","javascript","blob","data").contains(scheme.toLowerCase(Locale.ROOT));}catch(Exception invalid){return false;}}
     /** Automatic checks never interrupt a live challenge just because old cookies exist. */
-    static boolean canInspect(String url,boolean signedCookies,boolean requested,boolean closed){
-        return signedCookies&&(requested||closed||selectionContext(url));
+    static boolean canInspect(boolean signedCookies,boolean requested){
+        return signedCookies&&requested;
     }
     static Decision decision(String requested,String current,boolean mainFrame){
         if(!mainFrame){try{String scheme=URI.create(requested).getScheme();if("https".equalsIgnoreCase(scheme)||"http".equalsIgnoreCase(scheme)||helperPage(requested))return new Decision(Action.CONTINUE,"");}catch(Exception invalid){}return new Decision(Action.IGNORE,"");}
@@ -107,7 +107,6 @@ final class AccountRoutes {
         try{URI u=URI.create(requested);String path=u.getPath();if(WebJson.youtube(requested)&&(path==null||path.isEmpty()||path.equals("/")||path.equals("/account")||path.equals("/account/")))return SIGN_IN;return requested;}catch(Exception e){return SIGN_IN;}
     }
     public static boolean channel(String url){if(!WebJson.youtube(url))return false;try{String p=URI.create(url).getPath();return p!=null&&(p.equals("/account")||p.equals("/account/")||p.startsWith("/@")||p.startsWith("/channel/")||p.startsWith("/user/")||p.startsWith("/c/"));}catch(Exception e){return false;}}
-    static String browserEntry(String requested,boolean signedIn,Integer account){String target=entry(requested);if(!SIGN_IN.equals(target)||!signedIn)return target;return "https://www.youtube.com/channel_switcher"+(account!=null&&account>=0&&account<=99?"?authuser="+account:"");}
     /** Web-only destinations for an app-opening redirect received during sign-in. */
     static String browserTarget(String url){return browserTarget(url,0);}
     private static String browserTarget(String url,int depth){
@@ -141,45 +140,4 @@ final class AccountRoutes {
 final class LoginWebSettings {
     private LoginWebSettings(){}
     static void apply(WebView web,int textZoom){WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMediaPlaybackRequiresUserGesture(true);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setUseWideViewPort(true);s.setLoadWithOverviewMode(false);s.setTextZoom(Math.max(75,Math.min(200,textZoom)));s.setSupportZoom(true);s.setBuiltInZoomControls(true);s.setDisplayZoomControls(false);web.setInitialScale(0);web.setLayerType(View.LAYER_TYPE_NONE,null);}
-    /** Presentation only: leave Google's credential pages and YouTube's account actions intact. */
-    static void fitChooser(WebView web,String url){
-        if(LoginNavigation.selectionContext(url)&&LoginNavigation.choosing(url))web.evaluateJavascript(CHOOSER_LAYOUT,null);
-    }
-    static final String CHOOSER_LAYOUT="""
-        (()=>{
-            if(location.protocol!=='https:'||!/(^|\\.)youtube\\.com$/.test(location.hostname)||location.hostname==='consent.youtube.com')return;
-            if(!/^\\/(channel_switcher|account_switcher|select_site|selectaccount|select_account|selectchannel|select_channel|accounts|feed\\/account)(\\/|$)/.test(location.pathname))return;
-            let viewport=document.querySelector('meta[name="viewport"]');
-            if(!viewport){viewport=document.createElement('meta');viewport.name='viewport';document.head.appendChild(viewport);}
-            viewport.content='width=device-width,initial-scale=1';
-            if(document.getElementById('simpletoob-channel-picker-style'))return;
-            const style=document.createElement('style');style.id='simpletoob-channel-picker-style';
-            style.textContent=`
-                html,body,ytd-app{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
-                body{margin:0!important}
-                ytd-masthead,ytd-settings-sidebar-renderer,ytd-guide-renderer,ytd-mini-guide-renderer{display:none!important}
-                #page-manager.ytd-app{margin:0!important}
-                ytd-settings{display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:16px!important;box-sizing:border-box!important}
-                ytd-settings #content,ytd-settings #content-wrapper,ytd-settings #main,ytd-settings #main-content,
-                yt-account-channel-list-renderer,ytd-account-channel-list-renderer,ytd-channel-switcher-renderer{
-                    width:100%!important;max-width:100%!important;min-width:0!important;margin-inline:0!important;box-sizing:border-box!important
-                }
-                yt-account-channel-list-renderer,ytd-account-channel-list-renderer,ytd-channel-switcher-renderer{display:block!important}
-                yt-account-channel-list-renderer #contents,yt-account-channel-list-renderer #items,
-                ytd-account-channel-list-renderer #contents,ytd-channel-switcher-renderer #contents{
-                    display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;min-width:0!important
-                }
-                yt-account-channel-card-renderer,ytd-account-channel-card-renderer,ytd-account-item-renderer,yt-account-item-renderer{
-                    display:flex!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;box-sizing:border-box!important
-                }
-                yt-account-channel-card-renderer #channel-info,ytd-account-channel-card-renderer #channel-info{min-width:0!important;flex:1!important}
-                yt-account-channel-card-renderer #channel-title,yt-account-channel-card-renderer #channel-name,
-                yt-account-channel-card-renderer #title,yt-account-channel-card-renderer #name,
-                ytd-account-channel-card-renderer #channel-title,ytd-account-item-renderer #account-name{
-                    min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important
-                }
-            `;
-            document.head.appendChild(style);
-        })()
-        """;
 }

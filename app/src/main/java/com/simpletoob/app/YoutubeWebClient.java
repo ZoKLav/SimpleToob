@@ -12,7 +12,7 @@ public final class YoutubeWebClient {
     private void pinCheck()throws Exception{if(!pinnedProfile.isEmpty()&&(!pinnedProfile.equals(vault.profile())||!pinnedRevision.equals(vault.revision())||candidate==null&&!browserProbe&&!vault.present()))throw problem("Account changed; import stopped.");}
     private JSONObject context;private String cookie="",visitor="",identity="";private String activeProfile="",activeRevision="";
     private BrowserEngine.BrowserSession browser;private YoutubeAccountProtocol.Session browserSelection;
-    private long bootstrapAt;private int accountIndex;private String delegated="";private boolean selectedContext;
+    private long bootstrapAt;private int accountIndex;private String delegated="";private boolean selectedContext;private JSONObject accountsData;
     public YoutubeWebClient(SessionVault vault,Prefs prefs){this(vault,prefs,null);}
     YoutubeWebClient(SessionVault vault,Prefs prefs,YoutubeAccountProtocol.Session candidate){this.vault=vault;this.prefs=prefs;this.candidate=candidate;}
     public static final class Entry{public final String id,title;public Entry(String id,String title){this.id=id;this.title=title;}}
@@ -34,19 +34,48 @@ public final class YoutubeWebClient {
         if(response.has("error"))throw problem("YouTube rejected this action. Sign in again or check the account/channel selected in the app.");
         pinCheck();return response;
     }
-    public AccountCollections.Identity inspectAccount()throws Exception{String requestedProfile=vault.profile();invalidate();bootstrap("",true);JSONObject response=action(YoutubeAccountProtocol.ACCOUNTS_ENDPOINT,YoutubeAccountProtocol.accountsRequest());String name=YoutubeAccountProtocol.selectedName(response);if(selectedContext&&!YoutubeAccountProtocol.selectedChannelMatches(response,delegated))throw problem("YouTube returned a different account context. Choose the account again.");if(name.isEmpty())throw problem("YouTube didn't confirm one selected account/channel. The previous app account was kept.");if(!requestedProfile.equals(vault.profile()))throw problem("Profile changed while verifying; retry.");pinCheck();return AccountCollections.identity(response,delegated);}
+    public AccountCollections.Identity inspectAccount()throws Exception{String requestedProfile=vault.profile();invalidate();bootstrap("",true);JSONObject response=action(YoutubeAccountProtocol.ACCOUNTS_ENDPOINT,YoutubeAccountProtocol.accountsRequest());accountsData=response;String name=YoutubeAccountProtocol.selectedName(response);if(selectedContext&&!YoutubeAccountProtocol.selectedChannelMatches(response,delegated))throw problem("YouTube returned a different account context. Choose the account again.");if(name.isEmpty())throw problem("YouTube didn't confirm one selected account/channel. The previous app account was kept.");if(!requestedProfile.equals(vault.profile()))throw problem("Profile changed while verifying; retry.");pinCheck();return AccountCollections.identity(response,delegated);}
     public String verify()throws Exception{String selectedRevision=vault.revision(),requestedProfile=vault.profile();AccountCollections.Identity identity=inspectAccount();if(!selectedRevision.equals(vault.revision())||!vault.setIdentity(requestedProfile,selectedRevision,identity))throw problem("Account changed during verification; retry.");return identity.name;}
     public synchronized JSONObject homeData(String continuation)throws Exception{pinCheck();JSONObject data=action("browse",continuation.isEmpty()?new JSONObject().put("browseId","FEwhat_to_watch"):new JSONObject().put("continuation",continuation));pinCheck();return data;}
     public String ownChannel()throws Exception{pinCheck();JSONObject data=action("account/account_menu",new JSONObject());String channel=AccountCollections.ownChannel(data);if(channel.isEmpty())throw problem("YouTube did not return a channel link for this account.");pinCheck();return channel;}
     public AccountNotice.Page notifications()throws Exception{JSONObject data=action("notification/get_notification_menu",new JSONObject().put("notificationsMenuRequestType","NOTIFICATIONS_MENU_REQUEST_TYPE_INBOX"));AccountNotice.Page page=AccountNotice.parse(data);if(!page.recognized)throw problem("YouTube returned an unsupported notification inbox. Your saved inbox was kept.");pinCheck();return page;}
     static final class BrowserAccount {final YoutubeAccountProtocol.Session session;final AccountCollections.Identity identity;BrowserAccount(YoutubeAccountProtocol.Session s,AccountCollections.Identity i){session=s;identity=i;}}
-    public BrowserAccount inspectBrowserSession(String cookies,Integer accountHint)throws Exception{return inspectBrowserSession(new YoutubeAccountProtocol.Session(cookies,accountHint==null?0:accountHint,"",false),accountHint);}
-    BrowserAccount inspectBrowserSession(YoutubeAccountProtocol.Session browserSession,Integer accountHint)throws Exception{
-        worker();pinCheck();activeProfile=vault.profile();activeRevision=vault.revision();browserSelection=browserSession;browser=vault.browser().session(browserSession,true);
-        String html=request("https://www.youtube.com/"+(accountHint==null?"":"?authuser="+accountHint),null,true);
+    static final class AccountMenu {final YoutubeAccountProtocol.Session session;final List<AccountChoices.Choice> choices;AccountMenu(YoutubeAccountProtocol.Session s,List<AccountChoices.Choice> c){session=s;choices=Collections.unmodifiableList(c);}}
+    AccountMenu accountMenu()throws Exception{
+        ready();JSONObject data=action(YoutubeAccountProtocol.ACCOUNTS_ENDPOINT,YoutubeAccountProtocol.accountsRequest());
+        JSONObject response=data.optJSONObject("responseContext"),web=response==null?null:response.optJSONObject("mainAppWebResponseContext");if(web!=null&&web.optBoolean("loggedOut"))throw problem("Sign in to this account again.");
+        YoutubeAccountProtocol.Session selection=browser.describe(new YoutubeAccountProtocol.Session("",accountIndex,delegated,true));List<AccountChoices.Choice> choices=AccountChoices.parse(data,selection);
+        if(choices.isEmpty())throw problem("YouTube did not return usable account or channel choices. Your current account was kept.");return new AccountMenu(selection,choices);
+    }
+    AccountMenu inspectBrowserMenu(YoutubeAccountProtocol.Session candidate,Integer hint)throws Exception{
+        worker();pinCheck();activeProfile=vault.profile();activeRevision=vault.revision();browserSelection=candidate;browser=vault.browser().session(candidate,true);
+        String html=request("https://www.youtube.com/"+(hint==null?"":"?authuser="+hint),null,true);
         YoutubeAccountProtocol.Session selected=browser.describe(AccountBootstrap.selection(browser.cookies.get("https://www.youtube.com/"),AccountBootstrap.config(html)));
-        if(accountHint!=null&&selected.account!=accountHint)throw problem("YouTube returned a different account context. Choose the account again.");
-        YoutubeWebClient client=new YoutubeWebClient(vault,prefs,selected).pin(activeProfile,activeRevision);AccountCollections.Identity identity=client.inspectAccount();pinCheck();return new BrowserAccount(browser.describe(selected),identity);
+        if(hint!=null&&selected.account!=hint)throw problem("YouTube returned a different account context. Choose the account again.");
+        return new YoutubeWebClient(vault,prefs,selected).pin(activeProfile,activeRevision).accountMenu();
+    }
+    BrowserAccount inspectChoice(AccountMenu menu,AccountChoices.Choice choice)throws Exception{
+        worker();pinCheck();if(!menu.choices.contains(choice))throw problem("That account choice has expired.");
+        String scope=pinnedProfile.isEmpty()?vault.profile():pinnedProfile,revision=pinnedProfile.isEmpty()?vault.revision():pinnedRevision;
+        // A portable, scoped cookie copy keeps selecting a channel from mutating the active account.
+        YoutubeAccountProtocol.Session requested=new YoutubeAccountProtocol.Session(menu.session.cookies,choice.account,choice.delegated,true,"",menu.session.userAgent,menu.session.cookieState);
+        if(!choice.selected&&!choice.signin.isEmpty()){
+            // YouTube's desktop account item follows accountSigninToken.signinUrl.
+            // Follow that supplied link with a private cookie copy; never synthesize a login POST.
+            BrowserEngine.BrowserSession copy=vault.browser().session(requested,true);
+            WebTransport.Headers headers=(target,cookies)->{Map<String,String> h=new LinkedHashMap<>();h.put("User-Agent",copy.agent);h.put("Accept-Language",prefs.text("language","en")+",en;q=0.7");return h;};
+            WebTransport.Response response=WebTransport.execute(choice.signin,"GET",Collections.emptyMap(),null,LoginNavigation::allowedPage,copy.cookies,headers,this::pinCheck);
+            if(response.code>=400)throw problem("YouTube couldn't select this channel. Sign in again to refresh its choices.");
+            String home="https://www.youtube.com/?authuser="+choice.account;
+            response=WebTransport.execute(home,"GET",Collections.emptyMap(),null,LoginNavigation::allowedPage,copy.cookies,headers,this::pinCheck);
+            if(!WebJson.youtube(response.url)||response.code>=400)throw problem("Finish this account's sign-in checks in the sign-in window, then retry.");
+            YoutubeAccountProtocol.Session confirmed=AccountBootstrap.selection(copy.cookies.get(home),AccountBootstrap.config(response.text));
+            if(confirmed.account!=choice.account)throw problem("YouTube returned a different account context. The current account was kept.");
+            YoutubeAccountProtocol.Session snapshot=copy.describe(confirmed);requested=new YoutubeAccountProtocol.Session(snapshot.cookies,snapshot.account,snapshot.delegated,true,"",snapshot.userAgent,snapshot.cookieState);
+        }
+        YoutubeWebClient selected=new YoutubeWebClient(vault,prefs,requested).pin(scope,revision);AccountCollections.Identity identity=selected.inspectAccount();
+        if(!choice.matches(selected.accountsData,identity))throw problem("YouTube did not confirm the channel you selected. The current account was kept.");
+        return new BrowserAccount(selected.browser.describe(requested),identity);
     }
     public List<Video> home()throws Exception{return HomeFeedParser.parse(homeData("")).videos;}
     public List<Video> accountFeed(String browseId)throws Exception{if(!Arrays.asList("FEsubscriptions","FEhistory","FElibrary","FEliked_videos").contains(browseId))throw problem("Unknown feed");return videos(action("browse",new JSONObject().put("browseId",browseId)));}

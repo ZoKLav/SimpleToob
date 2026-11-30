@@ -27,6 +27,7 @@ final class BrowserEngine {
     private volatile Login login;private boolean initialized,multi,attributes;private String agent;
 
     BrowserEngine(Context c,SessionVault v){context=c.getApplicationContext();vault=v;storage=c.getSharedPreferences("browser_engine",Context.MODE_PRIVATE);v.browser(this);}
+    void invalidate(){committed.clear();}
     static final class BrowserSession {
         final String name,agent;final WebTransport.Cookies cookies;final NativeCookies nativeCookies;
         BrowserSession(String n,String a,WebTransport.Cookies c){name=n;agent=a;cookies=c;nativeCookies=c instanceof NativeCookies?(NativeCookies)c:null;}

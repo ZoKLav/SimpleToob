@@ -817,4 +817,22 @@
     <string name="ui_youtube_subscription_a671d2" formatted="false">"YouTube सदस्यता"</string>
     <string name="ui_youtube_url_embed_code_or_video_id_190223" formatted="false">"YouTube URL, एम्बेड कोड या वीडियो आईडी"</string>
     <string name="ui_zoom_9b3cbe" formatted="false">"ज़ूम"</string>
+    <string name="ui_switch_account_a28b02" formatted="false">"खाता बदलें"</string>
+    <string name="ui_add_google_account_cf3bdb" formatted="false">"Google खाता जोड़ें"</string>
+    <string name="ui_use_without_an_account_c138ea" formatted="false">"बिना खाते के इस्तेमाल करें"</string>
+    <string name="ui_current_account_bc97ca" formatted="false">"वर्तमान खाता"</string>
+    <string name="ui_saved_on_this_device_87222e" formatted="false">"इस डिवाइस पर सहेजा गया"</string>
+    <string name="ui_loading_saved_accounts_a62bc8" formatted="false">"सहेजे गए खाते लोड हो रहे हैं…"</string>
+    <string name="ui_loading_youtube_channels_dba225" formatted="false">"YouTube चैनल लोड हो रहे हैं…"</string>
+    <string name="ui_switching_account_258794" formatted="false">"खाता बदला जा रहा है…"</string>
+    <string name="ui_loading_available_accounts_3b62c7" formatted="false">"उपलब्ध खाते लोड हो रहे हैं…"</string>
+    <string name="ui_checking_the_selected_channel_a5e2dc" formatted="false">"चुने गए चैनल की जाँच हो रही है…"</string>
+    <string name="ui_remove_saved_account_faf2b0" formatted="false">"सहेजा गया खाता हटाएँ?"</string>
+    <string name="ui_local_playlists_subscriptions_and_history_stay_on_th_715691" formatted="false">"स्थानीय प्लेलिस्ट, सदस्यताएँ और इतिहास इस डिवाइस पर बने रहेंगे।"</string>
+    <string name="ui_add_an_account_to_keep_its_session_on_this_device_0c22aa" formatted="false">"इस डिवाइस पर उसका सत्र रखने के लिए खाता जोड़ें।"</string>
+    <string name="ui_saved_accounts_hold_an_account_to_remove_it_6a4a50" formatted="false">"सहेजे गए खाते · हटाने के लिए खाते को दबाकर रखें"</string>
+    <string name="ui_choose_a_channel_to_save_and_use_in_simpletoob_de1b2d" formatted="false">"SimpleToob में सहेजने और इस्तेमाल करने के लिए चैनल चुनें।"</string>
+    <string name="ui_choose_the_youtube_channel_to_use_in_simpletoob_b7b450" formatted="false">"SimpleToob में इस्तेमाल करने के लिए YouTube चैनल चुनें।"</string>
+    <string name="ui_use_this_account_in_simpletoob_76b9f5" formatted="false">"SimpleToob में इस खाते का इस्तेमाल करें?"</string>
+    <string name="ui_sign_in_again_7842ff" formatted="false">"फिर से साइन इन करें"</string>
 </resources>
