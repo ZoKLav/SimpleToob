@@ -246,6 +246,17 @@ I keep the release history below. The feature descriptions above describe the cu
 
 <details>
 <summary>Full release history</summary>
+
+## 0.12.3 B32
+
+I fixed the sign-in failure that left the app hanging after password submission. The browser was cancelling legitimate Google redirects, including account recovery and setup pages.
+
+- Removed hostname filtering from HTTPS sign-in navigation, allowing Google's regional pages, CAPTCHA steps, recovery prompts and organization-managed SSO to continue.
+- Reworked session handling around the Java browser and request engine, including cookie updates and account verification before saving a session.
+- Improved handling of closed sign-in windows and browser helper windows.
+- Added **Sign-in diagnostics** to the account-window menu, with a **Copy report** button. Reports exclude passwords, session cookies and page contents.
+- Removed the unused authentication state machine and legacy rendering compatibility code.
+
 ## 0.12.3 - final touches
   
 - Patched the likely video-to-Audio crash path and preserved playback position.
