@@ -59,7 +59,7 @@
     <string name="ui_advance_watch_queue_be5b08" formatted="false">"দেখার সারি এগিয়ে নিন"</string>
     <string name="ui_afterburner_389bd2b09766" formatted="false">"আলোর তীব্রতা"</string>
     <string name="ui_afterburner_d3b119e642e3" formatted="false">"Afterburner Tribute"</string>
-    <string name="ui_afterburner_f3437241a9b1" formatted="false">"Afterburner Tribute-এ কার্বন ফাইবার, লাল ও কমলা আলোকিত প্রান্ত, নীল জেটের শিখা এবং বিমানশৈলীর আইকন রয়েছে।"</string>
+    <string name="ui_afterburner_f3437241a9b1" formatted="false">"Afterburner Tribute-এ কার্বন ফাইবার, লাল ও কমলা আলোকিত প্রান্ত, নীল রঙের ছোঁয়া এবং বিমানশৈলীর আইকন রয়েছে।"</string>
     <string name="ui_afterburner_f7f158834bb0" formatted="false">"কার্বন ফাইবারের তীব্রতা"</string>
     <string name="ui_all_d87c44" formatted="false">"সব"</string>
     <string name="ui_all_settings_942f31" formatted="false">"‹ সব সেটিংস"</string>
@@ -457,7 +457,6 @@
     <string name="ui_new_upload_notifications_fd8483" formatted="false">"নতুন আপলোডের বিজ্ঞপ্তি"</string>
     <string name="ui_newest_first_f5ec77" formatted="false">"নতুন আগে"</string>
     <string name="ui_newest_known_upload_first_channels_without_cache_16f5f0" formatted="false">"জানা সর্বশেষ আপলোড আগে দেখাবে। ক্যাশে তারিখ না থাকা চ্যানেল নিচে থাকবে।"</string>
-    <string name="ui_newpipeextractor_gpl_3_0_or_later_androidx_media_2e9815" formatted="false">"NewPipeExtractor: GPL-3.0-or-later\nAndroidX Media3: Apache-2.0\nঅতিরিক্ত নির্ভরতা ও সংশ্লিষ্ট সোর্স কোড সোর্স আর্কাইভে আছে।"</string>
     <string name="ui_next_bc9819" formatted="false">"পরবর্তী"</string>
     <string name="ui_next_track_74babe" formatted="false">"পরের ট্র্যাক"</string>
     <string name="ui_no_account_notifications_returned_36ac88" formatted="false">"অ্যাকাউন্টের কোনো বিজ্ঞপ্তি পাওয়া যায়নি।"</string>
@@ -786,6 +785,18 @@
     <string name="ui_video_ffbaf5" formatted="false">"ভিডিও"</string>
     <string name="ui_video_fit_be87a4" formatted="false">"ভিডিওর মাপ"</string>
     <string name="ui_video_information_a6b831" formatted="false">"ভিডিওর তথ্য"</string>
+    <string name="ui_video_layout_0d6fddc6d9d7" formatted="false">"ভিডিও শিরোনামের লাইন"</string>
+    <string name="ui_video_layout_1d9f2210d09a" formatted="false">"সংক্ষিপ্ত সারি"</string>
+    <string name="ui_video_layout_443be9da8322" formatted="false">"ভিডিও তালিকার বিন্যাস"</string>
+    <string name="ui_video_layout_56d0c37e07d4" formatted="false">"উইন্ডো বড় হলে স্বয়ংক্রিয় বিন্যাসে কলাম বাড়ে। হোম, সার্চ, চ্যানেল, সংরক্ষিত ভিডিও, ইতিহাস, প্লেলিস্ট ও দেখার কিউতে এটি প্রযোজ্য।"</string>
+    <string name="ui_video_layout_68da3c5de428" formatted="false">"ফোনের কলাম"</string>
+    <string name="ui_video_layout_6fddd6f49739" formatted="false">"সারির সংখ্যা ঘনত্বের লক্ষ্য। লেখা পাঠযোগ্য রাখতে থাম্বনেইল কিছুটা কাটা যেতে পারে। উইন্ডো বেশি সরু হলে কলাম কমে যায়।"</string>
+    <string name="ui_video_layout_85d87ec50194" formatted="false">"ভিডিও কার্ডের ব্যবধান (dp)"</string>
+    <string name="ui_video_layout_8aee4acb7bf3" formatted="false">"বড় পর্দার কলাম"</string>
+    <string name="ui_video_layout_a8d8f1c4f0e6" formatted="false">"পছন্দের দৃশ্যমান সারি"</string>
+    <string name="ui_video_layout_d461a493a375" formatted="false">"স্বয়ংক্রিয়"</string>
+    <string name="ui_video_layout_e664b8c68380" formatted="false">"একটি কলাম"</string>
+    <string name="ui_video_layout_fa6b948a6457" formatted="false">"কার্ডের ন্যূনতম প্রস্থ (dp)"</string>
     <string name="ui_video_metadata_is_still_loading_c90e9b" formatted="false">"ভিডিওর মেটাডেটা এখনও লোড হচ্ছে।"</string>
     <string name="ui_video_options_45fdab" formatted="false">"ভিডিওর বিকল্প"</string>
     <string name="ui_video_quality_baf4d0" formatted="false">"ভিডিওর মান"</string>
@@ -852,4 +863,8 @@
     <string name="ui_youtube_subscription_a671d2" formatted="false">"YouTube সাবস্ক্রিপশন"</string>
     <string name="ui_youtube_url_embed_code_or_video_id_190223" formatted="false">"YouTube URL, এমবেড কোড বা ভিডিও আইডি"</string>
     <string name="ui_zoom_9b3cbe" formatted="false">"জুম"</string>
+    <string name="ui_grid_4ed2589d46" formatted="false">"রিপোর্ট কপি করুন"</string>
+    <string name="ui_grid_a1d52553ae" formatted="false">"স্বাভাবিক ভিডিও বিন্যাস আবার চেষ্টা করুন"</string>
+    <string name="ui_grid_94331dffc1" formatted="false">"YouTube ভিডিও"</string>
+    <string name="ui_grid_1076016fcd" formatted="false">"ভিডিও গ্রিডে ত্রুটি হয়েছে। সাধারণ তালিকা ব্যবহার করা হচ্ছে। বিস্তারিত ডায়াগনস্টিকসে সংরক্ষিত আছে।"</string>
 </resources>

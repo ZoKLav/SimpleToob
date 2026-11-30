@@ -77,7 +77,6 @@ final class HomePolicy {
     static String preference(String profile,String field){return "home."+profile+"."+field;}
     static String defaultMode(boolean signedIn){return signedIn?FOR_YOU:POPULAR;}
     static String scope(String profile,String revision,int account,String language,String region){return profile+"\n"+revision+"\n"+account+"\n"+language+"\n"+region;}
-    static int columns(int widthDp,boolean compact,boolean grid){if(compact||!grid||widthDp<700)return 1;return widthDp>=1050?3:2;}
 }
 
 // -----------------------------------------------------------------------------

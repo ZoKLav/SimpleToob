@@ -59,7 +59,7 @@
     <string name="ui_advance_watch_queue_be5b08" formatted="false">"Advance watch queue"</string>
     <string name="ui_afterburner_389bd2b09766" formatted="false">"Glow strength"</string>
     <string name="ui_afterburner_d3b119e642e3" formatted="false">"Afterburner Tribute"</string>
-    <string name="ui_afterburner_f3437241a9b1" formatted="false">"Afterburner Tribute uses carbon fiber, red and orange edge lights, blue exhaust accents and aviation icons."</string>
+    <string name="ui_afterburner_f3437241a9b1" formatted="false">"Afterburner Tribute uses carbon fiber, red and orange edge lights, blue accents and aviation icons."</string>
     <string name="ui_afterburner_f7f158834bb0" formatted="false">"Carbon fiber strength"</string>
     <string name="ui_all_d87c44" formatted="false">"all"</string>
     <string name="ui_all_settings_942f31" formatted="false">"‹ All settings"</string>
@@ -457,7 +457,6 @@
     <string name="ui_new_upload_notifications_fd8483" formatted="false">"New upload notifications"</string>
     <string name="ui_newest_first_f5ec77" formatted="false">"Newest first"</string>
     <string name="ui_newest_known_upload_first_channels_without_cache_16f5f0" formatted="false">"Newest known upload first. Channels without cached dates stay at the bottom."</string>
-    <string name="ui_newpipeextractor_gpl_3_0_or_later_androidx_media_2e9815" formatted="false">"NewPipeExtractor: GPL-3.0-or-later\nAndroidX Media3: Apache-2.0\nAdditional dependencies and corresponding source are included in the source archive."</string>
     <string name="ui_next_bc9819" formatted="false">"Next"</string>
     <string name="ui_next_track_74babe" formatted="false">"Next track"</string>
     <string name="ui_no_account_notifications_returned_36ac88" formatted="false">"No account notifications returned."</string>
@@ -786,6 +785,18 @@
     <string name="ui_video_ffbaf5" formatted="false">"video"</string>
     <string name="ui_video_fit_be87a4" formatted="false">"Video fit"</string>
     <string name="ui_video_information_a6b831" formatted="false">"Video information"</string>
+    <string name="ui_video_layout_0d6fddc6d9d7" formatted="false">"Video title lines"</string>
+    <string name="ui_video_layout_1d9f2210d09a" formatted="false">"Compact rows"</string>
+    <string name="ui_video_layout_443be9da8322" formatted="false">"Video list layout"</string>
+    <string name="ui_video_layout_56d0c37e07d4" formatted="false">"Automatic layout adds columns as the window grows. Applies to Home, search, channels, Saved, history, playlists and the watch queue."</string>
+    <string name="ui_video_layout_68da3c5de428" formatted="false">"Phone columns"</string>
+    <string name="ui_video_layout_6fddd6f49739" formatted="false">"Rows are a density target. Thumbnails may be cropped; readable text takes priority. Columns scale down if the window is too narrow."</string>
+    <string name="ui_video_layout_85d87ec50194" formatted="false">"Video card spacing (dp)"</string>
+    <string name="ui_video_layout_8aee4acb7bf3" formatted="false">"Large-screen columns"</string>
+    <string name="ui_video_layout_a8d8f1c4f0e6" formatted="false">"Preferred visible rows"</string>
+    <string name="ui_video_layout_d461a493a375" formatted="false">"Automatic"</string>
+    <string name="ui_video_layout_e664b8c68380" formatted="false">"Single column"</string>
+    <string name="ui_video_layout_fa6b948a6457" formatted="false">"Minimum card width (dp)"</string>
     <string name="ui_video_metadata_is_still_loading_c90e9b" formatted="false">"Video metadata is still loading."</string>
     <string name="ui_video_options_45fdab" formatted="false">"Video options"</string>
     <string name="ui_video_quality_baf4d0" formatted="false">"Video quality"</string>
@@ -852,4 +863,8 @@
     <string name="ui_youtube_subscription_a671d2" formatted="false">"YouTube subscription"</string>
     <string name="ui_youtube_url_embed_code_or_video_id_190223" formatted="false">"YouTube URL, embed code or video ID"</string>
     <string name="ui_zoom_9b3cbe" formatted="false">"Zoom"</string>
+    <string name="ui_grid_4ed2589d46" formatted="false">"Copy report"</string>
+    <string name="ui_grid_a1d52553ae" formatted="false">"Retry normal video layout"</string>
+    <string name="ui_grid_94331dffc1" formatted="false">"YouTube video"</string>
+    <string name="ui_grid_1076016fcd" formatted="false">"Video grid failed. Using a basic list. Details are saved in diagnostics."</string>
 </resources>

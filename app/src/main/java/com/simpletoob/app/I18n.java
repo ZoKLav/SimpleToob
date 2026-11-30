@@ -69,7 +69,7 @@ final class I18n {
         LABELS.put("Advance watch queue",R.string.ui_advance_watch_queue_be5b08);
         LABELS.put("Glow strength",R.string.ui_afterburner_389bd2b09766);
         LABELS.put("Afterburner Tribute",R.string.ui_afterburner_d3b119e642e3);
-        LABELS.put("Afterburner Tribute uses carbon fiber, red and orange edge lights, blue exhaust accents and aviation icons.",R.string.ui_afterburner_f3437241a9b1);
+        LABELS.put("Afterburner Tribute uses carbon fiber, red and orange edge lights, blue accents and aviation icons.",R.string.ui_afterburner_f3437241a9b1);
         LABELS.put("Carbon fiber strength",R.string.ui_afterburner_f7f158834bb0);
         LABELS.put("all",R.string.ui_all_d87c44);
         LABELS.put("\u2039 All settings",R.string.ui_all_settings_942f31);
@@ -467,7 +467,6 @@ final class I18n {
         LABELS.put("New upload notifications",R.string.ui_new_upload_notifications_fd8483);
         LABELS.put("Newest first",R.string.ui_newest_first_f5ec77);
         LABELS.put("Newest known upload first. Channels without cached dates stay at the bottom.",R.string.ui_newest_known_upload_first_channels_without_cache_16f5f0);
-        LABELS.put("NewPipeExtractor: GPL-3.0-or-later\nAndroidX Media3: Apache-2.0\nAdditional dependencies and corresponding source are included in the source archive.",R.string.ui_newpipeextractor_gpl_3_0_or_later_androidx_media_2e9815);
         LABELS.put("Next",R.string.ui_next_bc9819);
         LABELS.put("Next track",R.string.ui_next_track_74babe);
         LABELS.put("No account notifications returned.",R.string.ui_no_account_notifications_returned_36ac88);
@@ -796,6 +795,18 @@ final class I18n {
         LABELS.put("video",R.string.ui_video_ffbaf5);
         LABELS.put("Video fit",R.string.ui_video_fit_be87a4);
         LABELS.put("Video information",R.string.ui_video_information_a6b831);
+        LABELS.put("Video title lines",R.string.ui_video_layout_0d6fddc6d9d7);
+        LABELS.put("Compact rows",R.string.ui_video_layout_1d9f2210d09a);
+        LABELS.put("Video list layout",R.string.ui_video_layout_443be9da8322);
+        LABELS.put("Automatic layout adds columns as the window grows. Applies to Home, search, channels, Saved, history, playlists and the watch queue.",R.string.ui_video_layout_56d0c37e07d4);
+        LABELS.put("Phone columns",R.string.ui_video_layout_68da3c5de428);
+        LABELS.put("Rows are a density target. Thumbnails may be cropped; readable text takes priority. Columns scale down if the window is too narrow.",R.string.ui_video_layout_6fddd6f49739);
+        LABELS.put("Video card spacing (dp)",R.string.ui_video_layout_85d87ec50194);
+        LABELS.put("Large-screen columns",R.string.ui_video_layout_8aee4acb7bf3);
+        LABELS.put("Preferred visible rows",R.string.ui_video_layout_a8d8f1c4f0e6);
+        LABELS.put("Automatic",R.string.ui_video_layout_d461a493a375);
+        LABELS.put("Single column",R.string.ui_video_layout_e664b8c68380);
+        LABELS.put("Minimum card width (dp)",R.string.ui_video_layout_fa6b948a6457);
         LABELS.put("Video metadata is still loading.",R.string.ui_video_metadata_is_still_loading_c90e9b);
         LABELS.put("Video options",R.string.ui_video_options_45fdab);
         LABELS.put("Video quality",R.string.ui_video_quality_baf4d0);
@@ -862,6 +873,10 @@ final class I18n {
         LABELS.put("YouTube subscription",R.string.ui_youtube_subscription_a671d2);
         LABELS.put("YouTube URL, embed code or video ID",R.string.ui_youtube_url_embed_code_or_video_id_190223);
         LABELS.put("Zoom",R.string.ui_zoom_9b3cbe);
+        LABELS.put("Copy report",R.string.ui_grid_4ed2589d46);
+        LABELS.put("Retry normal video layout",R.string.ui_grid_a1d52553ae);
+        LABELS.put("YouTube video",R.string.ui_grid_94331dffc1);
+        LABELS.put("Video grid failed. Using a basic list. Details are saved in diagnostics.",R.string.ui_grid_1076016fcd);
         // END GENERATED LABELS
     }
     private I18n(){}

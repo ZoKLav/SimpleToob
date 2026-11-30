@@ -10,8 +10,8 @@ android {
         applicationId 'com.simpletoob.app'
         minSdk 26
         targetSdk 36
-        versionCode 38
-        versionName '0.14.0'
+        versionCode 42
+        versionName '0.15.3'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
     compileOptions {
@@ -34,7 +34,7 @@ android {
     }
     packaging {
         resources {
-            excludes += ['META-INF/LICENSE*', 'META-INF/NOTICE*', 'META-INF/DEPENDENCIES', 'META-INF/AL2.0', 'META-INF/LGPL2.1', 'META-INF/INDEX.LIST']
+            excludes += ['META-INF/LICENSE*', 'META-INF/NOTICE*', 'META-INF/DEPENDENCIES', 'META-INF/AL2.0', 'META-INF/LGPL2.1', 'META-INF/INDEX.LIST', 'META-INF/jsoup/LICENSE', 'META-INF/androidx/webkit/webkit/LICENSE.txt', 'META-INF/maven/**', 'META-INF/proguard/**']
             merges += ['META-INF/services/**']
         }
     }

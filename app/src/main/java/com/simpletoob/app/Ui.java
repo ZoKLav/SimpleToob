@@ -134,3 +134,103 @@ final class Ui {
         });
     }
 }
+
+/** Reflows existing rows from the measured viewport; resizing never reloads the feed. */
+final class VideoGrid extends GridView {
+    private final BaseActivity activity;private final float density;private String plan="";private boolean queued,applyingAnchor,simple;private int pendingPosition=-1,pendingOffset,serial,appliedSerial;
+    int columns=1,rowHeightDp,widthDp;
+    private final Runnable layoutTask=()->{queued=false;reflow();};
+    VideoGrid(BaseActivity activity){
+        super(activity);this.activity=activity;density=activity.getResources().getDisplayMetrics().density;simple=Diagnostics.gridRecovery(activity);
+        setNumColumns(1);setStretchMode(STRETCH_COLUMN_WIDTH);setSelector(activity.ui.touch(Color.TRANSPARENT,0));setCacheColorHint(Color.TRANSPARENT);setClipToPadding(false);setPadding(activity.ui.dp(12),0,activity.ui.dp(12),activity.ui.dp(8));
+        if(Build.VERSION.SDK_INT>=29)setEdgeEffectColor(activity.ui.accent);setId(R.id.video_feed);
+    }
+    @Override protected void onSizeChanged(int width,int height,int oldWidth,int oldHeight){if(oldWidth>0&&oldHeight>0&&pendingPosition<0){pendingPosition=getFirstVisiblePosition();pendingOffset=getChildAt(0)==null?0:getChildAt(0).getTop()-getPaddingTop();}super.onSizeChanged(width,height,oldWidth,oldHeight);schedule();}
+    @Override protected void onMeasure(int width,int height){try{super.onMeasure(width,height);}catch(RuntimeException failure){recover(failure,"measure");super.onMeasure(width,height);}}
+    @Override protected void onLayout(boolean changed,int left,int top,int right,int bottom){
+        try{super.onLayout(changed,left,top,right,bottom);}catch(RuntimeException failure){recover(failure,"layout");return;}
+        if(applyingAnchor){
+            applyingAnchor=false;if(appliedSerial!=serial)return;int position=pendingPosition,offset=pendingOffset;pendingPosition=-1;
+            View anchor=getChildAt(position-getFirstVisiblePosition());
+            if(anchor!=null)scrollListBy(anchor.getTop()-getPaddingTop()-offset);
+        }
+    }
+    @Override protected void dispatchDraw(Canvas canvas){int state=canvas.save();try{super.dispatchDraw(canvas);}catch(RuntimeException failure){recover(failure,"draw");}finally{canvas.restoreToCount(state);}}
+    @Override protected void onDetachedFromWindow(){removeCallbacks(layoutTask);queued=false;serial++;super.onDetachedFromWindow();}
+    private void schedule(){if(!queued){queued=true;post(layoutTask);}}
+    void position(int position,int offset){serial++;applyingAnchor=false;pendingPosition=Math.max(0,position);pendingOffset=offset;schedule();}
+    int anchorPosition(){return Math.max(0,pendingPosition>=0?pendingPosition:getFirstVisiblePosition());}
+    int anchorOffset(){return pendingPosition>=0?pendingOffset:getChildAt(0)==null?0:getChildAt(0).getTop()-getPaddingTop();}
+    boolean simpleRows(){return simple;}
+    void recover(RuntimeException failure,String stage){
+        if(simple)throw failure;simple=true;Diagnostics.gridFailure(activity,failure,stage);serial++;plan="";
+        post(()->{if(!isAttachedToWindow())return;android.widget.ListAdapter rows=getAdapter();setNumColumns(1);columns=1;rowHeightDp=0;if(rows!=null)setAdapter(rows);schedule();activity.toast("Video grid failed. Using a basic list. Details are saved in diagnostics.");});
+    }
+    void reflow(){try{updateLayout();}catch(RuntimeException failure){recover(failure,"resize");}}
+    private void updateLayout(){
+        if(getWidth()<=0)return;Prefs prefs=activity.app.prefs;String mode=VideoLayoutPolicy.mode(prefs);int spacing=VideoLayoutPolicy.clamp(prefs.number("video_spacing",12),0,24);
+        simple=Diagnostics.gridRecovery(activity);
+        widthDp=Math.max(1,Math.round(getWidth()/density));int wanted=VideoLayoutPolicy.columns(widthDp,mode,prefs.number("video_phone_columns",0),prefs.number("video_wide_columns",0),prefs.number("video_card_width",260),spacing);
+        int height=Math.max(1,Math.round((getHeight()-getPaddingTop()-getPaddingBottom())/density));int rows=VideoLayoutPolicy.rowHeight(height,prefs.number("video_visible_rows",0),spacing);
+        if(simple){wanted=1;rows=0;}
+        String next=widthDp+"|"+wanted+"|"+rows+"|"+simple+"|"+VideoLayoutPolicy.signature(prefs);boolean changed=!next.equals(plan);
+        if(!changed&&pendingPosition<0)return;
+        int position=Math.max(0,pendingPosition>=0?pendingPosition:getFirstVisiblePosition()),offset=pendingPosition>=0?pendingOffset:getChildAt(0)==null?0:getChildAt(0).getTop()-getPaddingTop();
+        columns=wanted;rowHeightDp=rows;plan=next;int request=++serial;
+        if(changed){setNumColumns(wanted);setHorizontalSpacing(activity.ui.dp(spacing));setVerticalSpacing(activity.ui.dp(spacing));if(getAdapter() instanceof BaseAdapter)((BaseAdapter)getAdapter()).notifyDataSetChanged();}
+        if(getAdapter()==null||getAdapter().getCount()==0){pendingPosition=-1;return;}
+        pendingPosition=position;pendingOffset=offset;
+        post(()->{if(request==serial&&getAdapter()!=null&&getAdapter().getCount()>0){
+            pendingPosition=Math.max(0,Math.min(position,getAdapter().getCount()-1));
+            // AbsListView.setSelectionFromTop enters LAYOUT_SPECIFIC without a
+            // selected item in touch mode. GridView then asks for video -1.
+            // GridView's own selection path reconciles the touch-mode position;
+            // apply the pixel offset after it has laid out a valid row.
+            setSelection(pendingPosition);appliedSerial=request;applyingAnchor=true;
+        }});
+    }
+    int cardWidthDp(){int gap=VideoLayoutPolicy.clamp(activity.app.prefs.number("video_spacing",12),0,24);return Math.max(1,(widthDp-24-(columns-1)*gap)/columns);}
+}
+
+/** One recycled video-card renderer for browsing, playlists and the watch queue. */
+class VideoCards extends BaseAdapter {
+    private final BaseActivity activity;private final Ui ui;private final Prefs prefs;private final List<Video> videos;private final java.util.function.Consumer<Video> options;private final boolean resolveAvatars;
+    boolean numbered;java.util.function.Supplier<String> current=()->"";
+    VideoCards(BaseActivity activity,List<Video> videos,java.util.function.Consumer<Video> options,boolean resolveAvatars){this.activity=activity;this.ui=activity.ui;this.prefs=activity.app.prefs;this.videos=videos;this.options=options;this.resolveAvatars=resolveAvatars;}
+    @Override public int getCount(){return videos.size();}@Override public Video getItem(int position){return videos.get(position);}@Override public long getItemId(int position){return position;}
+    @Override public int getViewTypeCount(){return 3;}@Override public int getItemViewType(int position){return Diagnostics.gridRecovery(activity)?2:VideoLayoutPolicy.COMPACT.equals(VideoLayoutPolicy.mode(prefs))?1:0;}
+    @Override public View getView(int position,View recycled,ViewGroup parent){
+        VideoGrid grid=(VideoGrid)parent;if(grid.simpleRows())return simpleView(position,recycled);
+        try{return bind(position,recycled,grid);}catch(RuntimeException failure){grid.recover(failure,"bind");return simpleView(position,null);}
+    }
+    private View bind(int position,View recycled,VideoGrid grid){
+        boolean compact=getItemViewType(position)==1;Holder h=recycled==null||!(recycled.getTag() instanceof Holder)?null:(Holder)recycled.getTag();if(h==null||h.compact!=compact)h=create(compact,grid);
+        int width=grid.cardWidthDp();h.outer.setMinimumHeight(ui.dp(grid.rowHeightDp));int titleLines=VideoLayoutPolicy.clamp(prefs.number("video_title_lines",2),1,4);h.title.setMaxLines(titleLines);h.title.setMinLines(titleLines);
+        if(compact){int imageWidth=VideoLayoutPolicy.clamp(Math.round(width*.28f),72,128);h.art.getLayoutParams().width=ui.dp(imageWidth);}
+        h.art.metadataDp=Math.round(titleLines*(15*ui.fontScale+3)+24+(prefs.flag("card_channel",true)?20:0)+(prefs.flag("card_views",true)||prefs.flag("card_date",true)?34:0));
+        h.avatar.setVisibility(!compact||width>=420?View.VISIBLE:View.GONE);
+        Video video=getItem(position);activity.app.avatars.bind(video.channelId,video.channelAvatar,h.avatar,ui.muted,resolveAvatars&&h.avatar.getVisibility()==View.VISIBLE);h.title.setText((numbered?(position+1)+". ":"")+video.title);ui.leadingIcon(h.title,video.id.equals(current.get())?"play":null,ui.accent,14);
+        h.channel.setText(video.channel.isEmpty()?activity.tx("YouTube"):video.channel);h.channel.setVisibility(prefs.flag("card_channel",true)?View.VISIBLE:View.GONE);
+        String stats=VideoMetadata.summary(video,AppLanguage.locale(activity),prefs.flag("card_views",true),prefs.flag("card_date",true),activity.tx("%1$s views"));h.stats.setText(stats);h.stats.setVisibility(stats.isEmpty()?View.GONE:View.VISIBLE);
+        h.duration.setText(video.durationLabel());h.duration.setVisibility(prefs.flag("card_duration",true)?View.VISIBLE:View.GONE);h.image.setContentDescription(activity.tr(R.string.ui_thumbnail_for_1_s_ea2425,video.title));h.menu.setOnClickListener(view->options.accept(video));activity.app.thumbnails.load(video.thumbnail,h.image);return h.outer;
+    }
+    private View simpleView(int position,View recycled){
+        LinearLayout row;TextView label;Button menu;
+        if(recycled instanceof LinearLayout&&Boolean.TRUE.equals(recycled.getTag())){row=(LinearLayout)recycled;label=(TextView)row.getChildAt(0);menu=(Button)row.getChildAt(1);}else{row=ui.row();row.setTag(Boolean.TRUE);row.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);row.setPadding(ui.dp(12),ui.dp(10),ui.dp(8),ui.dp(10));row.setBackgroundColor(ui.surface);label=ui.text("",15,ui.text);label.setMaxLines(4);row.addView(label,new LinearLayout.LayoutParams(0,-2,1));menu=new Button(activity);menu.setText("⋮");menu.setContentDescription(activity.tx("Video options"));row.addView(menu,new LinearLayout.LayoutParams(ui.dp(48),ui.dp(48)));}
+        Video video=position>=0&&position<videos.size()?videos.get(position):null;label.setText(video==null?activity.tx("Loading…"):(numbered?(position+1)+". ":"")+Objects.toString(video.title,activity.tx("YouTube video"))+"\n"+Objects.toString(video.channel,""));menu.setOnClickListener(view->{if(video!=null)options.accept(video);});return row;
+    }
+    private Holder create(boolean compact,VideoGrid grid){
+        Holder h=new Holder();h.compact=compact;h.outer=ui.column();h.outer.setLayoutParams(new AbsListView.LayoutParams(-1,-2));h.outer.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
+        LinearLayout card=compact?ui.row():ui.column();ui.card(card);card.setPadding(ui.dp(ui.theme.decorated?6:0),ui.dp(ui.theme.decorated?6:0),ui.dp(ui.theme.decorated?6:0),ui.dp(8));h.outer.addView(card,new LinearLayout.LayoutParams(-1,-2));
+        h.art=new ThumbnailFrame(activity,grid,compact);ui.artwork(h.art,ui.square?0:10);h.art.setTag("feed_thumbnail");h.image=new ImageView(activity);h.image.setScaleType(ImageView.ScaleType.CENTER_CROP);h.art.addView(h.image,new FrameLayout.LayoutParams(-1,-1));
+        h.duration=ui.text("",11,Color.WHITE);h.duration.setPadding(ui.dp(5),ui.dp(2),ui.dp(5),ui.dp(2));h.duration.setBackground(ui.rounded(0xcc000000,4));FrameLayout.LayoutParams duration=new FrameLayout.LayoutParams(-2,-2,Gravity.BOTTOM|Gravity.END);duration.setMargins(ui.dp(6),ui.dp(6),ui.dp(6),ui.dp(6));h.art.addView(h.duration,duration);card.addView(h.art,new LinearLayout.LayoutParams(compact?ui.dp(100):-1,-2));
+        LinearLayout info=ui.row();info.setGravity(Gravity.TOP);info.setPadding(ui.dp(compact?10:4),ui.dp(compact?4:10),0,0);h.avatar=Avatars.view(activity,ui);LinearLayout.LayoutParams avatar=new LinearLayout.LayoutParams(ui.dp(28),ui.dp(28));avatar.setMarginEnd(ui.dp(8));info.addView(h.avatar,avatar);
+        LinearLayout labels=ui.column();h.title=ui.heading("",15);h.title.setEllipsize(android.text.TextUtils.TruncateAt.END);labels.addView(h.title);h.channel=ui.text("",12,ui.muted);h.channel.setMaxLines(1);h.channel.setEllipsize(android.text.TextUtils.TruncateAt.END);h.channel.setPadding(0,ui.dp(4),0,0);labels.addView(h.channel);h.stats=ui.text("",12,ui.muted);h.stats.setMaxLines(2);h.stats.setEllipsize(android.text.TextUtils.TruncateAt.END);h.stats.setPadding(0,ui.dp(3),0,0);labels.addView(h.stats);info.addView(labels,new LinearLayout.LayoutParams(0,-2,1));h.menu=ui.icon("more",activity.tx("Video options"),()->{});info.addView(h.menu,new LinearLayout.LayoutParams(ui.dp(36),ui.dp(44)));card.addView(info,new LinearLayout.LayoutParams(compact?0:-1,-2,compact?1:0));h.outer.setTag(h);return h;
+    }
+    private static final class Holder {boolean compact;LinearLayout outer;ThumbnailFrame art;ImageView image,avatar;TextView title,channel,stats,duration;ImageButton menu;}
+    private static final class ThumbnailFrame extends FrameLayout {
+        private final VideoGrid grid;private final float density;private final boolean compact;int metadataDp;
+        ThumbnailFrame(Context context,VideoGrid grid,boolean compact){super(context);this.grid=grid;this.compact=compact;density=getResources().getDisplayMetrics().density;}
+        @Override protected void onMeasure(int widthSpec,int heightSpec){int width=MeasureSpec.getSize(widthSpec),dp=Math.max(1,Math.round(width/density));int height=VideoLayoutPolicy.thumbnailHeight(dp,compact?0:grid.rowHeightDp,metadataDp);super.onMeasure(widthSpec,MeasureSpec.makeMeasureSpec(Math.max(1,Math.round(height*density)),MeasureSpec.EXACTLY));}
+    }
+}

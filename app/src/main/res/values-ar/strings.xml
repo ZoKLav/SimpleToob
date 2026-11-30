@@ -59,7 +59,7 @@
     <string name="ui_advance_watch_queue_be5b08" formatted="false">"الانتقال تلقائياً في قائمة المشاهدة"</string>
     <string name="ui_afterburner_389bd2b09766" formatted="false">"شدة التوهج"</string>
     <string name="ui_afterburner_d3b119e642e3" formatted="false">"Afterburner Tribute"</string>
-    <string name="ui_afterburner_f3437241a9b1" formatted="false">"يجمع Afterburner Tribute بين ألياف الكربون وحواف مضيئة بالأحمر والبرتقالي ولمسات عادم زرقاء وأيقونات مستوحاة من الطيران."</string>
+    <string name="ui_afterburner_f3437241a9b1" formatted="false">"يجمع Afterburner Tribute بين ألياف الكربون وحواف مضيئة بالأحمر والبرتقالي ولمسات زرقاء وأيقونات مستوحاة من الطيران."</string>
     <string name="ui_afterburner_f7f158834bb0" formatted="false">"شدة نسيج ألياف الكربون"</string>
     <string name="ui_all_d87c44" formatted="false">"الكل"</string>
     <string name="ui_all_settings_942f31" formatted="false">"‹ جميع الإعدادات"</string>
@@ -457,7 +457,6 @@
     <string name="ui_new_upload_notifications_fd8483" formatted="false">"إشعارات الفيديوهات الجديدة"</string>
     <string name="ui_newest_first_f5ec77" formatted="false">"الأحدث أولًا"</string>
     <string name="ui_newest_known_upload_first_channels_without_cache_16f5f0" formatted="false">"الأحدث حسب المعلومات المحفوظة أولًا. تبقى القنوات بلا تاريخ محفوظ في الأسفل."</string>
-    <string name="ui_newpipeextractor_gpl_3_0_or_later_androidx_media_2e9815" formatted="false">"NewPipeExtractor: GPL-3.0-or-later\nAndroidX Media3: Apache-2.0\nيتضمن أرشيف المصدر الاعتماديات الإضافية ومصدرها المقابل."</string>
     <string name="ui_next_bc9819" formatted="false">"التالي"</string>
     <string name="ui_next_track_74babe" formatted="false">"المقطع التالي"</string>
     <string name="ui_no_account_notifications_returned_36ac88" formatted="false">"لم ترد إشعارات للحساب."</string>
@@ -786,6 +785,18 @@
     <string name="ui_video_ffbaf5" formatted="false">"فيديو"</string>
     <string name="ui_video_fit_be87a4" formatted="false">"ملاءمة الفيديو"</string>
     <string name="ui_video_information_a6b831" formatted="false">"معلومات الفيديو"</string>
+    <string name="ui_video_layout_0d6fddc6d9d7" formatted="false">"أسطر عنوان الفيديو"</string>
+    <string name="ui_video_layout_1d9f2210d09a" formatted="false">"صفوف مضغوطة"</string>
+    <string name="ui_video_layout_443be9da8322" formatted="false">"تخطيط قوائم الفيديو"</string>
+    <string name="ui_video_layout_56d0c37e07d4" formatted="false">"يضيف التخطيط التلقائي أعمدة عند اتساع النافذة. ينطبق على الرئيسية والبحث والقنوات والمحفوظات والسجل وقوائم التشغيل وطابور المشاهدة."</string>
+    <string name="ui_video_layout_68da3c5de428" formatted="false">"الأعمدة على الهاتف"</string>
+    <string name="ui_video_layout_6fddd6f49739" formatted="false">"عدد الصفوف هدف للكثافة. قد تُقتص الصور المصغرة للحفاظ على وضوح النص. يقل عدد الأعمدة إذا كانت النافذة ضيقة جدًا."</string>
+    <string name="ui_video_layout_85d87ec50194" formatted="false">"تباعد بطاقات الفيديو (dp)"</string>
+    <string name="ui_video_layout_8aee4acb7bf3" formatted="false">"الأعمدة على الشاشات الكبيرة"</string>
+    <string name="ui_video_layout_a8d8f1c4f0e6" formatted="false">"عدد الصفوف المرئية المفضل"</string>
+    <string name="ui_video_layout_d461a493a375" formatted="false">"تلقائي"</string>
+    <string name="ui_video_layout_e664b8c68380" formatted="false">"عمود واحد"</string>
+    <string name="ui_video_layout_fa6b948a6457" formatted="false">"الحد الأدنى لعرض البطاقة (dp)"</string>
     <string name="ui_video_metadata_is_still_loading_c90e9b" formatted="false">"ما زالت بيانات الفيديو الوصفية تُحمّل."</string>
     <string name="ui_video_options_45fdab" formatted="false">"خيارات الفيديو"</string>
     <string name="ui_video_quality_baf4d0" formatted="false">"جودة الفيديو"</string>
@@ -852,4 +863,8 @@
     <string name="ui_youtube_subscription_a671d2" formatted="false">"اشتراك YouTube"</string>
     <string name="ui_youtube_url_embed_code_or_video_id_190223" formatted="false">"رابط YouTube أو رمز تضمين أو معرّف فيديو"</string>
     <string name="ui_zoom_9b3cbe" formatted="false">"تكبير"</string>
+    <string name="ui_grid_4ed2589d46" formatted="false">"نسخ التقرير"</string>
+    <string name="ui_grid_a1d52553ae" formatted="false">"إعادة محاولة تخطيط الفيديو العادي"</string>
+    <string name="ui_grid_94331dffc1" formatted="false">"فيديو YouTube"</string>
+    <string name="ui_grid_1076016fcd" formatted="false">"تعطلت شبكة الفيديو. تُستخدم قائمة بسيطة. حُفظت التفاصيل في التشخيصات."</string>
 </resources>

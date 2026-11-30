@@ -1,2 +1,2 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources><item name="settings_section_key" type="id"/><item name="home_feed" type="id"/><item name="settings_scroll" type="id"/><item name="button_primary" type="id"/><item name="search_field" type="id"/><item name="main_title" type="id"/><item name="transport_key" type="id"/></resources>
+<resources><item name="settings_section_key" type="id"/><item name="home_feed" type="id"/><item name="settings_scroll" type="id"/><item name="button_primary" type="id"/><item name="search_field" type="id"/><item name="main_title" type="id"/><item name="transport_key" type="id"/><item name="video_feed" type="id"/></resources>

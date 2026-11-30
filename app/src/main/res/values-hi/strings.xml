@@ -59,7 +59,7 @@
     <string name="ui_advance_watch_queue_be5b08" formatted="false">"देखने की कतार आगे बढ़ाएँ"</string>
     <string name="ui_afterburner_389bd2b09766" formatted="false">"चमक की तीव्रता"</string>
     <string name="ui_afterburner_d3b119e642e3" formatted="false">"Afterburner Tribute"</string>
-    <string name="ui_afterburner_f3437241a9b1" formatted="false">"Afterburner Tribute में कार्बन फ़ाइबर, लाल और नारंगी चमकते किनारे, नीली जेट लपटें और विमानन शैली के आइकन हैं।"</string>
+    <string name="ui_afterburner_f3437241a9b1" formatted="false">"Afterburner Tribute में कार्बन फ़ाइबर, लाल और नारंगी चमकते किनारे, नीले रंग के विवरण और विमानन शैली के आइकन हैं।"</string>
     <string name="ui_afterburner_f7f158834bb0" formatted="false">"कार्बन फ़ाइबर की तीव्रता"</string>
     <string name="ui_all_d87c44" formatted="false">"सभी"</string>
     <string name="ui_all_settings_942f31" formatted="false">"‹ सभी सेटिंग"</string>
@@ -457,7 +457,6 @@
     <string name="ui_new_upload_notifications_fd8483" formatted="false">"नए अपलोड की सूचनाएँ"</string>
     <string name="ui_newest_first_f5ec77" formatted="false">"पहले नए"</string>
     <string name="ui_newest_known_upload_first_channels_without_cache_16f5f0" formatted="false">"ज्ञात सबसे नया अपलोड पहले। बिना कैश की तारीख वाले चैनल नीचे रहते हैं।"</string>
-    <string name="ui_newpipeextractor_gpl_3_0_or_later_androidx_media_2e9815" formatted="false">"NewPipeExtractor: GPL-3.0-or-later\nAndroidX Media3: Apache-2.0\nअतिरिक्त निर्भरताएँ और उनका संबंधित स्रोत कोड स्रोत संग्रह में हैं।"</string>
     <string name="ui_next_bc9819" formatted="false">"अगला"</string>
     <string name="ui_next_track_74babe" formatted="false">"अगला ट्रैक"</string>
     <string name="ui_no_account_notifications_returned_36ac88" formatted="false">"खाते की कोई सूचना नहीं मिली।"</string>
@@ -786,6 +785,18 @@
     <string name="ui_video_ffbaf5" formatted="false">"वीडियो"</string>
     <string name="ui_video_fit_be87a4" formatted="false">"वीडियो का आकार"</string>
     <string name="ui_video_information_a6b831" formatted="false">"वीडियो की जानकारी"</string>
+    <string name="ui_video_layout_0d6fddc6d9d7" formatted="false">"वीडियो शीर्षक की पंक्तियाँ"</string>
+    <string name="ui_video_layout_1d9f2210d09a" formatted="false">"छोटी पंक्तियाँ"</string>
+    <string name="ui_video_layout_443be9da8322" formatted="false">"वीडियो सूची का लेआउट"</string>
+    <string name="ui_video_layout_56d0c37e07d4" formatted="false">"विंडो बड़ी होने पर अपने आप कॉलम बढ़ते हैं। यह होम, खोज, चैनल, सहेजे गए वीडियो, इतिहास, प्लेलिस्ट और वीडियो कतार पर लागू होता है।"</string>
+    <string name="ui_video_layout_68da3c5de428" formatted="false">"फ़ोन पर कॉलम"</string>
+    <string name="ui_video_layout_6fddd6f49739" formatted="false">"पंक्तियों की संख्या घनत्व का लक्ष्य है। पाठ पढ़ने योग्य रखने के लिए थंबनेल काटे जा सकते हैं। विंडो बहुत संकरी होने पर कॉलम कम होते हैं।"</string>
+    <string name="ui_video_layout_85d87ec50194" formatted="false">"वीडियो कार्ड के बीच की दूरी (dp)"</string>
+    <string name="ui_video_layout_8aee4acb7bf3" formatted="false">"बड़ी स्क्रीन पर कॉलम"</string>
+    <string name="ui_video_layout_a8d8f1c4f0e6" formatted="false">"दिखाई देने वाली पसंदीदा पंक्तियाँ"</string>
+    <string name="ui_video_layout_d461a493a375" formatted="false">"अपने आप"</string>
+    <string name="ui_video_layout_e664b8c68380" formatted="false">"एक कॉलम"</string>
+    <string name="ui_video_layout_fa6b948a6457" formatted="false">"कार्ड की न्यूनतम चौड़ाई (dp)"</string>
     <string name="ui_video_metadata_is_still_loading_c90e9b" formatted="false">"वीडियो का मेटाडेटा अभी लोड हो रहा है।"</string>
     <string name="ui_video_options_45fdab" formatted="false">"वीडियो विकल्प"</string>
     <string name="ui_video_quality_baf4d0" formatted="false">"वीडियो की गुणवत्ता"</string>
@@ -852,4 +863,8 @@
     <string name="ui_youtube_subscription_a671d2" formatted="false">"YouTube सदस्यता"</string>
     <string name="ui_youtube_url_embed_code_or_video_id_190223" formatted="false">"YouTube URL, एम्बेड कोड या वीडियो आईडी"</string>
     <string name="ui_zoom_9b3cbe" formatted="false">"ज़ूम"</string>
+    <string name="ui_grid_4ed2589d46" formatted="false">"रिपोर्ट कॉपी करें"</string>
+    <string name="ui_grid_a1d52553ae" formatted="false">"सामान्य वीडियो लेआउट फिर आज़माएँ"</string>
+    <string name="ui_grid_94331dffc1" formatted="false">"YouTube वीडियो"</string>
+    <string name="ui_grid_1076016fcd" formatted="false">"वीडियो ग्रिड में त्रुटि हुई। साधारण सूची का उपयोग हो रहा है। विवरण डायग्नोस्टिक्स में सहेजे गए हैं।"</string>
 </resources>

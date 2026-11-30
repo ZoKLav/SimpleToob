@@ -59,7 +59,7 @@
     <string name="ui_advance_watch_queue_be5b08" formatted="false">"Avancer dans la file de lecture"</string>
     <string name="ui_afterburner_389bd2b09766" formatted="false">"Intensité lumineuse"</string>
     <string name="ui_afterburner_d3b119e642e3" formatted="false">"Afterburner Tribute"</string>
-    <string name="ui_afterburner_f3437241a9b1" formatted="false">"Afterburner Tribute associe fibre de carbone, contours lumineux rouges et orange, touches de flamme bleue et icônes aéronautiques."</string>
+    <string name="ui_afterburner_f3437241a9b1" formatted="false">"Afterburner Tribute associe fibre de carbone, contours lumineux rouges et orange, touches bleues et icônes aéronautiques."</string>
     <string name="ui_afterburner_f7f158834bb0" formatted="false">"Intensité de la fibre de carbone"</string>
     <string name="ui_all_d87c44" formatted="false">"tout"</string>
     <string name="ui_all_settings_942f31" formatted="false">"‹ Tous les paramètres"</string>
@@ -457,7 +457,6 @@
     <string name="ui_new_upload_notifications_fd8483" formatted="false">"Alertes de nouvelles vidéos"</string>
     <string name="ui_newest_first_f5ec77" formatted="false">"Plus récentes d'abord"</string>
     <string name="ui_newest_known_upload_first_channels_without_cache_16f5f0" formatted="false">"Dernière publication connue en premier. Les chaînes sans date en cache restent en bas."</string>
-    <string name="ui_newpipeextractor_gpl_3_0_or_later_androidx_media_2e9815" formatted="false">"NewPipeExtractor : GPL-3.0-or-later\nAndroidX Media3 : Apache-2.0\nLes dépendances supplémentaires et leur code source sont inclus dans l'archive source."</string>
     <string name="ui_next_bc9819" formatted="false">"Suivant"</string>
     <string name="ui_next_track_74babe" formatted="false">"Piste suivante"</string>
     <string name="ui_no_account_notifications_returned_36ac88" formatted="false">"Aucune notification de compte reçue."</string>
@@ -786,6 +785,18 @@
     <string name="ui_video_ffbaf5" formatted="false">"vidéo"</string>
     <string name="ui_video_fit_be87a4" formatted="false">"Ajustement vidéo"</string>
     <string name="ui_video_information_a6b831" formatted="false">"Informations vidéo"</string>
+    <string name="ui_video_layout_0d6fddc6d9d7" formatted="false">"Lignes du titre vidéo"</string>
+    <string name="ui_video_layout_1d9f2210d09a" formatted="false">"Lignes compactes"</string>
+    <string name="ui_video_layout_443be9da8322" formatted="false">"Disposition des listes vidéo"</string>
+    <string name="ui_video_layout_56d0c37e07d4" formatted="false">"La disposition automatique ajoute des colonnes lorsque la fenêtre s’agrandit. Elle s’applique à l’accueil, aux recherches, aux chaînes, aux vidéos enregistrées, à l’historique, aux playlists et à la file de lecture."</string>
+    <string name="ui_video_layout_68da3c5de428" formatted="false">"Colonnes sur téléphone"</string>
+    <string name="ui_video_layout_6fddd6f49739" formatted="false">"Les lignes définissent une densité souhaitée. Les miniatures peuvent être recadrées pour préserver la lisibilité. Le nombre de colonnes diminue si la fenêtre est trop étroite."</string>
+    <string name="ui_video_layout_85d87ec50194" formatted="false">"Espacement des cartes vidéo (dp)"</string>
+    <string name="ui_video_layout_8aee4acb7bf3" formatted="false">"Colonnes sur grand écran"</string>
+    <string name="ui_video_layout_a8d8f1c4f0e6" formatted="false">"Nombre de lignes visibles souhaité"</string>
+    <string name="ui_video_layout_d461a493a375" formatted="false">"Automatique"</string>
+    <string name="ui_video_layout_e664b8c68380" formatted="false">"Une colonne"</string>
+    <string name="ui_video_layout_fa6b948a6457" formatted="false">"Largeur minimale des cartes (dp)"</string>
     <string name="ui_video_metadata_is_still_loading_c90e9b" formatted="false">"Les métadonnées vidéo sont encore en cours de chargement."</string>
     <string name="ui_video_options_45fdab" formatted="false">"Options vidéo"</string>
     <string name="ui_video_quality_baf4d0" formatted="false">"Qualité vidéo"</string>
@@ -852,4 +863,8 @@
     <string name="ui_youtube_subscription_a671d2" formatted="false">"Abonnement YouTube"</string>
     <string name="ui_youtube_url_embed_code_or_video_id_190223" formatted="false">"URL YouTube, code d'intégration ou identifiant vidéo"</string>
     <string name="ui_zoom_9b3cbe" formatted="false">"Zoom"</string>
+    <string name="ui_grid_4ed2589d46" formatted="false">"Copier le rapport"</string>
+    <string name="ui_grid_a1d52553ae" formatted="false">"Réessayer la disposition vidéo normale"</string>
+    <string name="ui_grid_94331dffc1" formatted="false">"Vidéo YouTube"</string>
+    <string name="ui_grid_1076016fcd" formatted="false">"La grille vidéo a échoué. Une liste simple est utilisée. Les détails sont enregistrés dans les diagnostics."</string>
 </resources>

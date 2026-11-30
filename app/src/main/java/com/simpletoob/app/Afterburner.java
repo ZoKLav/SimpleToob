@@ -27,7 +27,7 @@ final class AfterburnerArt {
         put("save|saved","M4 2H20V22L12 17L4 22ZM8 6H16");
         put("shuffle","M2 5H6L18 19H22M18 15L22 19L18 23M2 19H6L10 14M14 10L18 5H22M18 1L22 5L18 9");
         put("repeat","M3 9V5H21L17 1M21 5L17 9M21 15V19H3L7 23M3 19L7 15");
-        put("afterburner","M12 1L15 8L18 6L20 13L17 20L12 23L7 20L4 13L6 7L9 11ZM12 10L15 16L12 21L9 16Z");
+        put("afterburner","M12 2L14 9L22 16V18L14 15.5V20L17 22H7L10 20V15.5L2 18V16L10 9ZM12 7V16");
         put("theme|moon","M17 2L11 5L8 11L10 17L16 20L22 17L18 22H10L4 18L2 12L5 5L11 2Z");
         put("border","M6 4H18L22 8V16L18 20H6L2 16V8ZM8 12H16");
         put("gloss","M6 3H18L22 7V17L18 21H6L2 17V7ZM4 11H20M16 5V10M13 7H19");
@@ -42,33 +42,38 @@ final class AfterburnerArt {
 final class CarbonWeave {
     private static final LinkedHashMap<Integer,Shader> CACHE=new LinkedHashMap<>();
     static synchronized Shader create(float density){
-        int cell=Math.max(3,Math.round(4*density)),size=cell*4;Shader known=CACHE.get(cell);if(known!=null)return known;
+        int cell=Math.max(6,Math.round(8*density)),size=cell*4;Shader known=CACHE.get(cell);if(known!=null)return known;
         Bitmap tile=Bitmap.createBitmap(size,size,Bitmap.Config.ARGB_8888);Canvas canvas=new Canvas(tile);Paint paint=new Paint();
         for(int row=0;row<4;row++)for(int col=0;col<4;col++){
             int x=col*cell,y=row*cell;boolean vertical=((col-row+4)&3)<2;
-            paint.setShader(new LinearGradient(x,y,vertical?x+cell:x,vertical?y:y+cell,new int[]{0x30000000,0x265f7389,0x0a000000,0x38000000},new float[]{0,.25f,.65f,1},Shader.TileMode.CLAMP));canvas.drawRect(x,y,x+cell,y+cell,paint);
-            paint.setShader(null);paint.setColor(0x175e7488);paint.setStrokeWidth(Math.max(1,density*.35f));
-            if(vertical)canvas.drawLine(x+cell*.55f,y,x+cell*.55f,y+cell,paint);else canvas.drawLine(x,y+cell*.55f,x+cell,y+cell*.55f,paint);
+            paint.setShader(new LinearGradient(x,y,vertical?x+cell:x,vertical?y:y+cell,new int[]{0xff07090b,0xff30363d,0xff20262c,0xff090b0e},new float[]{0,.32f,.70f,1},Shader.TileMode.CLAMP));canvas.drawRect(x,y,x+cell,y+cell,paint);
+            paint.setShader(null);paint.setStrokeWidth(Math.max(.65f,density*.42f));
+            for(int strand=1;strand<9;strand++){
+                float cross=cell*strand/9f;paint.setColor(strand%2==0?0xff464e57:0xff10151a);
+                if(vertical)canvas.drawLine(x+cross,y,x+cross,y+cell,paint);else canvas.drawLine(x,y+cross,x+cell,y+cross,paint);
+            }
+            paint.setColor(0xaa020304);paint.setStrokeWidth(Math.max(.6f,density*.55f));
+            if(vertical)canvas.drawLine(x,y+cell-.5f,x+cell,y+cell-.5f,paint);else canvas.drawLine(x+cell-.5f,y,x+cell-.5f,y+cell,paint);
         }
         Shader shader=new BitmapShader(tile,Shader.TileMode.REPEAT,Shader.TileMode.REPEAT);if(CACHE.size()>=8)CACHE.remove(CACHE.keySet().iterator().next());CACHE.put(cell,shader);return shader;
     }
 }
 
-/** Carbon instrument panels, thermal edge lights and a blue exhaust motif. */
+/** Carbon instrument panels and thermal edge lights. */
 final class AfterburnerSurface extends Drawable {
     static final int PANEL=0,BACKGROUND=1,FRAME=2,CHROME=3;
     private final ThemeStyle theme;private final int source,border,mode;private final float radius;private final boolean inset;
-    private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);private final RectF box=new RectF(),inner=new RectF();private final Path clip=new Path(),flame=new Path();private Shader face,edge,exhaust;private boolean enabled=true,pressed,focused;private int alpha=255;private ColorFilter filter;
+    private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);private final RectF box=new RectF(),inner=new RectF();private final Path clip=new Path();private Shader face,edge,lighting;private boolean enabled=true,pressed,focused;private int alpha=255;private ColorFilter filter;
     AfterburnerSurface(ThemeStyle theme,int source,int border,float radius,boolean inset,int mode){this.theme=theme;this.source=source;this.border=border;this.radius=radius;this.inset=inset;this.mode=mode;}
     @Override protected void onBoundsChange(Rect b){
         float unit=theme.density,pad=mode==BACKGROUND?0:unit;box.set(b.left+pad,b.top+pad,b.right-pad,b.bottom-pad);inner.set(box);inner.inset(unit*2,unit*2);clip.reset();clip.addRoundRect(box,radius,radius,Path.Direction.CW);
         int top=ThemePolicy.blend(source,theme.dark?0xff61778b:Color.WHITE,inset?.025f:.07f),bottom=ThemePolicy.blend(source,Color.BLACK,theme.dark?.20f:.045f);
-        if(mode==BACKGROUND&&source==Color.BLACK){top=source;bottom=source;}
-        face=new LinearGradient(box.left,box.top,box.right,Math.max(box.top+1,box.bottom),new int[]{top,source,bottom},new float[]{0,.46f,1},Shader.TileMode.CLAMP);
+        if(mode==BACKGROUND){
+            top=ThemePolicy.blend(source,theme.dark?0xff727a84:Color.WHITE,theme.dark?.48f:.08f);bottom=ThemePolicy.blend(source,Color.BLACK,theme.dark?.70f:.22f);
+            face=new LinearGradient(0,box.bottom,0,Math.min(box.bottom-1,box.top),bottom,top,Shader.TileMode.CLAMP);
+            lighting=new LinearGradient(0,box.bottom,0,Math.min(box.bottom-1,box.top),theme.dark?0x80000000:0x18000000,theme.dark?0x12ffffff:0x08ffffff,Shader.TileMode.CLAMP);
+        }else face=new LinearGradient(box.left,box.top,box.right,Math.max(box.top+1,box.bottom),new int[]{top,source,bottom},new float[]{0,.46f,1},Shader.TileMode.CLAMP);
         edge=new LinearGradient(box.left,box.top,Math.max(box.left+1,box.right),box.top,new int[]{theme.accent,theme.hot,theme.accent},new float[]{0,.65f,1},Shader.TileMode.CLAMP);
-        float height=Math.min(box.height()*.38f,220*unit),width=Math.min(box.width()*.32f,130*unit),x=box.right-width*.9f,y=box.bottom-height*.1f;
-        flame.reset();flame.moveTo(x,y-height);flame.cubicTo(x+width*.16f,y-height*.70f,x+width*.12f,y-height*.48f,x+width*.30f,y-height*.35f);flame.lineTo(x+width*.43f,y-height*.58f);flame.cubicTo(x+width*.85f,y-height*.16f,x+width*.28f,y,x,y);flame.cubicTo(x-width*.58f,y-height*.06f,x-width*.58f,y-height*.43f,x-width*.30f,y-height*.67f);flame.lineTo(x-width*.17f,y-height*.39f);flame.cubicTo(x+width*.02f,y-height*.51f,x-width*.12f,y-height*.78f,x,y-height);flame.close();
-        exhaust=new LinearGradient(0,y-height,0,Math.max(y-height+1,y),ThemePolicy.alpha(theme.ice,0),ThemePolicy.alpha(theme.ice,theme.dark?48:34),Shader.TileMode.CLAMP);
     }
     private void color(int value,int opacity){paint.setColor(value);paint.setAlpha(Color.alpha(value)*opacity/255);}
     @Override public void draw(Canvas canvas){
@@ -77,7 +82,7 @@ final class AfterburnerSurface extends Drawable {
         if(mode!=FRAME&&fill>0){
             color(Color.WHITE,fill);paint.setShader(face);canvas.drawRoundRect(box,radius,radius,paint);paint.setShader(null);
             int saved=canvas.save();canvas.clipPath(clip);paint.setShader(theme.carbon);paint.setAlpha(Math.round(fill*theme.texture/100f*(mode==BACKGROUND?1:.65f)));canvas.drawRect(box,paint);paint.setShader(null);
-            if(mode==BACKGROUND){color(Color.WHITE,opacity);paint.setShader(exhaust);canvas.drawPath(flame,paint);paint.setShader(null);}canvas.restoreToCount(saved);
+            if(mode==BACKGROUND){color(Color.WHITE,opacity);paint.setShader(lighting);canvas.drawRect(box,paint);paint.setShader(null);}canvas.restoreToCount(saved);
         }
         if(mode==BACKGROUND)return;
         if(pressed){paint.setStyle(Paint.Style.FILL);color(ThemePolicy.alpha(theme.ice,28),opacity);canvas.drawRoundRect(box,radius,radius,paint);}

@@ -28,7 +28,7 @@ final class ThemePolicy {
     static int controlFace(int color,int surface,boolean classic,boolean outlined){return outlined&&!classic?surface:surfaceFill(color,surface,classic,outlined);}
     static boolean paintSurface(boolean classic,boolean outlined,int alpha){return alpha>0&&(classic||!outlined);}
     static int chrome(int surface,int accent,boolean dark){return blend(surface,accent,dark?.24f:.16f);}
-    static String signature(Prefs p){return p.text("theme_pack",FLAT)+"|"+p.text("icon_pack",FOLLOW)+"|"+p.text("button_style",FOLLOW)+"|"+p.text("icon_color_mode","Pack colors")+"|"+p.number("icon_color",0xff80c8ff)+"|"+p.number("gloss_strength",65)+"|"+p.number("afterburner_glow",65)+"|"+p.number("carbon_strength",45)+"|"+p.number("afterburner_accent",BURNER_RED)+"|"+p.text("theme","System")+"|"+p.number("accent",0xffff7666)+"|"+p.number("gray",16)+"|"+p.text("tone","Neutral")+"|"+p.flag("square_buttons",false)+"|"+p.number("button_radius",16)+"|"+p.number("font_scale",100)+"|"+p.text("font_family","sans-serif")+"|"+p.number("panel_padding",20);}
+    static String signature(Prefs p){return p.text("theme_pack",FLAT)+"|"+p.text("icon_pack",FOLLOW)+"|"+p.text("button_style",FOLLOW)+"|"+p.text("icon_color_mode","Pack colors")+"|"+p.number("icon_color",0xff80c8ff)+"|"+p.number("gloss_strength",65)+"|"+p.number("afterburner_glow",65)+"|"+p.number("carbon_strength",45)+"|"+p.number("afterburner_accent",BURNER_RED)+"|"+p.text("theme","System")+"|"+p.number("accent",0xffff7666)+"|"+p.number("gray",16)+"|"+p.text("tone","Neutral")+"|"+p.flag("square_buttons",false)+"|"+p.number("button_radius",16)+"|"+p.number("font_scale",100)+"|"+p.text("font_family","sans-serif")+"|"+p.number("panel_padding",20)+"|"+VideoLayoutPolicy.signature(p);}
 }
 
 final class ThemeStyle {
@@ -120,7 +120,7 @@ final class IconArt {
         put("cpu","M6 6H18V18H6ZM9 9H15V15H9ZM9 2V6M15 2V6M9 18V22M15 18V22M2 9H6M2 15H6M18 9H22M18 15H22",null);
         put("copy","M8 7H21V22H8ZM3 17V2H16",null);put("move-up","M12 21V3M5 10L12 3L19 10",null);put("move-down","M12 3V21M5 14L12 21L19 14",null);
         put("power","M12 2V12M6 5A9 9 0 1 0 18 5",null);
-        put("afterburner","M12 1L15 8L18 6L20 13L17 20L12 23L7 20L4 13L6 7L9 11ZM12 10L15 16L12 21L9 16Z",null);
+        put("afterburner","M12 2L14 9L22 16V18L14 15.5V20L17 22H7L10 20V15.5L2 18V16L10 9ZM12 7V16",null);
         put("action","M4 3H20V21H4ZM9 8L15 12L9 16",null);
     }
     private static void put(String keys,String line,String solid){for(String key:keys.split("\\|")){LINE.put(key,line);if(solid!=null)SOLID.put(key,solid);}}
