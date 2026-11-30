@@ -25,31 +25,11 @@ public final class WebDownloader extends Downloader {
         }catch(Exception ignored){}return false;
     }
     @Override public Response execute(Request request) throws IOException,ReCaptchaException {
-        String url=request.url(),method=request.httpMethod();byte[] body=request.dataToSend();
-        for(int redirect=0;redirect<6;redirect++) {
-            if(!allowed(url))throw new IOException("Unsupported extraction host");
-            HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();
-            c.setConnectTimeout(15000);c.setReadTimeout(25000);c.setInstanceFollowRedirects(false);c.setRequestMethod(method);
-            c.setRequestProperty("User-Agent",USER_AGENT);
-            for(Map.Entry<String,List<String>> h:request.headers().entrySet()){boolean first=true;for(String value:h.getValue()){if(first)c.setRequestProperty(h.getKey(),value);else c.addRequestProperty(h.getKey(),value);first=false;}}
-            try {
-                if(body!=null && !method.equals("GET") && !method.equals("HEAD")) {c.setDoOutput(true);try(OutputStream out=c.getOutputStream()){out.write(body);}}
-                int code=c.getResponseCode();
-                if(code>=300&&code<400) {
-                    String location=c.getHeaderField("Location");if(location==null)throw new IOException("Redirect without destination");
-                    url=new URL(new URL(url),location).toString();
-                    if(code==303||((code==301||code==302)&&method.equals("POST"))){method="GET";body=null;}
-                    continue;
-                }
-                InputStream raw=code<400?c.getInputStream():c.getErrorStream();String text="";
-                if(raw!=null)try(InputStream in="gzip".equalsIgnoreCase(c.getContentEncoding())?new GZIPInputStream(raw):raw;ByteArrayOutputStream out=new ByteArrayOutputStream()) {
-                    byte[] b=new byte[8192];int n;
-                    while((n=in.read(b))!=-1){if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();if(out.size()+n>16*1024*1024)throw new IOException("Response too large");out.write(b,0,n);}
-                    text=out.toString(StandardCharsets.UTF_8.name());
-                }
-                return new Response(code,c.getResponseMessage(),c.getHeaderFields(),text,url);
-            }finally{c.disconnect();}
-        }
-        throw new IOException("Too many redirects");
+        Map<String,List<String>> headers=new LinkedHashMap<>(request.headers());
+        if(headers.keySet().stream().noneMatch(key->key.equalsIgnoreCase("User-Agent")))headers.put("User-Agent",Collections.singletonList(USER_AGENT));
+        try {
+            WebTransport.Response result=WebTransport.execute(request.url(),request.httpMethod(),headers,request.dataToSend(),WebDownloader::allowed,null,null,()->{});
+            return new Response(result.code,result.message,result.headers,result.text,result.url);
+        }catch(IOException error){throw error;}catch(Exception error){throw new IOException("Public web request failed",error);}
     }
 }

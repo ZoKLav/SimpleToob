@@ -61,6 +61,7 @@
     <string name="ui_allow_refresh_from_youtube_9b47b7" formatted="false">"YouTube से रीफ़्रेश की अनुमति दें"</string>
     <string name="ui_already_in_watch_queue_6760e6" formatted="false">"पहले से देखने की कतार में है"</string>
     <string name="ui_alternate_audio_2db6c4" formatted="false">"वैकल्पिक ऑडियो"</string>
+    <string name="ui_android_autofill_is_not_available_396df9" formatted="false">"Android ऑटोफ़िल उपलब्ध नहीं है।"</string>
     <string name="ui_android_notification_settings_b9e037" formatted="false">"Android सूचना सेटिंग"</string>
     <string name="ui_android_notifications_are_blocked_enable_permiss_277aab" formatted="false">"Android सूचनाएँ अवरुद्ध हैं। अलर्ट पाने के लिए Android सेटिंग में अनुमति दें।"</string>
     <string name="ui_any_c5fe02" formatted="false">"कोई भी"</string>
@@ -85,8 +86,10 @@
     <string name="ui_available_offline_1_s_fcadb8">"ऑफ़लाइन उपलब्ध · %1$s"</string>
     <string name="ui_avc_first_b4c7df" formatted="false">"पहले AVC"</string>
     <string name="ui_back_b52b36" formatted="false">"वापस"</string>
+    <string name="ui_back_to_sign_in_e3e4fb" formatted="false">"साइन-इन पर वापस जाएँ"</string>
     <string name="ui_background_intervals_have_a_15_minute_minimum_an_ba0b1e" formatted="false">"पृष्ठभूमि का अंतराल कम से कम 15 मिनट है। बैटरी या नेटवर्क के कारण Android काम टाल सकता है। सेटिंग इस स्थानीय प्रोफ़ाइल पर लागू होती हैं।"</string>
     <string name="ui_balanced_03342d" formatted="false">"संतुलित"</string>
+    <string name="ui_blocked_sign_in_redirect_1_s_b373d2">"साइन-इन रीडायरेक्ट रोका गया: %1$s"</string>
     <string name="ui_blue_crayon_479f48" formatted="false">"नीला क्रेयॉन"</string>
     <string name="ui_blueicon_58f8ec" formatted="false">"BlueIcon"</string>
     <string name="ui_both_1f4698" formatted="false">"दोनों"</string>
@@ -124,6 +127,7 @@
     <string name="ui_checking_1_s_of_2_s_subscriptions_3_s_failed_281adc">"%2$s में से %1$s सदस्यताएँ जाँची जा रही हैं · %3$s विफल"</string>
     <string name="ui_checking_account_d9e59d" formatted="false">"खाता जाँचा जा रहा है…"</string>
     <string name="ui_checking_account_notifications_33fe9f" formatted="false">"खाते की सूचनाएँ जाँची जा रही हैं…"</string>
+    <string name="ui_checking_the_account_selected_in_the_sign_in_page_1d9e3a" formatted="false">"साइन-इन पेज पर चुने गए खाते की जाँच की जा रही है।"</string>
     <string name="ui_checking_the_selected_account_09d96d" formatted="false">"चुने हुए खाते की जाँच हो रही है…"</string>
     <string name="ui_checking_the_signed_in_account_c368c0" formatted="false">"साइन इन खाते की जाँच हो रही है…"</string>
     <string name="ui_checking_updates_dbb9d5" formatted="false">"अपडेट जाँचे जा रहे हैं…"</string>
@@ -131,12 +135,15 @@
     <string name="ui_choose_a_playlist_42a83c" formatted="false">"प्लेलिस्ट चुनें"</string>
     <string name="ui_choose_a_playlist_to_start_listening_b0cc63" formatted="false">"सुनना शुरू करने के लिए प्लेलिस्ट चुनें।"</string>
     <string name="ui_choose_a_youtube_channel_91101f" formatted="false">"YouTube चैनल चुनें"</string>
+    <string name="ui_choose_an_account_dc4922" formatted="false">"खाता चुनें"</string>
     <string name="ui_choose_an_mp4_quality_to_download_a_combined_vid_3428c9" formatted="false">"ऑडियो सहित वीडियो डाउनलोड करने के लिए MP4 गुणवत्ता चुनें।"</string>
     <string name="ui_choose_another_account_b85639" formatted="false">"दूसरा खाता चुनें"</string>
     <string name="ui_choose_another_google_account_21b002" formatted="false">"दूसरा Google खाता चुनें"</string>
     <string name="ui_choose_interface_language_cb6da4" formatted="false">"इंटरफ़ेस की भाषा चुनें"</string>
     <string name="ui_choose_playlist_654ba2" formatted="false">"प्लेलिस्ट चुनें"</string>
     <string name="ui_choose_saved_videos_or_any_local_imported_playli_268eb7" formatted="false">"सहेजे गए वीडियो या स्थानीय/आयातित प्लेलिस्ट चुनें। खाते की ज़रूरत नहीं है।"</string>
+    <string name="ui_choose_simpletoob_in_android_s_supported_link_se_1bfe77" formatted="false">"Android की समर्थित लिंक सेटिंग में SimpleToob चुनें।"</string>
+    <string name="ui_choose_your_account_or_channel_and_return_to_you_88428e" formatted="false">"साइन-इन पूरा करने से पहले अपना खाता या चैनल चुनें और YouTube पर वापस आएँ।"</string>
     <string name="ui_chunked_media_transfers_99ad33" formatted="false">"मीडिया का खंडों में स्थानांतरण"</string>
     <string name="ui_classic_gloss_80afe3" formatted="false">"क्लासिक चमक"</string>
     <string name="ui_clear_719ea3" formatted="false">"साफ़ करें"</string>
@@ -163,22 +170,26 @@
     <string name="ui_comments_replies_and_other_account_alerts_from_y_f4aa8d" formatted="false">"YouTube से टिप्पणियाँ, जवाब और खाते के अन्य अलर्ट। यहाँ खोलने से YouTube पर पढ़ा हुआ चिह्न नहीं लगता।"</string>
     <string name="ui_comments_unavailable_tap_to_retry_93fd76" formatted="false">"टिप्पणियाँ उपलब्ध नहीं · फिर कोशिश करने के लिए टैप करें"</string>
     <string name="ui_compact_cards_bf5707" formatted="false">"छोटे कार्ड"</string>
+    <string name="ui_complete_verification_above_dd5a23" formatted="false">"ऊपर दिया गया सत्यापन पूरा करें"</string>
     <string name="ui_connecting_fd3e79" formatted="false">"जुड़ रहा है…"</string>
     <string name="ui_content_and_account_behavior_ed97c9" formatted="false">"सामग्री और खाते का व्यवहार"</string>
     <string name="ui_content_language_9dc835" formatted="false">"सामग्री की भाषा"</string>
     <string name="ui_content_region_0b4abc" formatted="false">"सामग्री का क्षेत्र"</string>
     <string name="ui_continue_2e0262" formatted="false">"जारी रखें"</string>
     <string name="ui_continue_from_the_last_local_checkpoint_ae1e69" formatted="false">"आखिरी स्थानीय रूप से सहेजी गई जगह से जारी रखें।"</string>
+    <string name="ui_continue_verification_3dd7c9" formatted="false">"सत्यापन जारी रखें"</string>
     <string name="ui_continue_watching_8fca30" formatted="false">"देखना जारी रखें"</string>
     <string name="ui_cool_13cf34" formatted="false">"ठंडा"</string>
     <string name="ui_copy_af74f7" formatted="false">"कॉपी करें"</string>
     <string name="ui_could_not_refresh_previous_copies_kept_98b5db" formatted="false">" रीफ़्रेश नहीं हुए; पुरानी कॉपियाँ रखी गईं"</string>
     <string name="ui_couldn_t_check_updates_previous_data_was_kept_d59025" formatted="false">"अपडेट नहीं जाँच सके। पिछला डेटा रखा गया है।"</string>
     <string name="ui_couldn_t_complete_that_action_please_retry_46b742" formatted="false">"कार्रवाई पूरी नहीं हुई। फिर कोशिश करें।"</string>
+    <string name="ui_couldn_t_confirm_this_youtube_account_bdd47c" formatted="false">"इस YouTube खाते की पुष्टि नहीं हो सकी"</string>
     <string name="ui_couldn_t_connect_to_the_audio_player_please_reop_8c89ee" formatted="false">"ऑडियो प्लेयर से नहीं जुड़ सके। ऑडियो फिर खोलें।"</string>
     <string name="ui_couldn_t_load_this_local_playlist_please_retry_ecfe9c" formatted="false">"स्थानीय प्लेलिस्ट लोड नहीं हुई। फिर कोशिश करें।"</string>
     <string name="ui_couldn_t_play_this_track_1_s_tap_play_to_retry_o_a66f14">"यह ट्रैक नहीं चला (%1$s)। चलाएँ दबाकर फिर कोशिश करें या इसे छोड़ दें।"</string>
     <string name="ui_couldn_t_read_the_selected_youtube_account_yet_l_a25b25" formatted="false">"चुना YouTube खाता अभी नहीं पढ़ सके। पेज लोड होने दें, फिर कोशिश करें।"</string>
+    <string name="ui_couldn_t_submit_this_sign_in_step_72275c" formatted="false">"यह साइन-इन चरण भेजा नहीं जा सका।"</string>
     <string name="ui_couldn_t_update_the_launcher_icon_374b26" formatted="false">"लॉन्चर आइकन नहीं बदला जा सका।"</string>
     <string name="ui_crayon_1301e7" formatted="false">"क्रेयॉन"</string>
     <string name="ui_crayonicon_abb0d7" formatted="false">"CrayonIcon"</string>
@@ -221,6 +232,7 @@
     <string name="ui_download_started_the_file_will_be_saved_to_your__ddb597" formatted="false">"डाउनलोड शुरू हुआ। फ़ाइल चुनी हुई जगह पर सहेजी जाएगी।"</string>
     <string name="ui_dubbed_audio_1d5afe" formatted="false">"डब किया गया ऑडियो"</string>
     <string name="ui_duration_137000" formatted="false">"अवधि"</string>
+    <string name="ui_email_or_phone_5a698f" formatted="false">"ईमेल या फ़ोन"</string>
     <string name="ui_en_094b0f" formatted="false">"अंग्रेज़ी"</string>
     <string name="ui_english_649df0" formatted="false">"अंग्रेज़ी"</string>
     <string name="ui_enter_a_comment_c8ddc4" formatted="false">"टिप्पणी लिखें"</string>
@@ -268,6 +280,7 @@
     <string name="ui_filter_duration_1f13fc" formatted="false">"अवधि फ़िल्टर करें"</string>
     <string name="ui_finding_your_channel_4df6a6" formatted="false">"आपका चैनल खोजा जा रहा है…"</string>
     <string name="ui_finish_sign_in_d788fa" formatted="false">"साइन-इन पूरा करें"</string>
+    <string name="ui_finish_sign_in_to_confirm_the_selected_account_021737" formatted="false">"चुने गए खाते की पुष्टि के लिए साइन-इन पूरा करें।"</string>
     <string name="ui_finish_signing_in_and_return_to_youtube_first_4ca78c" formatted="false">"पहले साइन इन करके YouTube पर लौटें।"</string>
     <string name="ui_finish_the_current_account_check_first_c56448" formatted="false">"पहले मौजूदा खाते की जाँच पूरी करें।"</string>
     <string name="ui_fit_dab564" formatted="false">"फ़िट करें"</string>
@@ -286,6 +299,7 @@
     <string name="ui_generated_color_bars_and_tone_isolate_renderer_d_de12c4" formatted="false">"बने हुए कलर बार और ध्वनि से रेंडरर या डिकोडर की समस्या पहचानें"</string>
     <string name="ui_give_audio_and_video_priority_over_new_scheduled_f5dd65" formatted="false">"नए निर्धारित आयात से पहले ऑडियो और वीडियो को प्राथमिकता दें।"</string>
     <string name="ui_gloss_strength_4c2a39" formatted="false">"चमक की तीव्रता"</string>
+    <string name="ui_google_requires_an_interactive_security_check_f1b1f7" formatted="false">"Google को इंटरैक्टिव सुरक्षा जाँच चाहिए।"</string>
     <string name="ui_hardware_b76ab6" formatted="false">"हार्डवेयर"</string>
     <string name="ui_hardware_rendering_enabled_19f68b" formatted="false">"हार्डवेयर रेंडरिंग चालू"</string>
     <string name="ui_hide_channel_461211" formatted="false">"चैनल छिपाएँ"</string>
@@ -460,6 +474,7 @@
     <string name="ui_open_the_video_to_load_channel_details_first_e46f0c" formatted="false">"चैनल की जानकारी लोड करने के लिए वीडियो खोलें।"</string>
     <string name="ui_open_the_video_to_load_its_channel_first_b78b9f" formatted="false">"चैनल लोड करने के लिए पहले वीडियो खोलें।"</string>
     <string name="ui_open_video_ce7781" formatted="false">"वीडियो खोलें"</string>
+    <string name="ui_open_youtube_links_1957be" formatted="false">"YouTube लिंक खोलें"</string>
     <string name="ui_optional_invidious_ratings_source_8b8a9e" formatted="false">"वैकल्पिक Invidious रेटिंग स्रोत"</string>
     <string name="ui_original_audio_72f1be" formatted="false">"मूल ऑडियो"</string>
     <string name="ui_original_audio_is_preferred_interface_language_d_40cca1" formatted="false">"मूल ऑडियो को प्राथमिकता दी जाती है; इंटरफ़ेस की भाषा डब नहीं चुनती।"</string>
@@ -468,6 +483,7 @@
     <string name="ui_pack_colors_10a067" formatted="false">"पैक के रंग"</string>
     <string name="ui_page_text_size_9cbed6" formatted="false">"पेज के पाठ का आकार"</string>
     <string name="ui_panel_padding_3dc00b" formatted="false">"पैनल का अंदरूनी अंतर"</string>
+    <string name="ui_password_8be3c9" formatted="false">"पासवर्ड"</string>
     <string name="ui_pause_781961" formatted="false">"रोकें"</string>
     <string name="ui_paused_c7dfb6" formatted="false">"रुका हुआ"</string>
     <string name="ui_play_5d12bd" formatted="false">"चलाएँ"</string>
@@ -559,6 +575,7 @@
     <string name="ui_replay_after_it_finishes_dacc34" formatted="false">"खत्म होने पर फिर चलाएँ।"</string>
     <string name="ui_requires_sign_in_includes_replies_comments_and_o_723d24" formatted="false">"साइन-इन चाहिए। इसमें YouTube से मिले जवाब, टिप्पणियाँ और अन्य अलर्ट शामिल हैं।"</string>
     <string name="ui_reset_hidden_channels_18cf99" formatted="false">"छिपे चैनल रीसेट करें"</string>
+    <string name="ui_response_6e617e" formatted="false">"उत्तर"</string>
     <string name="ui_restart_account_window_b1728b" formatted="false">"खाते की विंडो फिर खोलें"</string>
     <string name="ui_results_612e12" formatted="false">"नतीजे"</string>
     <string name="ui_resume_videos_1dbb9f" formatted="false">"वीडियो फिर जारी करें"</string>
@@ -579,6 +596,7 @@
     <string name="ui_saved_list_updated_fa6e5a" formatted="false">"सहेजी गई सूची अपडेट हुई"</string>
     <string name="ui_saved_locally_f7fe28" formatted="false">"स्थानीय रूप से सहेजा"</string>
     <string name="ui_saved_order_8d1c95" formatted="false">"सहेजे गए वीडियो का क्रम"</string>
+    <string name="ui_saved_passwords_b3c61c" formatted="false">"सेव किए गए पासवर्ड"</string>
     <string name="ui_saved_videos_34b676" formatted="false">"सहेजे गए वीडियो"</string>
     <string name="ui_saving_file_3218d9" formatted="false">"फ़ाइल सहेजी जा रही है…"</string>
     <string name="ui_science_d2d066" formatted="false">"विज्ञान"</string>
@@ -605,6 +623,7 @@
     <string name="ui_show_all_channels_again_2a4a95" formatted="false">"सभी चैनल फिर दिखाएँ"</string>
     <string name="ui_show_channel_on_cards_9ef19a" formatted="false">"कार्ड पर चैनल दिखाएँ"</string>
     <string name="ui_show_duration_on_cards_6d3a36" formatted="false">"कार्ड पर अवधि दिखाएँ"</string>
+    <string name="ui_show_password_044b85" formatted="false">"पासवर्ड दिखाएँ"</string>
     <string name="ui_show_upload_dates_8b9d0b" formatted="false">"अपलोड की तारीखें दिखाएँ"</string>
     <string name="ui_show_view_counts_17b8b0" formatted="false">"देखे जाने की संख्या दिखाएँ"</string>
     <string name="ui_shuffle_off_e59f97" formatted="false">"शफ़ल बंद"</string>
@@ -667,6 +686,7 @@
     <string name="ui_test_player_without_network_6d0a35" formatted="false">"बिना नेटवर्क प्लेयर जाँचें"</string>
     <string name="ui_text_c3328c" formatted="false">"टेक्स्ट"</string>
     <string name="ui_textureview_6fbced" formatted="false">"TextureView"</string>
+    <string name="ui_that_saved_password_belongs_to_a_different_account_4ce2c1" formatted="false">"वह सेव किया गया पासवर्ड किसी दूसरे खाते का है।"</string>
     <string name="ui_the_account_changed_reload_for_you_6542f7" formatted="false">"खाता बदला गया। आपके लिए फिर लोड करें।"</string>
     <string name="ui_the_account_page_couldn_t_load_check_your_connec_04ae12" formatted="false">"खाता पेज लोड नहीं हुआ। कनेक्शन जाँचें या मेन्यू से फिर लोड करें।"</string>
     <string name="ui_the_account_page_renderer_stopped_close_and_reop_7b8848" formatted="false">"खाता पेज का रेंडरर रुक गया। यह विंडो बंद करके फिर खोलें।"</string>
@@ -678,6 +698,7 @@
     <string name="ui_the_channel_upload_data_could_not_be_read_77e5ac" formatted="false">"चैनल के अपलोड का डेटा नहीं पढ़ा जा सका।"</string>
     <string name="ui_the_channel_upload_layout_was_not_recognized_82ab91" formatted="false">"चैनल के अपलोड का लेआउट पहचाना नहीं गया।"</string>
     <string name="ui_the_default_is_every_6_hours_check_now_checks_the_full__c4d558" formatted="false">"डिफ़ॉल्ट अंतराल 6 घंटे है। अभी जाँचें से पूरी सूची तुरंत जाँची जाती है।"</string>
+    <string name="ui_the_sign_in_step_changed_try_again_dadeca" formatted="false">"साइन-इन चरण बदल गया। फिर से कोशिश करें।"</string>
     <string name="ui_theme_a797e3" formatted="false">"थीम"</string>
     <string name="ui_theme_colors_and_app_icon_4d36b5" formatted="false">"थीम, रंग और ऐप आइकन"</string>
     <string name="ui_theme_pack_f12d49" formatted="false">"थीम पैक"</string>
@@ -719,6 +740,7 @@
     <string name="ui_use_this_account_d5d543" formatted="false">"यह खाता इस्तेमाल करें"</string>
     <string name="ui_use_two_or_three_columns_on_larger_windows_compa_fb061d" formatted="false">"बड़ी विंडो में दो या तीन कॉलम रखें। छोटे कार्ड सूची में रहते हैं।"</string>
     <string name="ui_use_view_counts_already_supplied_with_videos_e5141b" formatted="false">"वीडियो के साथ मिली संख्या का उपयोग करें।"</string>
+    <string name="ui_verification_code_80f2f2" formatted="false">"पुष्टि करने का कोड"</string>
     <string name="ui_verify_saved_session_7dd5a6" formatted="false">"सहेजा गया सत्र सत्यापित करें"</string>
     <string name="ui_verify_your_session_d8972f" formatted="false">"अपना सत्र सत्यापित करें"</string>
     <string name="ui_verifying_your_youtube_account_22621b" formatted="false">"YouTube खाता सत्यापित हो रहा है…"</string>
@@ -737,6 +759,7 @@
     <string name="ui_vp9_first_d21425" formatted="false">"पहले VP9"</string>
     <string name="ui_wait_for_video_details_to_load_01e8d3" formatted="false">"वीडियो की जानकारी लोड होने दें।"</string>
     <string name="ui_waiting_for_an_unmetered_connection_87299f" formatted="false">"बिना डेटा सीमा वाले कनेक्शन का इंतज़ार"</string>
+    <string name="ui_waiting_for_google_64b8b8" formatted="false">"Google का इंतज़ार है…"</string>
     <string name="ui_warm_63e498" formatted="false">"गर्म"</string>
     <string name="ui_watch_history_2a8498" formatted="false">"देखने का इतिहास"</string>
     <string name="ui_watch_queue_46ddf6" formatted="false">"देखने की कतार"</string>
@@ -750,9 +773,11 @@
     <string name="ui_your_playlists_and_account_imports_8ff4e7" formatted="false">"आपकी प्लेलिस्ट और खाते के आयात"</string>
     <string name="ui_your_public_channel_works_without_signing_in_609e59" formatted="false">"आपका सार्वजनिक चैनल। बिना साइन-इन के चलता है।"</string>
     <string name="ui_your_recommendations_fa8ea3" formatted="false">"आपके सुझाव"</string>
+    <string name="ui_your_saved_passwords_are_filled_by_android_163fa5" formatted="false">"आपके सेव किए गए पासवर्ड Android भरता है।"</string>
     <string name="ui_your_watch_list_and_queue_25db6a" formatted="false">"आपकी देखने की सूची और कतार"</string>
     <string name="ui_your_watch_queue_is_empty_add_videos_from_their__1e087a" formatted="false">"आपकी देखने की कतार खाली है। वीडियो के तीन-बिंदु वाले मेन्यू से उन्हें जोड़ें।"</string>
     <string name="ui_your_youtube_account_returned_no_recommendations_95d2e4" formatted="false">"आपके YouTube खाते से सुझाव नहीं मिले। रीफ़्रेश करें या लोकप्रिय सामग्री देखें।"</string>
+    <string name="ui_your_youtube_account_selection_is_still_changing_82fd40" formatted="false">"आपके YouTube खाते का चयन अभी बदल रहा है। पेज लोड होने दें, फिर साइन-इन पूरा करें।"</string>
     <string name="ui_your_youtube_session_needs_verification_existing_e13264" formatted="false">"आपके YouTube सत्र का सत्यापन चाहिए। मौजूदा स्थानीय सामग्री रखी गई है।"</string>
     <string name="ui_your_youtube_session_needs_verification_open_acc_80c680" formatted="false">"YouTube सत्र सत्यापित करना होगा। खाता खोलें या फिर साइन इन करें।"</string>
     <string name="ui_youtube_1_s_fe214a">" · YouTube%1$s"</string>
@@ -792,6 +817,4 @@
     <string name="ui_youtube_subscription_a671d2" formatted="false">"YouTube सदस्यता"</string>
     <string name="ui_youtube_url_embed_code_or_video_id_190223" formatted="false">"YouTube URL, एम्बेड कोड या वीडियो आईडी"</string>
     <string name="ui_zoom_9b3cbe" formatted="false">"ज़ूम"</string>
-    <string name="ui_open_youtube_links_1957be" formatted="false">"YouTube लिंक खोलें"</string>
-    <string name="ui_choose_simpletoob_in_android_s_supported_link_se_1bfe77" formatted="false">"Android की समर्थित लिंक सेटिंग में SimpleToob चुनें।"</string>
 </resources>

@@ -71,6 +71,7 @@ final class I18n {
         LABELS.put("Allow refresh from YouTube",R.string.ui_allow_refresh_from_youtube_9b47b7);
         LABELS.put("Already in watch queue",R.string.ui_already_in_watch_queue_6760e6);
         LABELS.put("Alternate audio",R.string.ui_alternate_audio_2db6c4);
+        LABELS.put("Android autofill is not available.",R.string.ui_android_autofill_is_not_available_396df9);
         LABELS.put("Android notification settings",R.string.ui_android_notification_settings_b9e037);
         LABELS.put("Android notifications are blocked. Enable permission in Android settings to receive alerts.",R.string.ui_android_notifications_are_blocked_enable_permiss_277aab);
         LABELS.put("any",R.string.ui_any_c5fe02);
@@ -95,8 +96,10 @@ final class I18n {
         LABELS.put("Available offline \u00b7 %1$s",R.string.ui_available_offline_1_s_fcadb8);
         LABELS.put("AVC first",R.string.ui_avc_first_b4c7df);
         LABELS.put("Back",R.string.ui_back_b52b36);
+        LABELS.put("Back to sign-in",R.string.ui_back_to_sign_in_e3e4fb);
         LABELS.put("Background intervals have a 15-minute minimum. Android can delay jobs for battery and network conditions. Settings apply to this local profile.",R.string.ui_background_intervals_have_a_15_minute_minimum_an_ba0b1e);
         LABELS.put("Balanced",R.string.ui_balanced_03342d);
+        LABELS.put("Blocked sign-in redirect: %1$s",R.string.ui_blocked_sign_in_redirect_1_s_b373d2);
         LABELS.put("Blue crayon",R.string.ui_blue_crayon_479f48);
         LABELS.put("BlueIcon",R.string.ui_blueicon_58f8ec);
         LABELS.put("Both",R.string.ui_both_1f4698);
@@ -134,6 +137,7 @@ final class I18n {
         LABELS.put("Checking %1$s of %2$s subscriptions \u00b7 %3$s failed",R.string.ui_checking_1_s_of_2_s_subscriptions_3_s_failed_281adc);
         LABELS.put("Checking account\u2026",R.string.ui_checking_account_d9e59d);
         LABELS.put("Checking account notifications\u2026",R.string.ui_checking_account_notifications_33fe9f);
+        LABELS.put("Checking the account selected in the sign-in page.",R.string.ui_checking_the_account_selected_in_the_sign_in_page_1d9e3a);
         LABELS.put("Checking the selected account\u2026",R.string.ui_checking_the_selected_account_09d96d);
         LABELS.put("Checking the signed-in account\u2026",R.string.ui_checking_the_signed_in_account_c368c0);
         LABELS.put("Checking updates\u2026",R.string.ui_checking_updates_dbb9d5);
@@ -141,12 +145,15 @@ final class I18n {
         LABELS.put("Choose a playlist",R.string.ui_choose_a_playlist_42a83c);
         LABELS.put("Choose a playlist to start listening.",R.string.ui_choose_a_playlist_to_start_listening_b0cc63);
         LABELS.put("Choose a YouTube channel",R.string.ui_choose_a_youtube_channel_91101f);
+        LABELS.put("Choose an account",R.string.ui_choose_an_account_dc4922);
         LABELS.put("Choose an MP4 quality to download a combined video file.",R.string.ui_choose_an_mp4_quality_to_download_a_combined_vid_3428c9);
         LABELS.put("Choose another account",R.string.ui_choose_another_account_b85639);
         LABELS.put("Choose another Google account",R.string.ui_choose_another_google_account_21b002);
         LABELS.put("Choose interface language",R.string.ui_choose_interface_language_cb6da4);
         LABELS.put("Choose playlist",R.string.ui_choose_playlist_654ba2);
         LABELS.put("Choose Saved videos or any local/imported playlist. No account required.",R.string.ui_choose_saved_videos_or_any_local_imported_playli_268eb7);
+        LABELS.put("Choose SimpleToob in Android\u2019s supported-link settings.",R.string.ui_choose_simpletoob_in_android_s_supported_link_se_1bfe77);
+        LABELS.put("Choose your account or channel and return to YouTube before finishing sign-in.",R.string.ui_choose_your_account_or_channel_and_return_to_you_88428e);
         LABELS.put("Chunked media transfers",R.string.ui_chunked_media_transfers_99ad33);
         LABELS.put("Classic gloss",R.string.ui_classic_gloss_80afe3);
         LABELS.put("Clear",R.string.ui_clear_719ea3);
@@ -173,22 +180,26 @@ final class I18n {
         LABELS.put("Comments, replies and other account alerts from YouTube. Opening an item does not mark it read on YouTube.",R.string.ui_comments_replies_and_other_account_alerts_from_y_f4aa8d);
         LABELS.put("Comments unavailable \u00b7 tap to retry",R.string.ui_comments_unavailable_tap_to_retry_93fd76);
         LABELS.put("Compact cards",R.string.ui_compact_cards_bf5707);
+        LABELS.put("Complete verification above",R.string.ui_complete_verification_above_dd5a23);
         LABELS.put("Connecting\u2026",R.string.ui_connecting_fd3e79);
         LABELS.put("Content and account behavior",R.string.ui_content_and_account_behavior_ed97c9);
         LABELS.put("Content language",R.string.ui_content_language_9dc835);
         LABELS.put("Content region",R.string.ui_content_region_0b4abc);
         LABELS.put("Continue",R.string.ui_continue_2e0262);
         LABELS.put("Continue from the last local checkpoint.",R.string.ui_continue_from_the_last_local_checkpoint_ae1e69);
+        LABELS.put("Continue verification",R.string.ui_continue_verification_3dd7c9);
         LABELS.put("Continue watching",R.string.ui_continue_watching_8fca30);
         LABELS.put("Cool",R.string.ui_cool_13cf34);
         LABELS.put("Copy",R.string.ui_copy_af74f7);
         LABELS.put(" could not refresh; previous copies kept",R.string.ui_could_not_refresh_previous_copies_kept_98b5db);
         LABELS.put("Couldn't check updates. Previous data was kept.",R.string.ui_couldn_t_check_updates_previous_data_was_kept_d59025);
         LABELS.put("Couldn't complete that action. Please retry.",R.string.ui_couldn_t_complete_that_action_please_retry_46b742);
+        LABELS.put("Couldn't confirm this YouTube account",R.string.ui_couldn_t_confirm_this_youtube_account_bdd47c);
         LABELS.put("Couldn't connect to the audio player. Please reopen Audio.",R.string.ui_couldn_t_connect_to_the_audio_player_please_reop_8c89ee);
         LABELS.put("Couldn't load this local playlist. Please retry.",R.string.ui_couldn_t_load_this_local_playlist_please_retry_ecfe9c);
         LABELS.put("Couldn't play this track (%1$s). Tap Play to retry or skip it.",R.string.ui_couldn_t_play_this_track_1_s_tap_play_to_retry_o_a66f14);
         LABELS.put("Couldn't read the selected YouTube account yet. Let the YouTube page finish loading, then try again.",R.string.ui_couldn_t_read_the_selected_youtube_account_yet_l_a25b25);
+        LABELS.put("Couldn't submit this sign-in step.",R.string.ui_couldn_t_submit_this_sign_in_step_72275c);
         LABELS.put("Couldn't update the launcher icon.",R.string.ui_couldn_t_update_the_launcher_icon_374b26);
         LABELS.put("Crayon",R.string.ui_crayon_1301e7);
         LABELS.put("CrayonIcon",R.string.ui_crayonicon_abb0d7);
@@ -231,6 +242,7 @@ final class I18n {
         LABELS.put("Download started. The file will be saved to your chosen location.",R.string.ui_download_started_the_file_will_be_saved_to_your__ddb597);
         LABELS.put("Dubbed audio",R.string.ui_dubbed_audio_1d5afe);
         LABELS.put("Duration",R.string.ui_duration_137000);
+        LABELS.put("Email or phone",R.string.ui_email_or_phone_5a698f);
         LABELS.put("en",R.string.ui_en_094b0f);
         LABELS.put("English",R.string.ui_english_649df0);
         LABELS.put("Enter a comment",R.string.ui_enter_a_comment_c8ddc4);
@@ -278,6 +290,7 @@ final class I18n {
         LABELS.put("Filter duration",R.string.ui_filter_duration_1f13fc);
         LABELS.put("Finding your channel\u2026",R.string.ui_finding_your_channel_4df6a6);
         LABELS.put("Finish sign-in",R.string.ui_finish_sign_in_d788fa);
+        LABELS.put("Finish sign-in to confirm the selected account.",R.string.ui_finish_sign_in_to_confirm_the_selected_account_021737);
         LABELS.put("Finish signing in and return to YouTube first.",R.string.ui_finish_signing_in_and_return_to_youtube_first_4ca78c);
         LABELS.put("Finish the current account check first.",R.string.ui_finish_the_current_account_check_first_c56448);
         LABELS.put("Fit",R.string.ui_fit_dab564);
@@ -296,6 +309,7 @@ final class I18n {
         LABELS.put("Generated color bars and tone isolate renderer/decoder problems",R.string.ui_generated_color_bars_and_tone_isolate_renderer_d_de12c4);
         LABELS.put("Give audio and video priority over new scheduled imports.",R.string.ui_give_audio_and_video_priority_over_new_scheduled_f5dd65);
         LABELS.put("Gloss strength",R.string.ui_gloss_strength_4c2a39);
+        LABELS.put("Google requires an interactive security check.",R.string.ui_google_requires_an_interactive_security_check_f1b1f7);
         LABELS.put("Hardware",R.string.ui_hardware_b76ab6);
         LABELS.put("Hardware rendering enabled",R.string.ui_hardware_rendering_enabled_19f68b);
         LABELS.put("Hide channel",R.string.ui_hide_channel_461211);
@@ -470,6 +484,7 @@ final class I18n {
         LABELS.put("Open the video to load channel details first.",R.string.ui_open_the_video_to_load_channel_details_first_e46f0c);
         LABELS.put("Open the video to load its channel first.",R.string.ui_open_the_video_to_load_its_channel_first_b78b9f);
         LABELS.put("Open video",R.string.ui_open_video_ce7781);
+        LABELS.put("Open YouTube links",R.string.ui_open_youtube_links_1957be);
         LABELS.put("Optional Invidious ratings source",R.string.ui_optional_invidious_ratings_source_8b8a9e);
         LABELS.put("Original audio",R.string.ui_original_audio_72f1be);
         LABELS.put("Original audio is preferred; interface language does not choose a dub.",R.string.ui_original_audio_is_preferred_interface_language_d_40cca1);
@@ -478,6 +493,7 @@ final class I18n {
         LABELS.put("Pack colors",R.string.ui_pack_colors_10a067);
         LABELS.put("Page text size",R.string.ui_page_text_size_9cbed6);
         LABELS.put("Panel padding",R.string.ui_panel_padding_3dc00b);
+        LABELS.put("Password",R.string.ui_password_8be3c9);
         LABELS.put("Pause",R.string.ui_pause_781961);
         LABELS.put("Paused",R.string.ui_paused_c7dfb6);
         LABELS.put("Play",R.string.ui_play_5d12bd);
@@ -569,6 +585,7 @@ final class I18n {
         LABELS.put("Replay after it finishes.",R.string.ui_replay_after_it_finishes_dacc34);
         LABELS.put("Requires sign-in. Includes replies, comments and other alerts YouTube supplies.",R.string.ui_requires_sign_in_includes_replies_comments_and_o_723d24);
         LABELS.put("Reset hidden channels",R.string.ui_reset_hidden_channels_18cf99);
+        LABELS.put("Response",R.string.ui_response_6e617e);
         LABELS.put("Restart account window",R.string.ui_restart_account_window_b1728b);
         LABELS.put("Results",R.string.ui_results_612e12);
         LABELS.put("Resume videos",R.string.ui_resume_videos_1dbb9f);
@@ -589,6 +606,7 @@ final class I18n {
         LABELS.put("Saved list updated",R.string.ui_saved_list_updated_fa6e5a);
         LABELS.put("Saved locally",R.string.ui_saved_locally_f7fe28);
         LABELS.put("Saved order",R.string.ui_saved_order_8d1c95);
+        LABELS.put("Saved passwords",R.string.ui_saved_passwords_b3c61c);
         LABELS.put("Saved videos",R.string.ui_saved_videos_34b676);
         LABELS.put("Saving file\u2026",R.string.ui_saving_file_3218d9);
         LABELS.put("Science",R.string.ui_science_d2d066);
@@ -615,6 +633,7 @@ final class I18n {
         LABELS.put("Show all channels again",R.string.ui_show_all_channels_again_2a4a95);
         LABELS.put("Show channel on cards",R.string.ui_show_channel_on_cards_9ef19a);
         LABELS.put("Show duration on cards",R.string.ui_show_duration_on_cards_6d3a36);
+        LABELS.put("Show password",R.string.ui_show_password_044b85);
         LABELS.put("Show upload dates",R.string.ui_show_upload_dates_8b9d0b);
         LABELS.put("Show view counts",R.string.ui_show_view_counts_17b8b0);
         LABELS.put("Shuffle off",R.string.ui_shuffle_off_e59f97);
@@ -677,6 +696,7 @@ final class I18n {
         LABELS.put("Test player without network",R.string.ui_test_player_without_network_6d0a35);
         LABELS.put("Text",R.string.ui_text_c3328c);
         LABELS.put("TextureView",R.string.ui_textureview_6fbced);
+        LABELS.put("That saved password belongs to a different account.",R.string.ui_that_saved_password_belongs_to_a_different_account_4ce2c1);
         LABELS.put("The account changed. Reload For you.",R.string.ui_the_account_changed_reload_for_you_6542f7);
         LABELS.put("The account page couldn't load. Check your connection or reload from the menu.",R.string.ui_the_account_page_couldn_t_load_check_your_connec_04ae12);
         LABELS.put("The account-page renderer stopped. Close and reopen this window.",R.string.ui_the_account_page_renderer_stopped_close_and_reop_7b8848);
@@ -688,6 +708,7 @@ final class I18n {
         LABELS.put("The channel upload data could not be read.",R.string.ui_the_channel_upload_data_could_not_be_read_77e5ac);
         LABELS.put("The channel upload layout was not recognized.",R.string.ui_the_channel_upload_layout_was_not_recognized_82ab91);
         LABELS.put("The default is every 6 hours. Check now checks the full list immediately.",R.string.ui_the_default_is_every_6_hours_check_now_checks_the_full__c4d558);
+        LABELS.put("The sign-in step changed. Try again.",R.string.ui_the_sign_in_step_changed_try_again_dadeca);
         LABELS.put("Theme",R.string.ui_theme_a797e3);
         LABELS.put("Theme, colors and app icon",R.string.ui_theme_colors_and_app_icon_4d36b5);
         LABELS.put("Theme pack",R.string.ui_theme_pack_f12d49);
@@ -729,6 +750,7 @@ final class I18n {
         LABELS.put("Use this account",R.string.ui_use_this_account_d5d543);
         LABELS.put("Use two or three columns on larger windows. Compact cards stay in a list.",R.string.ui_use_two_or_three_columns_on_larger_windows_compa_fb061d);
         LABELS.put("Use view counts already supplied with videos.",R.string.ui_use_view_counts_already_supplied_with_videos_e5141b);
+        LABELS.put("Verification code",R.string.ui_verification_code_80f2f2);
         LABELS.put("Verify saved session",R.string.ui_verify_saved_session_7dd5a6);
         LABELS.put("Verify your session",R.string.ui_verify_your_session_d8972f);
         LABELS.put("Verifying your YouTube account\u2026",R.string.ui_verifying_your_youtube_account_22621b);
@@ -747,6 +769,7 @@ final class I18n {
         LABELS.put("VP9 first",R.string.ui_vp9_first_d21425);
         LABELS.put("Wait for video details to load.",R.string.ui_wait_for_video_details_to_load_01e8d3);
         LABELS.put("Waiting for an unmetered connection",R.string.ui_waiting_for_an_unmetered_connection_87299f);
+        LABELS.put("Waiting for Google\u2026",R.string.ui_waiting_for_google_64b8b8);
         LABELS.put("Warm",R.string.ui_warm_63e498);
         LABELS.put("Watch history",R.string.ui_watch_history_2a8498);
         LABELS.put("Watch queue",R.string.ui_watch_queue_46ddf6);
@@ -760,9 +783,11 @@ final class I18n {
         LABELS.put("Your playlists and account imports",R.string.ui_your_playlists_and_account_imports_8ff4e7);
         LABELS.put("Your public channel. Works without signing in.",R.string.ui_your_public_channel_works_without_signing_in_609e59);
         LABELS.put("Your recommendations",R.string.ui_your_recommendations_fa8ea3);
+        LABELS.put("Your saved passwords are filled by Android.",R.string.ui_your_saved_passwords_are_filled_by_android_163fa5);
         LABELS.put("Your watch list and queue",R.string.ui_your_watch_list_and_queue_25db6a);
         LABELS.put("Your watch queue is empty. Add videos from their three-dot menu.",R.string.ui_your_watch_queue_is_empty_add_videos_from_their__1e087a);
         LABELS.put("Your YouTube account returned no recommendations. You can refresh or browse Popular now.",R.string.ui_your_youtube_account_returned_no_recommendations_95d2e4);
+        LABELS.put("Your YouTube account selection is still changing. Wait for the page, then finish sign-in.",R.string.ui_your_youtube_account_selection_is_still_changing_82fd40);
         LABELS.put("Your YouTube session needs verification. Existing local items were kept.",R.string.ui_your_youtube_session_needs_verification_existing_e13264);
         LABELS.put("Your YouTube session needs verification. Open Account or sign in again.",R.string.ui_your_youtube_session_needs_verification_open_acc_80c680);
         LABELS.put(" \u00b7 YouTube%1$s",R.string.ui_youtube_1_s_fe214a);
@@ -802,8 +827,6 @@ final class I18n {
         LABELS.put("YouTube subscription",R.string.ui_youtube_subscription_a671d2);
         LABELS.put("YouTube URL, embed code or video ID",R.string.ui_youtube_url_embed_code_or_video_id_190223);
         LABELS.put("Zoom",R.string.ui_zoom_9b3cbe);
-        LABELS.put("Open YouTube links",R.string.ui_open_youtube_links_1957be);
-        LABELS.put("Choose SimpleToob in Android\u2019s supported-link settings.",R.string.ui_choose_simpletoob_in_android_s_supported_link_se_1bfe77);
         // END GENERATED LABELS
     }
     private I18n(){}

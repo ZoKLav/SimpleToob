@@ -2,7 +2,7 @@ SimpleToob uses NewPipeExtractor and is distributed under GPL-3.0-or-later. Thir
 
 NewPipeExtractor v0.27.0: https://github.com/TeamNewPipe/NewPipeExtractor/tree/v0.27.0 — GPL-3.0-or-later. Full source archive included.
 
-AndroidX Media3 1.8.0 and AndroidX support components: Apache-2.0. Source JARs are included.
+AndroidX Media3 1.8.0, AndroidX WebKit 1.14.0 and AndroidX support components: Apache-2.0. Source JARs are included.
 
 Guava/failureaccess: Apache-2.0. jsoup/nanojson: MIT. Rhino: MPL-2.0. protobuf: BSD-3-Clause. Kotlin stdlib and annotations: Apache-2.0. jsr305: Apache-2.0/BSD as provided by its upstream source.
 

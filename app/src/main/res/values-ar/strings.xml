@@ -61,6 +61,7 @@
     <string name="ui_allow_refresh_from_youtube_9b47b7" formatted="false">"السماح بالتحديث من YouTube"</string>
     <string name="ui_already_in_watch_queue_6760e6" formatted="false">"موجود بالفعل في قائمة المشاهدة"</string>
     <string name="ui_alternate_audio_2db6c4" formatted="false">"صوت بديل"</string>
+    <string name="ui_android_autofill_is_not_available_396df9" formatted="false">"الملء التلقائي في Android غير متاح."</string>
     <string name="ui_android_notification_settings_b9e037" formatted="false">"إعدادات إشعارات Android"</string>
     <string name="ui_android_notifications_are_blocked_enable_permiss_277aab" formatted="false">"إشعارات Android محظورة. فعّل الإذن في إعدادات Android لتلقي التنبيهات."</string>
     <string name="ui_any_c5fe02" formatted="false">"أي مدة"</string>
@@ -85,8 +86,10 @@
     <string name="ui_available_offline_1_s_fcadb8">"متاح دون اتصال · %1$s"</string>
     <string name="ui_avc_first_b4c7df" formatted="false">"AVC أولًا"</string>
     <string name="ui_back_b52b36" formatted="false">"رجوع"</string>
+    <string name="ui_back_to_sign_in_e3e4fb" formatted="false">"العودة إلى تسجيل الدخول"</string>
     <string name="ui_background_intervals_have_a_15_minute_minimum_an_ba0b1e" formatted="false">"الحد الأدنى للفاصل 15 دقيقة. قد يؤخّر Android المهام بسبب البطارية أو الشبكة. تنطبق الإعدادات على هذا الملف المحلي."</string>
     <string name="ui_balanced_03342d" formatted="false">"متوازن"</string>
+    <string name="ui_blocked_sign_in_redirect_1_s_b373d2">"تم حظر إعادة توجيه تسجيل الدخول: %1$s"</string>
     <string name="ui_blue_crayon_479f48" formatted="false">"قلم شمع أزرق"</string>
     <string name="ui_blueicon_58f8ec" formatted="false">"BlueIcon"</string>
     <string name="ui_both_1f4698" formatted="false">"كلاهما"</string>
@@ -124,6 +127,7 @@
     <string name="ui_checking_1_s_of_2_s_subscriptions_3_s_failed_281adc">"جارٍ فحص %1$s من %2$s اشتراك · فشل %3$s"</string>
     <string name="ui_checking_account_d9e59d" formatted="false">"جارٍ فحص الحساب…"</string>
     <string name="ui_checking_account_notifications_33fe9f" formatted="false">"جارٍ التحقق من إشعارات الحساب…"</string>
+    <string name="ui_checking_the_account_selected_in_the_sign_in_page_1d9e3a" formatted="false">"جارٍ التحقق من الحساب المحدد في صفحة تسجيل الدخول."</string>
     <string name="ui_checking_the_selected_account_09d96d" formatted="false">"جارٍ التحقق من الحساب المحدد…"</string>
     <string name="ui_checking_the_signed_in_account_c368c0" formatted="false">"جارٍ فحص الحساب المسجّل…"</string>
     <string name="ui_checking_updates_dbb9d5" formatted="false">"جارٍ التحقق من التحديثات…"</string>
@@ -131,12 +135,15 @@
     <string name="ui_choose_a_playlist_42a83c" formatted="false">"اختيار قائمة تشغيل"</string>
     <string name="ui_choose_a_playlist_to_start_listening_b0cc63" formatted="false">"اختر قائمة تشغيل لبدء الاستماع."</string>
     <string name="ui_choose_a_youtube_channel_91101f" formatted="false">"اختيار قناة YouTube"</string>
+    <string name="ui_choose_an_account_dc4922" formatted="false">"اختر حسابًا"</string>
     <string name="ui_choose_an_mp4_quality_to_download_a_combined_vid_3428c9" formatted="false">"اختر جودة MP4 لتنزيل ملف فيديو مع الصوت."</string>
     <string name="ui_choose_another_account_b85639" formatted="false">"اختيار حساب آخر"</string>
     <string name="ui_choose_another_google_account_21b002" formatted="false">"اختيار حساب Google آخر"</string>
     <string name="ui_choose_interface_language_cb6da4" formatted="false">"اختيار لغة الواجهة"</string>
     <string name="ui_choose_playlist_654ba2" formatted="false">"اختيار قائمة تشغيل"</string>
     <string name="ui_choose_saved_videos_or_any_local_imported_playli_268eb7" formatted="false">"اختر فيديوهات محفوظة أو قائمة محلية/مستوردة. لا حاجة لحساب."</string>
+    <string name="ui_choose_simpletoob_in_android_s_supported_link_se_1bfe77" formatted="false">"اختر SimpleToob في إعدادات الروابط المدعومة في Android."</string>
+    <string name="ui_choose_your_account_or_channel_and_return_to_you_88428e" formatted="false">"اختر حسابك أو قناتك وعُد إلى YouTube قبل إكمال تسجيل الدخول."</string>
     <string name="ui_chunked_media_transfers_99ad33" formatted="false">"نقل الوسائط على أجزاء"</string>
     <string name="ui_classic_gloss_80afe3" formatted="false">"لمعان كلاسيكي"</string>
     <string name="ui_clear_719ea3" formatted="false">"مسح"</string>
@@ -163,22 +170,26 @@
     <string name="ui_comments_replies_and_other_account_alerts_from_y_f4aa8d" formatted="false">"تعليقات وردود وتنبيهات من YouTube. فتح العنصر هنا لا يضع عليه علامة مقروء في YouTube."</string>
     <string name="ui_comments_unavailable_tap_to_retry_93fd76" formatted="false">"التعليقات غير متاحة · اضغط للمحاولة مجددًا"</string>
     <string name="ui_compact_cards_bf5707" formatted="false">"بطاقات مدمجة"</string>
+    <string name="ui_complete_verification_above_dd5a23" formatted="false">"أكمل التحقق أعلاه"</string>
     <string name="ui_connecting_fd3e79" formatted="false">"جارٍ الاتصال…"</string>
     <string name="ui_content_and_account_behavior_ed97c9" formatted="false">"المحتوى وسلوك الحساب"</string>
     <string name="ui_content_language_9dc835" formatted="false">"لغة المحتوى"</string>
     <string name="ui_content_region_0b4abc" formatted="false">"منطقة المحتوى"</string>
     <string name="ui_continue_2e0262" formatted="false">"متابعة"</string>
     <string name="ui_continue_from_the_last_local_checkpoint_ae1e69" formatted="false">"المتابعة من آخر موضع محفوظ محليًا."</string>
+    <string name="ui_continue_verification_3dd7c9" formatted="false">"متابعة التحقق"</string>
     <string name="ui_continue_watching_8fca30" formatted="false">"متابعة المشاهدة"</string>
     <string name="ui_cool_13cf34" formatted="false">"بارد"</string>
     <string name="ui_copy_af74f7" formatted="false">"نسخ"</string>
     <string name="ui_could_not_refresh_previous_copies_kept_98b5db" formatted="false">" تعذّر تحديثها؛ احتُفظ بالنسخ السابقة"</string>
     <string name="ui_couldn_t_check_updates_previous_data_was_kept_d59025" formatted="false">"تعذر التحقق من التحديثات. احتُفظ بالبيانات السابقة."</string>
     <string name="ui_couldn_t_complete_that_action_please_retry_46b742" formatted="false">"تعذّر إكمال الإجراء. حاول مجددًا."</string>
+    <string name="ui_couldn_t_confirm_this_youtube_account_bdd47c" formatted="false">"تعذر التحقق من حساب YouTube هذا"</string>
     <string name="ui_couldn_t_connect_to_the_audio_player_please_reop_8c89ee" formatted="false">"تعذّر الاتصال بالمشغّل. افتح الصوت مجددًا."</string>
     <string name="ui_couldn_t_load_this_local_playlist_please_retry_ecfe9c" formatted="false">"تعذّر تحميل القائمة المحلية. حاول مجددًا."</string>
     <string name="ui_couldn_t_play_this_track_1_s_tap_play_to_retry_o_a66f14">"تعذّر تشغيل المقطع (%1$s). اضغط تشغيل للمحاولة أو تخطّه."</string>
     <string name="ui_couldn_t_read_the_selected_youtube_account_yet_l_a25b25" formatted="false">"تعذّرت قراءة الحساب المحدّد. انتظر اكتمال صفحة YouTube ثم حاول مجددًا."</string>
+    <string name="ui_couldn_t_submit_this_sign_in_step_72275c" formatted="false">"تعذر إرسال خطوة تسجيل الدخول هذه."</string>
     <string name="ui_couldn_t_update_the_launcher_icon_374b26" formatted="false">"تعذّر تغيير أيقونة المشغّل."</string>
     <string name="ui_crayon_1301e7" formatted="false">"قلم شمع"</string>
     <string name="ui_crayonicon_abb0d7" formatted="false">"CrayonIcon"</string>
@@ -221,6 +232,7 @@
     <string name="ui_download_started_the_file_will_be_saved_to_your__ddb597" formatted="false">"بدأ التنزيل. سيُحفظ الملف في المكان الذي اخترته."</string>
     <string name="ui_dubbed_audio_1d5afe" formatted="false">"صوت مدبلج"</string>
     <string name="ui_duration_137000" formatted="false">"المدة"</string>
+    <string name="ui_email_or_phone_5a698f" formatted="false">"البريد الإلكتروني أو الهاتف"</string>
     <string name="ui_en_094b0f" formatted="false">"الإنجليزية"</string>
     <string name="ui_english_649df0" formatted="false">"الإنجليزية"</string>
     <string name="ui_enter_a_comment_c8ddc4" formatted="false">"اكتب تعليقًا"</string>
@@ -268,6 +280,7 @@
     <string name="ui_filter_duration_1f13fc" formatted="false">"تصفية المدة"</string>
     <string name="ui_finding_your_channel_4df6a6" formatted="false">"جارٍ البحث عن قناتك…"</string>
     <string name="ui_finish_sign_in_d788fa" formatted="false">"إكمال تسجيل الدخول"</string>
+    <string name="ui_finish_sign_in_to_confirm_the_selected_account_021737" formatted="false">"أكمل تسجيل الدخول لتأكيد الحساب المحدد."</string>
     <string name="ui_finish_signing_in_and_return_to_youtube_first_4ca78c" formatted="false">"أكمل الدخول وارجع إلى YouTube أولًا."</string>
     <string name="ui_finish_the_current_account_check_first_c56448" formatted="false">"أكمل فحص الحساب الحالي أولًا."</string>
     <string name="ui_fit_dab564" formatted="false">"احتواء"</string>
@@ -286,6 +299,7 @@
     <string name="ui_generated_color_bars_and_tone_isolate_renderer_d_de12c4" formatted="false">"تعزل أشرطة الألوان والنغمة مشاكل العرض أو فك الترميز"</string>
     <string name="ui_give_audio_and_video_priority_over_new_scheduled_f5dd65" formatted="false">"إعطاء الصوت والفيديو أولوية على عمليات الاستيراد المجدولة الجديدة."</string>
     <string name="ui_gloss_strength_4c2a39" formatted="false">"شدة اللمعان"</string>
+    <string name="ui_google_requires_an_interactive_security_check_f1b1f7" formatted="false">"يتطلب Google إجراء تحقق أمني تفاعلي."</string>
     <string name="ui_hardware_b76ab6" formatted="false">"العتاد"</string>
     <string name="ui_hardware_rendering_enabled_19f68b" formatted="false">"فُعّل العرض بالعتاد"</string>
     <string name="ui_hide_channel_461211" formatted="false">"إخفاء القناة"</string>
@@ -460,6 +474,7 @@
     <string name="ui_open_the_video_to_load_channel_details_first_e46f0c" formatted="false">"افتح الفيديو لتحميل تفاصيل القناة أولًا."</string>
     <string name="ui_open_the_video_to_load_its_channel_first_b78b9f" formatted="false">"افتح الفيديو لتحميل قناته أولًا."</string>
     <string name="ui_open_video_ce7781" formatted="false">"فتح فيديو"</string>
+    <string name="ui_open_youtube_links_1957be" formatted="false">"فتح روابط YouTube"</string>
     <string name="ui_optional_invidious_ratings_source_8b8a9e" formatted="false">"مصدر Invidious اختياري للتقييمات"</string>
     <string name="ui_original_audio_72f1be" formatted="false">"الصوت الأصلي"</string>
     <string name="ui_original_audio_is_preferred_interface_language_d_40cca1" formatted="false">"يُفضّل الصوت الأصلي؛ لغة الواجهة لا تختار دبلجة."</string>
@@ -468,6 +483,7 @@
     <string name="ui_pack_colors_10a067" formatted="false">"ألوان الحزمة"</string>
     <string name="ui_page_text_size_9cbed6" formatted="false">"حجم نص الصفحة"</string>
     <string name="ui_panel_padding_3dc00b" formatted="false">"هوامش اللوحة الداخلية"</string>
+    <string name="ui_password_8be3c9" formatted="false">"كلمة المرور"</string>
     <string name="ui_pause_781961" formatted="false">"إيقاف مؤقت"</string>
     <string name="ui_paused_c7dfb6" formatted="false">"متوقف مؤقتًا"</string>
     <string name="ui_play_5d12bd" formatted="false">"تشغيل"</string>
@@ -559,6 +575,7 @@
     <string name="ui_replay_after_it_finishes_dacc34" formatted="false">"إعادة التشغيل عند الانتهاء."</string>
     <string name="ui_requires_sign_in_includes_replies_comments_and_o_723d24" formatted="false">"يتطلب تسجيل الدخول. يشمل الردود والتعليقات والتنبيهات التي يوفرها YouTube."</string>
     <string name="ui_reset_hidden_channels_18cf99" formatted="false">"إعادة ضبط القنوات المخفية"</string>
+    <string name="ui_response_6e617e" formatted="false">"الإجابة"</string>
     <string name="ui_restart_account_window_b1728b" formatted="false">"إعادة تشغيل نافذة الحساب"</string>
     <string name="ui_results_612e12" formatted="false">"النتائج"</string>
     <string name="ui_resume_videos_1dbb9f" formatted="false">"استئناف الفيديوهات"</string>
@@ -579,6 +596,7 @@
     <string name="ui_saved_list_updated_fa6e5a" formatted="false">"حُدّثت قائمة المحفوظات"</string>
     <string name="ui_saved_locally_f7fe28" formatted="false">"محفوظ محليًا"</string>
     <string name="ui_saved_order_8d1c95" formatted="false">"ترتيب المحفوظات"</string>
+    <string name="ui_saved_passwords_b3c61c" formatted="false">"كلمات المرور المحفوظة"</string>
     <string name="ui_saved_videos_34b676" formatted="false">"الفيديوهات المحفوظة"</string>
     <string name="ui_saving_file_3218d9" formatted="false">"جارٍ حفظ الملف…"</string>
     <string name="ui_science_d2d066" formatted="false">"العلوم"</string>
@@ -605,6 +623,7 @@
     <string name="ui_show_all_channels_again_2a4a95" formatted="false">"إظهار جميع القنوات مجددًا"</string>
     <string name="ui_show_channel_on_cards_9ef19a" formatted="false">"إظهار القناة على البطاقات"</string>
     <string name="ui_show_duration_on_cards_6d3a36" formatted="false">"إظهار المدة على البطاقات"</string>
+    <string name="ui_show_password_044b85" formatted="false">"إظهار كلمة المرور"</string>
     <string name="ui_show_upload_dates_8b9d0b" formatted="false">"إظهار تواريخ النشر"</string>
     <string name="ui_show_view_counts_17b8b0" formatted="false">"إظهار عدد المشاهدات"</string>
     <string name="ui_shuffle_off_e59f97" formatted="false">"العشوائي متوقف"</string>
@@ -667,6 +686,7 @@
     <string name="ui_test_player_without_network_6d0a35" formatted="false">"اختبار المشغّل دون شبكة"</string>
     <string name="ui_text_c3328c" formatted="false">"النص"</string>
     <string name="ui_textureview_6fbced" formatted="false">"TextureView"</string>
+    <string name="ui_that_saved_password_belongs_to_a_different_account_4ce2c1" formatted="false">"كلمة المرور المحفوظة تخص حسابًا آخر."</string>
     <string name="ui_the_account_changed_reload_for_you_6542f7" formatted="false">"تغيّر الحساب. أعد تحميل لك."</string>
     <string name="ui_the_account_page_couldn_t_load_check_your_connec_04ae12" formatted="false">"تعذّر تحميل صفحة الحساب. تحقق من الاتصال أو أعد التحميل من القائمة."</string>
     <string name="ui_the_account_page_renderer_stopped_close_and_reop_7b8848" formatted="false">"توقف عارض صفحة الحساب. أغلق النافذة وافتحها مجددًا."</string>
@@ -678,6 +698,7 @@
     <string name="ui_the_channel_upload_data_could_not_be_read_77e5ac" formatted="false">"تعذرت قراءة بيانات فيديوهات القناة."</string>
     <string name="ui_the_channel_upload_layout_was_not_recognized_82ab91" formatted="false">"لم يتم التعرف على تخطيط فيديوهات القناة."</string>
     <string name="ui_the_default_is_every_6_hours_check_now_checks_the_full__c4d558" formatted="false">"الفاصل الافتراضي كل 6 ساعات. يفحص خيار الفحص الآن القائمة كاملة فوراً."</string>
+    <string name="ui_the_sign_in_step_changed_try_again_dadeca" formatted="false">"تغيرت خطوة تسجيل الدخول. أعد المحاولة."</string>
     <string name="ui_theme_a797e3" formatted="false">"السمة"</string>
     <string name="ui_theme_colors_and_app_icon_4d36b5" formatted="false">"السمة والألوان وأيقونة التطبيق"</string>
     <string name="ui_theme_pack_f12d49" formatted="false">"حزمة المظهر"</string>
@@ -719,6 +740,7 @@
     <string name="ui_use_this_account_d5d543" formatted="false">"استخدام هذا الحساب"</string>
     <string name="ui_use_two_or_three_columns_on_larger_windows_compa_fb061d" formatted="false">"استخدام عمودين أو ثلاثة في النوافذ الكبيرة. تبقى البطاقات المدمجة في قائمة."</string>
     <string name="ui_use_view_counts_already_supplied_with_videos_e5141b" formatted="false">"استخدام أعداد المشاهدات المرفقة بالفيديوهات."</string>
+    <string name="ui_verification_code_80f2f2" formatted="false">"رمز التحقق"</string>
     <string name="ui_verify_saved_session_7dd5a6" formatted="false">"التحقق من الجلسة المحفوظة"</string>
     <string name="ui_verify_your_session_d8972f" formatted="false">"تحقق من جلستك"</string>
     <string name="ui_verifying_your_youtube_account_22621b" formatted="false">"جارٍ التحقق من حساب YouTube…"</string>
@@ -737,6 +759,7 @@
     <string name="ui_vp9_first_d21425" formatted="false">"VP9 أولًا"</string>
     <string name="ui_wait_for_video_details_to_load_01e8d3" formatted="false">"انتظر تحميل تفاصيل الفيديو."</string>
     <string name="ui_waiting_for_an_unmetered_connection_87299f" formatted="false">"بانتظار اتصال غير محدود"</string>
+    <string name="ui_waiting_for_google_64b8b8" formatted="false">"في انتظار Google…"</string>
     <string name="ui_warm_63e498" formatted="false">"دافئ"</string>
     <string name="ui_watch_history_2a8498" formatted="false">"سجل المشاهدة"</string>
     <string name="ui_watch_queue_46ddf6" formatted="false">"قائمة المشاهدة"</string>
@@ -750,9 +773,11 @@
     <string name="ui_your_playlists_and_account_imports_8ff4e7" formatted="false">"قوائمك واستيرادات الحساب"</string>
     <string name="ui_your_public_channel_works_without_signing_in_609e59" formatted="false">"قناتك العامة. تعمل دون تسجيل الدخول."</string>
     <string name="ui_your_recommendations_fa8ea3" formatted="false">"توصياتك"</string>
+    <string name="ui_your_saved_passwords_are_filled_by_android_163fa5" formatted="false">"يملأ Android كلمات المرور المحفوظة."</string>
     <string name="ui_your_watch_list_and_queue_25db6a" formatted="false">"قائمة المشاهدة والطابور الخاصان بك"</string>
     <string name="ui_your_watch_queue_is_empty_add_videos_from_their__1e087a" formatted="false">"قائمة المشاهدة فارغة. أضف فيديوهات من قائمة النقاط الثلاث."</string>
     <string name="ui_your_youtube_account_returned_no_recommendations_95d2e4" formatted="false">"لم يُرجع حسابك توصيات. حدّث الصفحة أو تصفّح الرائج."</string>
+    <string name="ui_your_youtube_account_selection_is_still_changing_82fd40" formatted="false">"لا يزال اختيار حساب YouTube يتغير. انتظر تحميل الصفحة، ثم أكمل تسجيل الدخول."</string>
     <string name="ui_your_youtube_session_needs_verification_existing_e13264" formatted="false">"تحتاج جلسة YouTube إلى التحقق. احتُفظ بالعناصر المحلية الحالية."</string>
     <string name="ui_your_youtube_session_needs_verification_open_acc_80c680" formatted="false">"تحتاج جلسة YouTube إلى التحقق. افتح الحساب أو سجّل الدخول مجددًا."</string>
     <string name="ui_youtube_1_s_fe214a">" · YouTube%1$s"</string>
@@ -792,6 +817,4 @@
     <string name="ui_youtube_subscription_a671d2" formatted="false">"اشتراك YouTube"</string>
     <string name="ui_youtube_url_embed_code_or_video_id_190223" formatted="false">"رابط YouTube أو رمز تضمين أو معرّف فيديو"</string>
     <string name="ui_zoom_9b3cbe" formatted="false">"تكبير"</string>
-    <string name="ui_open_youtube_links_1957be" formatted="false">"فتح روابط YouTube"</string>
-    <string name="ui_choose_simpletoob_in_android_s_supported_link_se_1bfe77" formatted="false">"اختر SimpleToob في إعدادات الروابط المدعومة في Android."</string>
 </resources>

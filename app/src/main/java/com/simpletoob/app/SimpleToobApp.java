@@ -7,11 +7,12 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
 public final class SimpleToobApp extends Application {
-    public ExecutorService network, disk, images, media, account, ratings,importReads,importControl,recommendations;
+    public ExecutorService network, disk, images, media, account,login, ratings,importReads,importControl,recommendations;
     public final Object downloadLock=new Object();
     public java.util.concurrent.Future<?> downloadRecovery;
     public ImportManager imports;UpdatesManager updates;
     public SessionVault sessions;
+    BrowserEngine browserEngine;
     public YoutubeWebClient web;
     public RatingsRepository votes;
     public Prefs prefs;
@@ -26,11 +27,11 @@ public final class SimpleToobApp extends Application {
     @Override public void onCreate() {
         super.onCreate();Diagnostics.initialize(this);
         importReads=pool(3,12,"simpletoob-import-read");importControl=pool(1,4,"simpletoob-import-control");network=pool(3,48,"simpletoob-network");
-        recommendations=pool(2,8,"simpletoob-recommendations");media=pool(2,8,"simpletoob-media");account=pool(1,16,"simpletoob-account");ratings=pool(2,16,"simpletoob-ratings");
+        recommendations=pool(2,8,"simpletoob-recommendations");media=pool(2,8,"simpletoob-media");account=pool(1,16,"simpletoob-account");login=pool(1,4,"simpletoob-login");ratings=pool(2,16,"simpletoob-ratings");
         disk=pool(1,256,"simpletoob-disk");
         images=pool(2,32,"simpletoob-images");
         prefs=new Prefs(this); library=new LibraryStore(this,prefs.text("profile","default"));
-        sessions=new SessionVault(this,prefs);web=new YoutubeWebClient(sessions,prefs);votes=new RatingsRepository(prefs);
+        sessions=new SessionVault(this,prefs);browserEngine=new BrowserEngine(this,sessions);web=new YoutubeWebClient(sessions,prefs);votes=new RatingsRepository(prefs);
         youtube=new YoutubeRepository(this,prefs);home=new HomeRecommendations(()->new HomeRecommendations.Session(sessions.profile(),sessions.revision(),prefs.number("auth_user",0),prefs.text("language","en"),prefs.text("region","US"),sessions.present()),(profile,revision)->{YoutubeWebClient client=new YoutubeWebClient(sessions,prefs).pin(profile,revision);return client::homeData;});
         thumbnails=new ImageLoader(images);avatars=new Avatars(this);imports=new ImportManager(this);updates=new UpdatesManager(this);sessions.onChanged(()->{home.clear();imports.sessionChanged();updates.sessionChanged();});imports.configure();registerActivityLifecycleCallbacks(new android.app.Application.ActivityLifecycleCallbacks(){
             int count;long lastForeground;

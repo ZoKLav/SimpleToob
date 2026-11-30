@@ -149,10 +149,11 @@ final class IconArt {
 
 /** Solid/outlined flat surfaces or raised/inset glossy surfaces, with live focus states. */
 final class ThemeSurface extends Drawable {
-    private final ThemeStyle theme;private final int color,border;private final float radius;private final boolean outlined,inset;
+    private final ThemeStyle theme;private final int color,border,sourceColor;private final float radius;private final boolean outlined,inset;
     private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);private final RectF box=new RectF(),upper=new RectF(),inner=new RectF();private final Path clip=new Path();private Shader fill,shine;
     private boolean pressed,focused,enabled=true;private int alpha=255;private ColorFilter filter;
-    ThemeSurface(ThemeStyle theme,int color,float radius,boolean outlined,int border,boolean inset){this.theme=theme;this.color=ThemePolicy.surfaceFill(color,theme.surface,theme.classic,outlined);this.radius=radius;this.outlined=outlined;this.border=border;this.inset=inset;}
+    ThemeSurface(ThemeStyle theme,int color,float radius,boolean outlined,int border,boolean inset){this.theme=theme;this.sourceColor=color;this.color=ThemePolicy.surfaceFill(color,theme.surface,theme.classic,outlined);this.radius=radius;this.outlined=outlined;this.border=border;this.inset=inset;}
+    @Override public ConstantState getConstantState(){return new ConstantState(){@Override public Drawable newDrawable(){return new ThemeSurface(theme,sourceColor,radius,outlined,border,inset);}@Override public int getChangingConfigurations(){return 0;}};}
     @Override protected void onBoundsChange(Rect bounds){
         float unit=theme.density,edge=.65f*unit,height=Math.max(1,bounds.height()),amount=theme.gloss/100f;
         box.set(bounds.left+edge,bounds.top+edge,bounds.right-edge,bounds.bottom-edge);

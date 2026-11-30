@@ -61,6 +61,7 @@
     <string name="ui_allow_refresh_from_youtube_9b47b7" formatted="false">"允许从YouTube刷新"</string>
     <string name="ui_already_in_watch_queue_6760e6" formatted="false">"已在待播队列中"</string>
     <string name="ui_alternate_audio_2db6c4" formatted="false">"其他音频"</string>
+    <string name="ui_android_autofill_is_not_available_396df9" formatted="false">"Android 自动填充不可用。"</string>
     <string name="ui_android_notification_settings_b9e037" formatted="false">"Android通知设置"</string>
     <string name="ui_android_notifications_are_blocked_enable_permiss_277aab" formatted="false">"Android通知已被阻止，请在系统设置中允许通知以接收提醒。"</string>
     <string name="ui_any_c5fe02" formatted="false">"不限"</string>
@@ -85,8 +86,10 @@
     <string name="ui_available_offline_1_s_fcadb8">"可离线查看 · %1$s"</string>
     <string name="ui_avc_first_b4c7df" formatted="false">"优先AVC"</string>
     <string name="ui_back_b52b36" formatted="false">"返回"</string>
+    <string name="ui_back_to_sign_in_e3e4fb" formatted="false">"返回登录"</string>
     <string name="ui_background_intervals_have_a_15_minute_minimum_an_ba0b1e" formatted="false">"后台间隔至少15分钟。Android可能因电量或网络情况延迟任务。设置仅适用于此本地个人资料。"</string>
     <string name="ui_balanced_03342d" formatted="false">"均衡"</string>
+    <string name="ui_blocked_sign_in_redirect_1_s_b373d2">"已阻止登录跳转：%1$s"</string>
     <string name="ui_blue_crayon_479f48" formatted="false">"蓝色蜡笔"</string>
     <string name="ui_blueicon_58f8ec" formatted="false">"BlueIcon"</string>
     <string name="ui_both_1f4698" formatted="false">"两者"</string>
@@ -124,6 +127,7 @@
     <string name="ui_checking_1_s_of_2_s_subscriptions_3_s_failed_281adc">"正在检查 %1$s/%2$s 个订阅 · %3$s 个失败"</string>
     <string name="ui_checking_account_d9e59d" formatted="false">"正在检查账号…"</string>
     <string name="ui_checking_account_notifications_33fe9f" formatted="false">"正在检查账号通知…"</string>
+    <string name="ui_checking_the_account_selected_in_the_sign_in_page_1d9e3a" formatted="false">"正在验证登录页面上选择的帐号。"</string>
     <string name="ui_checking_the_selected_account_09d96d" formatted="false">"正在检查所选账号…"</string>
     <string name="ui_checking_the_signed_in_account_c368c0" formatted="false">"正在检查已登录账号…"</string>
     <string name="ui_checking_updates_dbb9d5" formatted="false">"正在检查更新…"</string>
@@ -131,12 +135,15 @@
     <string name="ui_choose_a_playlist_42a83c" formatted="false">"选择播放列表"</string>
     <string name="ui_choose_a_playlist_to_start_listening_b0cc63" formatted="false">"选择播放列表以开始收听。"</string>
     <string name="ui_choose_a_youtube_channel_91101f" formatted="false">"选择YouTube频道"</string>
+    <string name="ui_choose_an_account_dc4922" formatted="false">"选择帐号"</string>
     <string name="ui_choose_an_mp4_quality_to_download_a_combined_vid_3428c9" formatted="false">"请选择MP4画质以下载包含音频的完整视频。"</string>
     <string name="ui_choose_another_account_b85639" formatted="false">"选择其他账号"</string>
     <string name="ui_choose_another_google_account_21b002" formatted="false">"选择其他Google账号"</string>
     <string name="ui_choose_interface_language_cb6da4" formatted="false">"选择界面语言"</string>
     <string name="ui_choose_playlist_654ba2" formatted="false">"选择播放列表"</string>
     <string name="ui_choose_saved_videos_or_any_local_imported_playli_268eb7" formatted="false">"选择已保存视频或本地/已导入播放列表，无需账号。"</string>
+    <string name="ui_choose_simpletoob_in_android_s_supported_link_se_1bfe77" formatted="false">"在 Android 的支持链接设置中选择 SimpleToob。"</string>
+    <string name="ui_choose_your_account_or_channel_and_return_to_you_88428e" formatted="false">"请选择账号或频道，返回 YouTube 后再完成登录。"</string>
     <string name="ui_chunked_media_transfers_99ad33" formatted="false">"分块媒体传输"</string>
     <string name="ui_classic_gloss_80afe3" formatted="false">"经典光泽"</string>
     <string name="ui_clear_719ea3" formatted="false">"清除"</string>
@@ -163,22 +170,26 @@
     <string name="ui_comments_replies_and_other_account_alerts_from_y_f4aa8d" formatted="false">"来自YouTube的评论、回复及其他账号提醒。在此打开通知不会将其在YouTube上标为已读。"</string>
     <string name="ui_comments_unavailable_tap_to_retry_93fd76" formatted="false">"评论不可用 · 点击重试"</string>
     <string name="ui_compact_cards_bf5707" formatted="false">"紧凑卡片"</string>
+    <string name="ui_complete_verification_above_dd5a23" formatted="false">"完成上方的验证"</string>
     <string name="ui_connecting_fd3e79" formatted="false">"正在连接…"</string>
     <string name="ui_content_and_account_behavior_ed97c9" formatted="false">"内容与账号行为"</string>
     <string name="ui_content_language_9dc835" formatted="false">"内容语言"</string>
     <string name="ui_content_region_0b4abc" formatted="false">"内容地区"</string>
     <string name="ui_continue_2e0262" formatted="false">"继续"</string>
     <string name="ui_continue_from_the_last_local_checkpoint_ae1e69" formatted="false">"从上次本地保存的位置继续。"</string>
+    <string name="ui_continue_verification_3dd7c9" formatted="false">"继续验证"</string>
     <string name="ui_continue_watching_8fca30" formatted="false">"继续观看"</string>
     <string name="ui_cool_13cf34" formatted="false">"冷色"</string>
     <string name="ui_copy_af74f7" formatted="false">"复制"</string>
     <string name="ui_could_not_refresh_previous_copies_kept_98b5db" formatted="false">"刷新失败，已保留原副本"</string>
     <string name="ui_couldn_t_check_updates_previous_data_was_kept_d59025" formatted="false">"无法检查更新，已保留原有数据。"</string>
     <string name="ui_couldn_t_complete_that_action_please_retry_46b742" formatted="false">"无法完成此操作，请重试。"</string>
+    <string name="ui_couldn_t_confirm_this_youtube_account_bdd47c" formatted="false">"无法验证此 YouTube 帐号"</string>
     <string name="ui_couldn_t_connect_to_the_audio_player_please_reop_8c89ee" formatted="false">"无法连接音频播放器，请重新打开音频页面。"</string>
     <string name="ui_couldn_t_load_this_local_playlist_please_retry_ecfe9c" formatted="false">"无法加载此本地播放列表，请重试。"</string>
     <string name="ui_couldn_t_play_this_track_1_s_tap_play_to_retry_o_a66f14">"无法播放此音轨（%1$s）。点播放重试或跳过。"</string>
     <string name="ui_couldn_t_read_the_selected_youtube_account_yet_l_a25b25" formatted="false">"暂时无法读取所选YouTube账号，请等待页面加载完成后重试。"</string>
+    <string name="ui_couldn_t_submit_this_sign_in_step_72275c" formatted="false">"无法提交此登录步骤。"</string>
     <string name="ui_couldn_t_update_the_launcher_icon_374b26" formatted="false">"无法更新桌面图标。"</string>
     <string name="ui_crayon_1301e7" formatted="false">"蜡笔"</string>
     <string name="ui_crayonicon_abb0d7" formatted="false">"CrayonIcon"</string>
@@ -221,6 +232,7 @@
     <string name="ui_download_started_the_file_will_be_saved_to_your__ddb597" formatted="false">"下载已开始，文件将保存到所选位置。"</string>
     <string name="ui_dubbed_audio_1d5afe" formatted="false">"配音音频"</string>
     <string name="ui_duration_137000" formatted="false">"时长"</string>
+    <string name="ui_email_or_phone_5a698f" formatted="false">"电子邮件或电话号码"</string>
     <string name="ui_en_094b0f" formatted="false">"英语"</string>
     <string name="ui_english_649df0" formatted="false">"英语"</string>
     <string name="ui_enter_a_comment_c8ddc4" formatted="false">"请输入评论"</string>
@@ -268,6 +280,7 @@
     <string name="ui_filter_duration_1f13fc" formatted="false">"筛选时长"</string>
     <string name="ui_finding_your_channel_4df6a6" formatted="false">"正在查找你的频道…"</string>
     <string name="ui_finish_sign_in_d788fa" formatted="false">"完成登录"</string>
+    <string name="ui_finish_sign_in_to_confirm_the_selected_account_021737" formatted="false">"完成登录以确认所选帐号。"</string>
     <string name="ui_finish_signing_in_and_return_to_youtube_first_4ca78c" formatted="false">"请先完成登录并返回YouTube。"</string>
     <string name="ui_finish_the_current_account_check_first_c56448" formatted="false">"请先完成当前账号检查。"</string>
     <string name="ui_fit_dab564" formatted="false">"适应"</string>
@@ -286,6 +299,7 @@
     <string name="ui_generated_color_bars_and_tone_isolate_renderer_d_de12c4" formatted="false">"通过生成的色条与音调检查渲染器或解码器问题"</string>
     <string name="ui_give_audio_and_video_priority_over_new_scheduled_f5dd65" formatted="false">"音频与视频播放优先于新的定时导入。"</string>
     <string name="ui_gloss_strength_4c2a39" formatted="false">"光泽强度"</string>
+    <string name="ui_google_requires_an_interactive_security_check_f1b1f7" formatted="false">"Google 要求进行交互式安全验证。"</string>
     <string name="ui_hardware_b76ab6" formatted="false">"硬件"</string>
     <string name="ui_hardware_rendering_enabled_19f68b" formatted="false">"已启用硬件渲染"</string>
     <string name="ui_hide_channel_461211" formatted="false">"隐藏频道"</string>
@@ -460,6 +474,7 @@
     <string name="ui_open_the_video_to_load_channel_details_first_e46f0c" formatted="false">"请先打开视频以加载频道详情。"</string>
     <string name="ui_open_the_video_to_load_its_channel_first_b78b9f" formatted="false">"请先打开视频以加载其频道。"</string>
     <string name="ui_open_video_ce7781" formatted="false">"打开视频"</string>
+    <string name="ui_open_youtube_links_1957be" formatted="false">"打开 YouTube 链接"</string>
     <string name="ui_optional_invidious_ratings_source_8b8a9e" formatted="false">"可选Invidious评分来源"</string>
     <string name="ui_original_audio_72f1be" formatted="false">"原始音频"</string>
     <string name="ui_original_audio_is_preferred_interface_language_d_40cca1" formatted="false">"优先使用原始音频，界面语言不会决定配音。"</string>
@@ -468,6 +483,7 @@
     <string name="ui_pack_colors_10a067" formatted="false">"图标包颜色"</string>
     <string name="ui_page_text_size_9cbed6" formatted="false">"页面文字大小"</string>
     <string name="ui_panel_padding_3dc00b" formatted="false">"面板内边距"</string>
+    <string name="ui_password_8be3c9" formatted="false">"密码"</string>
     <string name="ui_pause_781961" formatted="false">"暂停"</string>
     <string name="ui_paused_c7dfb6" formatted="false">"已暂停"</string>
     <string name="ui_play_5d12bd" formatted="false">"播放"</string>
@@ -559,6 +575,7 @@
     <string name="ui_replay_after_it_finishes_dacc34" formatted="false">"结束后重新播放。"</string>
     <string name="ui_requires_sign_in_includes_replies_comments_and_o_723d24" formatted="false">"需要登录，包含YouTube提供的回复、评论及其他提醒。"</string>
     <string name="ui_reset_hidden_channels_18cf99" formatted="false">"重置隐藏频道"</string>
+    <string name="ui_response_6e617e" formatted="false">"回答"</string>
     <string name="ui_restart_account_window_b1728b" formatted="false">"重启账号窗口"</string>
     <string name="ui_results_612e12" formatted="false">"结果"</string>
     <string name="ui_resume_videos_1dbb9f" formatted="false">"续播视频"</string>
@@ -579,6 +596,7 @@
     <string name="ui_saved_list_updated_fa6e5a" formatted="false">"已保存列表已更新"</string>
     <string name="ui_saved_locally_f7fe28" formatted="false">"已保存到本地"</string>
     <string name="ui_saved_order_8d1c95" formatted="false">"已保存视频排序"</string>
+    <string name="ui_saved_passwords_b3c61c" formatted="false">"已保存的密码"</string>
     <string name="ui_saved_videos_34b676" formatted="false">"已保存视频"</string>
     <string name="ui_saving_file_3218d9" formatted="false">"正在保存文件…"</string>
     <string name="ui_science_d2d066" formatted="false">"科学"</string>
@@ -605,6 +623,7 @@
     <string name="ui_show_all_channels_again_2a4a95" formatted="false">"重新显示所有频道"</string>
     <string name="ui_show_channel_on_cards_9ef19a" formatted="false">"在卡片中显示频道"</string>
     <string name="ui_show_duration_on_cards_6d3a36" formatted="false">"在卡片中显示时长"</string>
+    <string name="ui_show_password_044b85" formatted="false">"显示密码"</string>
     <string name="ui_show_upload_dates_8b9d0b" formatted="false">"显示上传日期"</string>
     <string name="ui_show_view_counts_17b8b0" formatted="false">"显示观看次数"</string>
     <string name="ui_shuffle_off_e59f97" formatted="false">"随机播放关闭"</string>
@@ -667,6 +686,7 @@
     <string name="ui_test_player_without_network_6d0a35" formatted="false">"离线测试播放器"</string>
     <string name="ui_text_c3328c" formatted="false">"文字"</string>
     <string name="ui_textureview_6fbced" formatted="false">"TextureView"</string>
+    <string name="ui_that_saved_password_belongs_to_a_different_account_4ce2c1" formatted="false">"该已保存的密码属于另一个帐号。"</string>
     <string name="ui_the_account_changed_reload_for_you_6542f7" formatted="false">"账号已更改，请重新加载为你推荐。"</string>
     <string name="ui_the_account_page_couldn_t_load_check_your_connec_04ae12" formatted="false">"无法加载账号页面，请检查网络或从菜单重新加载。"</string>
     <string name="ui_the_account_page_renderer_stopped_close_and_reop_7b8848" formatted="false">"账号页面渲染器已停止，请关闭后重新打开窗口。"</string>
@@ -678,6 +698,7 @@
     <string name="ui_the_channel_upload_data_could_not_be_read_77e5ac" formatted="false">"无法读取频道上传数据。"</string>
     <string name="ui_the_channel_upload_layout_was_not_recognized_82ab91" formatted="false">"无法识别频道上传列表布局。"</string>
     <string name="ui_the_default_is_every_6_hours_check_now_checks_the_full__c4d558" formatted="false">"默认每6小时检查一次。“立即检查”会马上检查完整列表。"</string>
+    <string name="ui_the_sign_in_step_changed_try_again_dadeca" formatted="false">"登录步骤已更改，请重试。"</string>
     <string name="ui_theme_a797e3" formatted="false">"主题"</string>
     <string name="ui_theme_colors_and_app_icon_4d36b5" formatted="false">"主题、颜色与应用图标"</string>
     <string name="ui_theme_pack_f12d49" formatted="false">"主题包"</string>
@@ -719,6 +740,7 @@
     <string name="ui_use_this_account_d5d543" formatted="false">"使用此账号"</string>
     <string name="ui_use_two_or_three_columns_on_larger_windows_compa_fb061d" formatted="false">"较大窗口使用两列或三列，紧凑卡片仍使用列表。"</string>
     <string name="ui_use_view_counts_already_supplied_with_videos_e5141b" formatted="false">"使用视频已提供的观看次数。"</string>
+    <string name="ui_verification_code_80f2f2" formatted="false">"验证码"</string>
     <string name="ui_verify_saved_session_7dd5a6" formatted="false">"验证已保存会话"</string>
     <string name="ui_verify_your_session_d8972f" formatted="false">"验证你的会话"</string>
     <string name="ui_verifying_your_youtube_account_22621b" formatted="false">"正在验证YouTube账号…"</string>
@@ -737,6 +759,7 @@
     <string name="ui_vp9_first_d21425" formatted="false">"优先VP9"</string>
     <string name="ui_wait_for_video_details_to_load_01e8d3" formatted="false">"请等待视频详情加载完成。"</string>
     <string name="ui_waiting_for_an_unmetered_connection_87299f" formatted="false">"正在等待不计流量的连接"</string>
+    <string name="ui_waiting_for_google_64b8b8" formatted="false">"正在等待 Google…"</string>
     <string name="ui_warm_63e498" formatted="false">"暖色"</string>
     <string name="ui_watch_history_2a8498" formatted="false">"观看历史"</string>
     <string name="ui_watch_queue_46ddf6" formatted="false">"待播队列"</string>
@@ -750,9 +773,11 @@
     <string name="ui_your_playlists_and_account_imports_8ff4e7" formatted="false">"你的播放列表与账号导入"</string>
     <string name="ui_your_public_channel_works_without_signing_in_609e59" formatted="false">"你的公开频道，无需登录即可使用。"</string>
     <string name="ui_your_recommendations_fa8ea3" formatted="false">"你的推荐"</string>
+    <string name="ui_your_saved_passwords_are_filled_by_android_163fa5" formatted="false">"由 Android 填入您已保存的密码。"</string>
     <string name="ui_your_watch_list_and_queue_25db6a" formatted="false">"你的待看列表与队列"</string>
     <string name="ui_your_watch_queue_is_empty_add_videos_from_their__1e087a" formatted="false">"待播队列为空。可从视频的三点菜单中添加。"</string>
     <string name="ui_your_youtube_account_returned_no_recommendations_95d2e4" formatted="false">"账号未返回推荐，你可以刷新或浏览热门内容。"</string>
+    <string name="ui_your_youtube_account_selection_is_still_changing_82fd40" formatted="false">"YouTube 账号仍在切换中。请等待页面加载完成后再完成登录。"</string>
     <string name="ui_your_youtube_session_needs_verification_existing_e13264" formatted="false">"你的YouTube会话需要验证，现有本地内容已保留。"</string>
     <string name="ui_your_youtube_session_needs_verification_open_acc_80c680" formatted="false">"YouTube会话需要验证，请打开账号页面或重新登录。"</string>
     <string name="ui_youtube_1_s_fe214a">" · YouTube%1$s"</string>
@@ -792,6 +817,4 @@
     <string name="ui_youtube_subscription_a671d2" formatted="false">"YouTube订阅"</string>
     <string name="ui_youtube_url_embed_code_or_video_id_190223" formatted="false">"YouTube网址、嵌入代码或视频ID"</string>
     <string name="ui_zoom_9b3cbe" formatted="false">"缩放"</string>
-    <string name="ui_open_youtube_links_1957be" formatted="false">"打开 YouTube 链接"</string>
-    <string name="ui_choose_simpletoob_in_android_s_supported_link_se_1bfe77" formatted="false">"在 Android 的支持链接设置中选择 SimpleToob。"</string>
 </resources>

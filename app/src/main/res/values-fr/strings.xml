@@ -61,6 +61,7 @@
     <string name="ui_allow_refresh_from_youtube_9b47b7" formatted="false">"Autoriser l'actualisation depuis YouTube"</string>
     <string name="ui_already_in_watch_queue_6760e6" formatted="false">"Déjà dans la file de lecture"</string>
     <string name="ui_alternate_audio_2db6c4" formatted="false">"Audio alternatif"</string>
+    <string name="ui_android_autofill_is_not_available_396df9" formatted="false">"La saisie automatique Android n’est pas disponible."</string>
     <string name="ui_android_notification_settings_b9e037" formatted="false">"Paramètres de notification Android"</string>
     <string name="ui_android_notifications_are_blocked_enable_permiss_277aab" formatted="false">"Les notifications Android sont bloquées. Autorisez-les dans les paramètres pour recevoir des alertes."</string>
     <string name="ui_any_c5fe02" formatted="false">"toutes"</string>
@@ -85,8 +86,10 @@
     <string name="ui_available_offline_1_s_fcadb8">"Disponible hors ligne · %1$s"</string>
     <string name="ui_avc_first_b4c7df" formatted="false">"AVC en priorité"</string>
     <string name="ui_back_b52b36" formatted="false">"Retour"</string>
+    <string name="ui_back_to_sign_in_e3e4fb" formatted="false">"Retour à la connexion"</string>
     <string name="ui_background_intervals_have_a_15_minute_minimum_an_ba0b1e" formatted="false">"L'intervalle minimal est de 15 minutes. Android peut retarder les tâches selon la batterie et le réseau. Ces paramètres concernent ce profil local."</string>
     <string name="ui_balanced_03342d" formatted="false">"Équilibré"</string>
+    <string name="ui_blocked_sign_in_redirect_1_s_b373d2">"Redirection de connexion bloquée : %1$s"</string>
     <string name="ui_blue_crayon_479f48" formatted="false">"Crayon bleu"</string>
     <string name="ui_blueicon_58f8ec" formatted="false">"BlueIcon"</string>
     <string name="ui_both_1f4698" formatted="false">"Les deux"</string>
@@ -124,6 +127,7 @@
     <string name="ui_checking_1_s_of_2_s_subscriptions_3_s_failed_281adc">"Vérification de %1$s sur %2$s abonnements · %3$s échecs"</string>
     <string name="ui_checking_account_d9e59d" formatted="false">"Vérification du compte…"</string>
     <string name="ui_checking_account_notifications_33fe9f" formatted="false">"Vérification des notifications du compte…"</string>
+    <string name="ui_checking_the_account_selected_in_the_sign_in_page_1d9e3a" formatted="false">"Vérification du compte sélectionné sur la page de connexion."</string>
     <string name="ui_checking_the_selected_account_09d96d" formatted="false">"Vérification du compte sélectionné…"</string>
     <string name="ui_checking_the_signed_in_account_c368c0" formatted="false">"Vérification du compte connecté…"</string>
     <string name="ui_checking_updates_dbb9d5" formatted="false">"Vérification des nouveautés…"</string>
@@ -131,12 +135,15 @@
     <string name="ui_choose_a_playlist_42a83c" formatted="false">"Choisir une playlist"</string>
     <string name="ui_choose_a_playlist_to_start_listening_b0cc63" formatted="false">"Choisissez une playlist pour commencer l'écoute."</string>
     <string name="ui_choose_a_youtube_channel_91101f" formatted="false">"Choisir une chaîne YouTube"</string>
+    <string name="ui_choose_an_account_dc4922" formatted="false">"Choisissez un compte"</string>
     <string name="ui_choose_an_mp4_quality_to_download_a_combined_vid_3428c9" formatted="false">"Choisissez une qualité MP4 pour télécharger une vidéo avec son."</string>
     <string name="ui_choose_another_account_b85639" formatted="false">"Choisir un autre compte"</string>
     <string name="ui_choose_another_google_account_21b002" formatted="false">"Choisir un autre compte Google"</string>
     <string name="ui_choose_interface_language_cb6da4" formatted="false">"Choisir la langue de l'interface"</string>
     <string name="ui_choose_playlist_654ba2" formatted="false">"Choisir une playlist"</string>
     <string name="ui_choose_saved_videos_or_any_local_imported_playli_268eb7" formatted="false">"Choisissez des vidéos enregistrées ou une playlist locale/importée. Aucun compte nécessaire."</string>
+    <string name="ui_choose_simpletoob_in_android_s_supported_link_se_1bfe77" formatted="false">"Choisissez SimpleToob dans les paramètres des liens compatibles d’Android."</string>
+    <string name="ui_choose_your_account_or_channel_and_return_to_you_88428e" formatted="false">"Choisissez votre compte ou votre chaîne et revenez sur YouTube avant de terminer la connexion."</string>
     <string name="ui_chunked_media_transfers_99ad33" formatted="false">"Transferts par blocs"</string>
     <string name="ui_classic_gloss_80afe3" formatted="false">"Brillant classique"</string>
     <string name="ui_clear_719ea3" formatted="false">"Effacer"</string>
@@ -163,22 +170,26 @@
     <string name="ui_comments_replies_and_other_account_alerts_from_y_f4aa8d" formatted="false">"Commentaires, réponses et alertes de YouTube. Ouvrir un élément ne le marque pas comme lu sur YouTube."</string>
     <string name="ui_comments_unavailable_tap_to_retry_93fd76" formatted="false">"Commentaires indisponibles · toucher pour réessayer"</string>
     <string name="ui_compact_cards_bf5707" formatted="false">"Cartes compactes"</string>
+    <string name="ui_complete_verification_above_dd5a23" formatted="false">"Terminez la vérification ci-dessus"</string>
     <string name="ui_connecting_fd3e79" formatted="false">"Connexion…"</string>
     <string name="ui_content_and_account_behavior_ed97c9" formatted="false">"Contenu et compte"</string>
     <string name="ui_content_language_9dc835" formatted="false">"Langue du contenu"</string>
     <string name="ui_content_region_0b4abc" formatted="false">"Région du contenu"</string>
     <string name="ui_continue_2e0262" formatted="false">"Continuer"</string>
     <string name="ui_continue_from_the_last_local_checkpoint_ae1e69" formatted="false">"Reprendre au dernier point enregistré localement."</string>
+    <string name="ui_continue_verification_3dd7c9" formatted="false">"Continuer la vérification"</string>
     <string name="ui_continue_watching_8fca30" formatted="false">"Reprendre la lecture"</string>
     <string name="ui_cool_13cf34" formatted="false">"Froid"</string>
     <string name="ui_copy_af74f7" formatted="false">"Copier"</string>
     <string name="ui_could_not_refresh_previous_copies_kept_98b5db" formatted="false">" non actualisés ; copies précédentes conservées"</string>
     <string name="ui_couldn_t_check_updates_previous_data_was_kept_d59025" formatted="false">"Impossible de vérifier les nouveautés. Les données précédentes sont conservées."</string>
     <string name="ui_couldn_t_complete_that_action_please_retry_46b742" formatted="false">"Impossible de terminer cette action. Réessayez."</string>
+    <string name="ui_couldn_t_confirm_this_youtube_account_bdd47c" formatted="false">"Impossible de confirmer ce compte YouTube"</string>
     <string name="ui_couldn_t_connect_to_the_audio_player_please_reop_8c89ee" formatted="false">"Connexion au lecteur impossible. Rouvrez Audio."</string>
     <string name="ui_couldn_t_load_this_local_playlist_please_retry_ecfe9c" formatted="false">"Impossible de charger cette playlist locale. Réessayez."</string>
     <string name="ui_couldn_t_play_this_track_1_s_tap_play_to_retry_o_a66f14">"Lecture impossible (%1$s). Touchez Lecture pour réessayer ou passez au suivant."</string>
     <string name="ui_couldn_t_read_the_selected_youtube_account_yet_l_a25b25" formatted="false">"Le compte sélectionné n'est pas encore lisible. Attendez la fin du chargement de YouTube, puis réessayez."</string>
+    <string name="ui_couldn_t_submit_this_sign_in_step_72275c" formatted="false">"Impossible d’envoyer cette étape de connexion."</string>
     <string name="ui_couldn_t_update_the_launcher_icon_374b26" formatted="false">"Impossible de modifier l'icône du lanceur."</string>
     <string name="ui_crayon_1301e7" formatted="false">"Crayon"</string>
     <string name="ui_crayonicon_abb0d7" formatted="false">"CrayonIcon"</string>
@@ -221,6 +232,7 @@
     <string name="ui_download_started_the_file_will_be_saved_to_your__ddb597" formatted="false">"Téléchargement lancé. Le fichier sera enregistré à l'emplacement choisi."</string>
     <string name="ui_dubbed_audio_1d5afe" formatted="false">"Audio doublé"</string>
     <string name="ui_duration_137000" formatted="false">"Durée"</string>
+    <string name="ui_email_or_phone_5a698f" formatted="false">"Adresse e-mail ou téléphone"</string>
     <string name="ui_en_094b0f" formatted="false">"Anglais"</string>
     <string name="ui_english_649df0" formatted="false">"Anglais"</string>
     <string name="ui_enter_a_comment_c8ddc4" formatted="false">"Saisissez un commentaire"</string>
@@ -268,6 +280,7 @@
     <string name="ui_filter_duration_1f13fc" formatted="false">"Filtrer la durée"</string>
     <string name="ui_finding_your_channel_4df6a6" formatted="false">"Recherche de votre chaîne…"</string>
     <string name="ui_finish_sign_in_d788fa" formatted="false">"Terminer la connexion"</string>
+    <string name="ui_finish_sign_in_to_confirm_the_selected_account_021737" formatted="false">"Terminez la connexion pour confirmer le compte sélectionné."</string>
     <string name="ui_finish_signing_in_and_return_to_youtube_first_4ca78c" formatted="false">"Terminez la connexion et revenez sur YouTube."</string>
     <string name="ui_finish_the_current_account_check_first_c56448" formatted="false">"Terminez d'abord la vérification du compte."</string>
     <string name="ui_fit_dab564" formatted="false">"Ajuster"</string>
@@ -286,6 +299,7 @@
     <string name="ui_generated_color_bars_and_tone_isolate_renderer_d_de12c4" formatted="false">"Des barres de couleur et un son isolent les problèmes de rendu ou de décodage"</string>
     <string name="ui_give_audio_and_video_priority_over_new_scheduled_f5dd65" formatted="false">"Donner la priorité à la lecture sur les nouveaux imports programmés."</string>
     <string name="ui_gloss_strength_4c2a39" formatted="false">"Intensité du brillant"</string>
+    <string name="ui_google_requires_an_interactive_security_check_f1b1f7" formatted="false">"Google demande une vérification de sécurité interactive."</string>
     <string name="ui_hardware_b76ab6" formatted="false">"Matériel"</string>
     <string name="ui_hardware_rendering_enabled_19f68b" formatted="false">"Rendu matériel activé"</string>
     <string name="ui_hide_channel_461211" formatted="false">"Masquer la chaîne"</string>
@@ -460,6 +474,7 @@
     <string name="ui_open_the_video_to_load_channel_details_first_e46f0c" formatted="false">"Ouvrez la vidéo pour charger les détails de la chaîne."</string>
     <string name="ui_open_the_video_to_load_its_channel_first_b78b9f" formatted="false">"Ouvrez la vidéo pour charger sa chaîne."</string>
     <string name="ui_open_video_ce7781" formatted="false">"Ouvrir une vidéo"</string>
+    <string name="ui_open_youtube_links_1957be" formatted="false">"Ouvrir les liens YouTube"</string>
     <string name="ui_optional_invidious_ratings_source_8b8a9e" formatted="false">"Source Invidious facultative des évaluations"</string>
     <string name="ui_original_audio_72f1be" formatted="false">"Audio original"</string>
     <string name="ui_original_audio_is_preferred_interface_language_d_40cca1" formatted="false">"L'audio original est privilégié ; la langue de l'interface ne choisit pas un doublage."</string>
@@ -468,6 +483,7 @@
     <string name="ui_pack_colors_10a067" formatted="false">"Couleurs du pack"</string>
     <string name="ui_page_text_size_9cbed6" formatted="false">"Taille du texte de la page"</string>
     <string name="ui_panel_padding_3dc00b" formatted="false">"Marge intérieure des panneaux"</string>
+    <string name="ui_password_8be3c9" formatted="false">"Mot de passe"</string>
     <string name="ui_pause_781961" formatted="false">"Pause"</string>
     <string name="ui_paused_c7dfb6" formatted="false">"En pause"</string>
     <string name="ui_play_5d12bd" formatted="false">"Lecture"</string>
@@ -559,6 +575,7 @@
     <string name="ui_replay_after_it_finishes_dacc34" formatted="false">"Relire à la fin."</string>
     <string name="ui_requires_sign_in_includes_replies_comments_and_o_723d24" formatted="false">"Connexion requise. Inclut les réponses, commentaires et autres alertes fournies par YouTube."</string>
     <string name="ui_reset_hidden_channels_18cf99" formatted="false">"Réinitialiser les chaînes masquées"</string>
+    <string name="ui_response_6e617e" formatted="false">"Réponse"</string>
     <string name="ui_restart_account_window_b1728b" formatted="false">"Redémarrer la fenêtre du compte"</string>
     <string name="ui_results_612e12" formatted="false">"Résultats"</string>
     <string name="ui_resume_videos_1dbb9f" formatted="false">"Reprendre les vidéos"</string>
@@ -579,6 +596,7 @@
     <string name="ui_saved_list_updated_fa6e5a" formatted="false">"Liste des vidéos enregistrées actualisée"</string>
     <string name="ui_saved_locally_f7fe28" formatted="false">"Enregistré localement"</string>
     <string name="ui_saved_order_8d1c95" formatted="false">"Ordre des vidéos enregistrées"</string>
+    <string name="ui_saved_passwords_b3c61c" formatted="false">"Mots de passe enregistrés"</string>
     <string name="ui_saved_videos_34b676" formatted="false">"Vidéos enregistrées"</string>
     <string name="ui_saving_file_3218d9" formatted="false">"Enregistrement du fichier…"</string>
     <string name="ui_science_d2d066" formatted="false">"Science"</string>
@@ -605,6 +623,7 @@
     <string name="ui_show_all_channels_again_2a4a95" formatted="false">"Réafficher toutes les chaînes"</string>
     <string name="ui_show_channel_on_cards_9ef19a" formatted="false">"Afficher la chaîne sur les cartes"</string>
     <string name="ui_show_duration_on_cards_6d3a36" formatted="false">"Afficher la durée sur les cartes"</string>
+    <string name="ui_show_password_044b85" formatted="false">"Afficher le mot de passe"</string>
     <string name="ui_show_upload_dates_8b9d0b" formatted="false">"Afficher les dates de publication"</string>
     <string name="ui_show_view_counts_17b8b0" formatted="false">"Afficher les vues"</string>
     <string name="ui_shuffle_off_e59f97" formatted="false">"Aléatoire désactivé"</string>
@@ -667,6 +686,7 @@
     <string name="ui_test_player_without_network_6d0a35" formatted="false">"Tester le lecteur sans réseau"</string>
     <string name="ui_text_c3328c" formatted="false">"Texte"</string>
     <string name="ui_textureview_6fbced" formatted="false">"TextureView"</string>
+    <string name="ui_that_saved_password_belongs_to_a_different_account_4ce2c1" formatted="false">"Ce mot de passe enregistré appartient à un autre compte."</string>
     <string name="ui_the_account_changed_reload_for_you_6542f7" formatted="false">"Le compte a changé. Rechargez Pour vous."</string>
     <string name="ui_the_account_page_couldn_t_load_check_your_connec_04ae12" formatted="false">"Impossible de charger la page du compte. Vérifiez la connexion ou rechargez depuis le menu."</string>
     <string name="ui_the_account_page_renderer_stopped_close_and_reop_7b8848" formatted="false">"Le moteur de rendu s'est arrêté. Fermez et rouvrez la fenêtre."</string>
@@ -678,6 +698,7 @@
     <string name="ui_the_channel_upload_data_could_not_be_read_77e5ac" formatted="false">"Impossible de lire les données des vidéos de la chaîne."</string>
     <string name="ui_the_channel_upload_layout_was_not_recognized_82ab91" formatted="false">"La présentation des vidéos de la chaîne n’a pas été reconnue."</string>
     <string name="ui_the_default_is_every_6_hours_check_now_checks_the_full__c4d558" formatted="false">"Par défaut, toutes les 6 heures. Vérifier maintenant examine immédiatement toute la liste."</string>
+    <string name="ui_the_sign_in_step_changed_try_again_dadeca" formatted="false">"L’étape de connexion a changé. Réessayez."</string>
     <string name="ui_theme_a797e3" formatted="false">"Thème"</string>
     <string name="ui_theme_colors_and_app_icon_4d36b5" formatted="false">"Thème, couleurs et icône de l'appli"</string>
     <string name="ui_theme_pack_f12d49" formatted="false">"Pack de thème"</string>
@@ -719,6 +740,7 @@
     <string name="ui_use_this_account_d5d543" formatted="false">"Utiliser ce compte"</string>
     <string name="ui_use_two_or_three_columns_on_larger_windows_compa_fb061d" formatted="false">"Utiliser deux ou trois colonnes dans les grandes fenêtres. Les cartes compactes restent en liste."</string>
     <string name="ui_use_view_counts_already_supplied_with_videos_e5141b" formatted="false">"Utiliser les vues déjà fournies avec les vidéos."</string>
+    <string name="ui_verification_code_80f2f2" formatted="false">"Code de vérification"</string>
     <string name="ui_verify_saved_session_7dd5a6" formatted="false">"Vérifier la session enregistrée"</string>
     <string name="ui_verify_your_session_d8972f" formatted="false">"Vérifiez votre session"</string>
     <string name="ui_verifying_your_youtube_account_22621b" formatted="false">"Vérification de votre compte YouTube…"</string>
@@ -737,6 +759,7 @@
     <string name="ui_vp9_first_d21425" formatted="false">"VP9 en priorité"</string>
     <string name="ui_wait_for_video_details_to_load_01e8d3" formatted="false">"Attendez le chargement des détails de la vidéo."</string>
     <string name="ui_waiting_for_an_unmetered_connection_87299f" formatted="false">"En attente d'un réseau non facturé au volume"</string>
+    <string name="ui_waiting_for_google_64b8b8" formatted="false">"En attente de Google…"</string>
     <string name="ui_warm_63e498" formatted="false">"Chaud"</string>
     <string name="ui_watch_history_2a8498" formatted="false">"Historique de visionnage"</string>
     <string name="ui_watch_queue_46ddf6" formatted="false">"File de lecture"</string>
@@ -750,9 +773,11 @@
     <string name="ui_your_playlists_and_account_imports_8ff4e7" formatted="false">"Vos playlists et imports du compte"</string>
     <string name="ui_your_public_channel_works_without_signing_in_609e59" formatted="false">"Votre chaîne publique. Fonctionne sans connexion."</string>
     <string name="ui_your_recommendations_fa8ea3" formatted="false">"Vos recommandations"</string>
+    <string name="ui_your_saved_passwords_are_filled_by_android_163fa5" formatted="false">"Android remplit vos mots de passe enregistrés."</string>
     <string name="ui_your_watch_list_and_queue_25db6a" formatted="false">"Votre liste à regarder et votre file"</string>
     <string name="ui_your_watch_queue_is_empty_add_videos_from_their__1e087a" formatted="false">"Votre file est vide. Ajoutez des vidéos depuis leur menu à trois points."</string>
     <string name="ui_your_youtube_account_returned_no_recommendations_95d2e4" formatted="false">"Votre compte n'a renvoyé aucune recommandation. Actualisez ou consultez Populaire."</string>
+    <string name="ui_your_youtube_account_selection_is_still_changing_82fd40" formatted="false">"Le changement de compte YouTube est toujours en cours. Attendez le chargement de la page, puis terminez la connexion."</string>
     <string name="ui_your_youtube_session_needs_verification_existing_e13264" formatted="false">"Votre session YouTube doit être vérifiée. Les éléments locaux ont été conservés."</string>
     <string name="ui_your_youtube_session_needs_verification_open_acc_80c680" formatted="false">"Votre session doit être vérifiée. Ouvrez Compte ou reconnectez-vous."</string>
     <string name="ui_youtube_1_s_fe214a">" · YouTube%1$s"</string>
@@ -792,6 +817,4 @@
     <string name="ui_youtube_subscription_a671d2" formatted="false">"Abonnement YouTube"</string>
     <string name="ui_youtube_url_embed_code_or_video_id_190223" formatted="false">"URL YouTube, code d'intégration ou identifiant vidéo"</string>
     <string name="ui_zoom_9b3cbe" formatted="false">"Zoom"</string>
-    <string name="ui_open_youtube_links_1957be" formatted="false">"Ouvrir les liens YouTube"</string>
-    <string name="ui_choose_simpletoob_in_android_s_supported_link_se_1bfe77" formatted="false">"Choisissez SimpleToob dans les paramètres des liens compatibles d’Android."</string>
 </resources>
