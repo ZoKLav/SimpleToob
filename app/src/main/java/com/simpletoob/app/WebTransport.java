@@ -12,6 +12,10 @@ final class WebTransport {
     interface Policy { boolean allows(String url); }
     interface Guard { void check() throws Exception; }
     interface Headers { Map<String,String> forRequest(String url,String cookies) throws Exception; }
+    interface Observer { void response(String url,int code); }
+    enum Fault { DESTINATION, REDIRECT_LIMIT, WRITE_REDIRECT, EMPTY_REDIRECT, RESPONSE_LIMIT }
+    static final class Failure extends IOException {final Fault fault;Failure(Fault fault,String message){super(message);this.fault=fault;}}
+    static final class StatusFailure extends IOException {final int code;StatusFailure(int code){super("HTTP response rejected");this.code=code>=100&&code<=599?code:0;}}
     interface Cookies {
         String get(String url) throws Exception;
         void receive(String url,Map<String,List<String>> headers) throws Exception;
@@ -26,11 +30,18 @@ final class WebTransport {
     };
     static Response execute(String initial,String method,Map<String,List<String>> supplied,byte[] body,
                             Policy policy,Cookies cookies,Headers dynamic,Guard guard)throws Exception{
+        return execute(initial,method,supplied,body,policy,cookies,dynamic,guard,5,null);
+    }
+    /** Longer read-only login journeys retain every normal cookie-origin boundary. Writes never replay. */
+    static Response execute(String initial,String method,Map<String,List<String>> supplied,byte[] body,
+                            Policy policy,Cookies cookies,Headers dynamic,Guard guard,int redirectLimit,Observer observer)throws Exception{
+        if(redirectLimit<0||redirectLimit>20)throw new IllegalArgumentException("Invalid redirect budget");
+        long deadline=redirectLimit>5?System.nanoTime()+java.util.concurrent.TimeUnit.SECONDS.toNanos(60):Long.MAX_VALUE;
         String url=initial;Map<String,List<String>> headers=new LinkedHashMap<>(supplied);
-        for(int redirects=0;redirects<=5;redirects++){
-            interrupted();guard.check();if(!policy.allows(url))throw new IOException("Request destination is not allowed");
+        for(int redirects=0;redirects<=redirectLimit;redirects++){
+            interrupted();guard.check();if(!policy.allows(url))throw new Failure(Fault.DESTINATION,"Request destination is not allowed");
             HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();
-            c.setInstanceFollowRedirects(false);c.setConnectTimeout(15000);c.setReadTimeout(25000);c.setRequestMethod(method);
+            c.setInstanceFollowRedirects(false);c.setConnectTimeout(timeout(deadline,15000));c.setReadTimeout(timeout(deadline,25000));c.setRequestMethod(method);
             // Explicit lengths prevent HttpURLConnection from silently replaying account POSTs.
             if(body!=null&&!method.equals("GET")&&!method.equals("HEAD")){c.setDoOutput(true);c.setFixedLengthStreamingMode(body.length);}
             c.setRequestProperty("Accept-Encoding","gzip");
@@ -45,27 +56,29 @@ final class WebTransport {
                 interrupted();guard.check();
                 if(body!=null&&!method.equals("GET")&&!method.equals("HEAD"))try(OutputStream out=c.getOutputStream()){out.write(body);}
                 int code=c.getResponseCode();Map<String,List<String>> received=c.getHeaderFields();
+                if(observer!=null)observer.response(url,code);
                 guard.check();if(cookies!=null)cookies.receive(url,received);
                 if(Arrays.asList(301,302,303,307,308).contains(code)){
                     // Reads may follow a redirect; a write is never automatically repeated, even for 307/308.
-                    if(!method.equals("GET")&&!method.equals("HEAD"))throw new IOException("Account action redirected; no automatic retry");
-                    String location=c.getHeaderField("Location");if(location==null||redirects==5)throw new IOException("Unfinished redirect");
+                    if(!method.equals("GET")&&!method.equals("HEAD"))throw new Failure(Fault.WRITE_REDIRECT,"Account action redirected; no automatic retry");
+                    String location=c.getHeaderField("Location");if(location==null)throw new Failure(Fault.EMPTY_REDIRECT,"Unfinished redirect");if(redirects==redirectLimit)throw new Failure(Fault.REDIRECT_LIMIT,"Too many redirects");
                     String next=new URL(new URL(url),location).toString();
-                    if(!policy.allows(next))throw new IOException("Finish the account check in the sign-in window");
+                    if(!policy.allows(next))throw new Failure(Fault.DESTINATION,"Finish the account check in the sign-in window");
                     if(!sameOrigin(url,next))headers.entrySet().removeIf(h->sensitive(h.getKey()));
                     url=next;continue;
                 }
                 String text="";InputStream raw=code<400?c.getInputStream():c.getErrorStream();
                 if(raw!=null)try(InputStream in="gzip".equalsIgnoreCase(c.getContentEncoding())?new GZIPInputStream(raw):raw;ByteArrayOutputStream out=new ByteArrayOutputStream()){
                     byte[] buffer=new byte[16384];int n;
-                    while((n=in.read(buffer))!=-1){interrupted();if(out.size()+n>16*1024*1024)throw new IOException("Response too large");out.write(buffer,0,n);}
+                    while((n=in.read(buffer))!=-1){interrupted();timeout(deadline,25000);if(out.size()+n>16*1024*1024)throw new Failure(Fault.RESPONSE_LIMIT,"Response too large");out.write(buffer,0,n);}
                     text=out.toString(StandardCharsets.UTF_8.name());
                 }
                 interrupted();guard.check();return new Response(code,c.getResponseMessage(),received,text,url);
             }finally{c.disconnect();}
         }
-        throw new IOException("Too many redirects");
+        throw new Failure(Fault.REDIRECT_LIMIT,"Too many redirects");
     }
+    private static int timeout(long deadline,int maximum)throws SocketTimeoutException{if(deadline==Long.MAX_VALUE)return maximum;long left=java.util.concurrent.TimeUnit.NANOSECONDS.toMillis(deadline-System.nanoTime());if(left<=0)throw new SocketTimeoutException("Login request timed out");return (int)Math.max(1,Math.min(maximum,left));}
     private static void validHeader(String key,String value)throws IOException{if(key==null||value==null||key.contains("\r")||key.contains("\n")||value.contains("\r")||value.contains("\n"))throw new IOException("Invalid request header");}
     private static boolean sensitive(String key){return key!=null&&Arrays.asList("authorization","cookie","origin","referer","x-origin","x-goog-authuser","x-goog-pageid","x-youtube-identity-token").contains(key.toLowerCase(Locale.ROOT));}
     private static boolean sameOrigin(String a,String b){try{URI x=URI.create(a),y=URI.create(b);return Objects.equals(x.getScheme(),y.getScheme())&&Objects.equals(x.getHost(),y.getHost())&&x.getPort()==y.getPort();}catch(Exception e){return false;}}
@@ -114,6 +127,11 @@ final class WebTransport {
             matches.sort((a,b)->Integer.compare(b[0].length(),a[0].length()));List<String> values=new ArrayList<>();for(String[] match:matches)values.add(match[1]);String result=String.join("; ",values);if(result.length()>65536)throw new IOException("Cookie header too large");return result;
         }
         @Override public synchronized void receive(String url,Map<String,List<String>> headers)throws Exception{for(Map.Entry<String,List<String>> h:headers.entrySet())if("Set-Cookie".equalsIgnoreCase(h.getKey()))for(String value:h.getValue())put(url,value);}
+        /** Fill only cookies missing from a browser's attribute export. Never invent a shared domain. */
+        synchronized void fillMissing(String url,String raw)throws Exception{
+            if(raw==null||!LoginNavigation.cookiePage(url))return;Set<String> present=new HashSet<>();for(String pair:get(url).split(";")){int at=pair.indexOf('=');if(at>0)present.add(pair.substring(0,at).trim());}
+            for(String pair:raw.split(";")){pair=pair.trim();int at=pair.indexOf('=');if(at<=0||!present.add(pair.substring(0,at).trim()))continue;put(url,pair+"; Path=/; Secure"+(pair.matches("(?:SID|HSID|SSID|__Secure-[13]PSID)=.*")?"; HttpOnly":""));}
+        }
         synchronized String snapshot(){return new JSONArray(records.values()).toString();}
         private static String defaultPath(String path){if(path==null||!path.startsWith("/")||path.lastIndexOf('/')==0)return "/";return path.substring(0,path.lastIndexOf('/'));}
     }

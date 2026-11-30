@@ -55,6 +55,8 @@ final class I18n {
         LABELS.put("Account-page rendering",R.string.ui_account_page_rendering_7420e8);
         LABELS.put("Account ready",R.string.ui_account_ready_84a95d);
         LABELS.put("Add",R.string.ui_add_61cc55);
+        LABELS.put("Add an account to keep its session on this device.",R.string.ui_add_an_account_to_keep_its_session_on_this_device_0c22aa);
+        LABELS.put("Add Google account",R.string.ui_add_google_account_cf3bdb);
         LABELS.put("Add local profile",R.string.ui_add_local_profile_054ba7);
         LABELS.put("Add to local copy",R.string.ui_add_to_local_copy_f2829c);
         LABELS.put("Add to playlist",R.string.ui_add_to_playlist_3e241e);
@@ -65,6 +67,10 @@ final class I18n {
         LABELS.put("Added to YouTube and local playlist",R.string.ui_added_to_youtube_and_local_playlist_667465);
         LABELS.put("Advance saved-list queue",R.string.ui_advance_saved_list_queue_a728dd);
         LABELS.put("Advance watch queue",R.string.ui_advance_watch_queue_be5b08);
+        LABELS.put("Glow strength",R.string.ui_afterburner_389bd2b09766);
+        LABELS.put("Afterburner Tribute",R.string.ui_afterburner_d3b119e642e3);
+        LABELS.put("Afterburner Tribute uses carbon fiber, red and orange edge lights, blue exhaust accents and aviation icons.",R.string.ui_afterburner_f3437241a9b1);
+        LABELS.put("Carbon fiber strength",R.string.ui_afterburner_f7f158834bb0);
         LABELS.put("all",R.string.ui_all_d87c44);
         LABELS.put("\u2039 All settings",R.string.ui_all_settings_942f31);
         LABELS.put("Allow refresh",R.string.ui_allow_refresh_1f344b);
@@ -139,9 +145,11 @@ final class I18n {
         LABELS.put("Checking account notifications\u2026",R.string.ui_checking_account_notifications_33fe9f);
         LABELS.put("Checking the account selected in the sign-in page.",R.string.ui_checking_the_account_selected_in_the_sign_in_page_1d9e3a);
         LABELS.put("Checking the selected account\u2026",R.string.ui_checking_the_selected_account_09d96d);
+        LABELS.put("Checking the selected channel\u2026",R.string.ui_checking_the_selected_channel_a5e2dc);
         LABELS.put("Checking the signed-in account\u2026",R.string.ui_checking_the_signed_in_account_c368c0);
         LABELS.put("Checking updates\u2026",R.string.ui_checking_updates_dbb9d5);
         LABELS.put("All subscription channels are checked with at most two page requests at a time. Completed results are saved if Android pauses the job. Background delivery can be delayed by Android or the connection.",R.string.ui_checks_are_approximate_not_instant_push_up_to_64_c90e66);
+        LABELS.put("Choose a channel to save and use in SimpleToob.",R.string.ui_choose_a_channel_to_save_and_use_in_simpletoob_de1b2d);
         LABELS.put("Choose a playlist",R.string.ui_choose_a_playlist_42a83c);
         LABELS.put("Choose a playlist to start listening.",R.string.ui_choose_a_playlist_to_start_listening_b0cc63);
         LABELS.put("Choose a YouTube channel",R.string.ui_choose_a_youtube_channel_91101f);
@@ -153,6 +161,7 @@ final class I18n {
         LABELS.put("Choose playlist",R.string.ui_choose_playlist_654ba2);
         LABELS.put("Choose Saved videos or any local/imported playlist. No account required.",R.string.ui_choose_saved_videos_or_any_local_imported_playli_268eb7);
         LABELS.put("Choose SimpleToob in Android\u2019s supported-link settings.",R.string.ui_choose_simpletoob_in_android_s_supported_link_se_1bfe77);
+        LABELS.put("Choose the YouTube channel to use in SimpleToob.",R.string.ui_choose_the_youtube_channel_to_use_in_simpletoob_b7b450);
         LABELS.put("Choose your account or channel and return to YouTube before finishing sign-in.",R.string.ui_choose_your_account_or_channel_and_return_to_you_88428e);
         LABELS.put("Chunked media transfers",R.string.ui_chunked_media_transfers_99ad33);
         LABELS.put("Classic gloss",R.string.ui_classic_gloss_80afe3);
@@ -208,6 +217,7 @@ final class I18n {
         LABELS.put("Create new playlist",R.string.ui_create_new_playlist_327b33);
         LABELS.put("Create on YouTube",R.string.ui_create_on_youtube_a854d8);
         LABELS.put("Create playlist",R.string.ui_create_playlist_62c988);
+        LABELS.put("Current account",R.string.ui_current_account_bc97ca);
         LABELS.put("Custom",R.string.ui_custom_081ae3);
         LABELS.put("Custom accent",R.string.ui_custom_accent_07ebc7);
         LABELS.put("Custom icon color",R.string.ui_custom_icon_color_258d5c);
@@ -382,6 +392,19 @@ final class I18n {
         LABELS.put("Like",R.string.ui_like_c7e02c);
         LABELS.put("Liked videos",R.string.ui_liked_videos_964f36);
         LABELS.put("Likes",R.string.ui_likes_e9f009);
+        LABELS.put("An app's built-in browser may keep links inside that app. Use its Open in browser or Share action to hand the link to Android.",R.string.ui_links_1798c07ddf64);
+        LABELS.put("Couldn't read Android link settings.",R.string.ui_links_1d0f3fd0ec36);
+        LABELS.put("Opens in SimpleToob",R.string.ui_links_21a0cc73934a);
+        LABELS.put("Link opening disabled",R.string.ui_links_3e7fa651b16e);
+        LABELS.put("Check link defaults in Android settings.",R.string.ui_links_5b5cdff56bad);
+        LABELS.put("Android link settings",R.string.ui_links_632869eebf9f);
+        LABELS.put("Choose which YouTube links open in SimpleToob.",R.string.ui_links_653d83fb296e);
+        LABELS.put("Android requires your approval before SimpleToob can open these website links.",R.string.ui_links_7c08eef4a6eb);
+        LABELS.put("Couldn't open Android settings.",R.string.ui_links_91dffe6fab62);
+        LABELS.put("Enable Open supported links, then select the YouTube domains.",R.string.ui_links_afcb79929138);
+        LABELS.put("Not selected",R.string.ui_links_df12aeba9bb9);
+        LABELS.put("If links still open in YouTube, turn off Open supported links for the YouTube app.",R.string.ui_links_ef8b30c8d326);
+        LABELS.put("Clear any existing YouTube default, then choose SimpleToob when opening a link.",R.string.ui_links_f4f8aa65d3fb);
         LABELS.put("Listen",R.string.ui_listen_c518fb);
         LABELS.put("Load comments automatically",R.string.ui_load_comments_automatically_f9dc50);
         LABELS.put("Load more",R.string.ui_load_more_dfe60c);
@@ -390,13 +413,16 @@ final class I18n {
         LABELS.put("Loading\u2026",R.string.ui_loading_33ce41);
         LABELS.put("Loading",R.string.ui_loading_8f26c6);
         LABELS.put("Loading audio\u2026",R.string.ui_loading_audio_011ae4);
+        LABELS.put("Loading available accounts\u2026",R.string.ui_loading_available_accounts_3b62c7);
         LABELS.put("Loading channel\u2026",R.string.ui_loading_channel_9913f4);
         LABELS.put("Loading playlist\u2026",R.string.ui_loading_playlist_0f0b75);
         LABELS.put("Loading, providers and limits",R.string.ui_loading_providers_and_limits_516512);
         LABELS.put("Loading public comments\u2026",R.string.ui_loading_public_comments_3421bc);
         LABELS.put("Loading ratings\u2026",R.string.ui_loading_ratings_8096fb);
+        LABELS.put("Loading saved accounts\u2026",R.string.ui_loading_saved_accounts_a62bc8);
         LABELS.put("Loading saved notifications\u2026",R.string.ui_loading_saved_notifications_927742);
         LABELS.put("Loading video\u2026",R.string.ui_loading_video_be9907);
+        LABELS.put("Loading YouTube channels\u2026",R.string.ui_loading_youtube_channels_dba225);
         LABELS.put(" \u00b7 local",R.string.ui_local_316699);
         LABELS.put("local",R.string.ui_local_939bb4);
         LABELS.put("Local and YouTube playlists",R.string.ui_local_and_youtube_playlists_5e43ac);
@@ -405,6 +431,7 @@ final class I18n {
         LABELS.put(" \u00b7 local edits kept",R.string.ui_local_edits_kept_29e455);
         LABELS.put("Local playlist name",R.string.ui_local_playlist_name_e2612f);
         LABELS.put("Local playlists, saved videos and history stay on this device.",R.string.ui_local_playlists_saved_videos_and_history_stay_on_085a86);
+        LABELS.put("Local playlists, subscriptions and history stay on this device.",R.string.ui_local_playlists_subscriptions_and_history_stay_on_th_715691);
         LABELS.put("Local profiles",R.string.ui_local_profiles_008815);
         LABELS.put("Local profiles and saved data",R.string.ui_local_profiles_and_saved_data_aef30d);
         LABELS.put("long",R.string.ui_long_bd3027);
@@ -571,6 +598,7 @@ final class I18n {
         LABELS.put("Remove local subscription",R.string.ui_remove_local_subscription_28dc14);
         LABELS.put("Remove local subscription?",R.string.ui_remove_local_subscription_ca7c85);
         LABELS.put("Remove optional ratings source",R.string.ui_remove_optional_ratings_source_6b4e83);
+        LABELS.put("Remove saved account?",R.string.ui_remove_saved_account_faf2b0);
         LABELS.put("Remove saved session",R.string.ui_remove_saved_session_d9e024);
         LABELS.put("Remove this app's saved session?",R.string.ui_remove_this_app_s_saved_session_ea2a70);
         LABELS.put("Remove this profile's session?",R.string.ui_remove_this_profile_s_session_734108);
@@ -602,9 +630,11 @@ final class I18n {
         LABELS.put("Save for later",R.string.ui_save_for_later_d88215);
         LABELS.put("Save loaded videos to a local playlist",R.string.ui_save_loaded_videos_to_a_local_playlist_33e342);
         LABELS.put("Saved \u2713",R.string.ui_saved_838a49);
+        LABELS.put("Saved accounts \u00b7 hold an account to remove it",R.string.ui_saved_accounts_hold_an_account_to_remove_it_6a4a50);
         LABELS.put("Saved",R.string.ui_saved_c0ae8f);
         LABELS.put("Saved list updated",R.string.ui_saved_list_updated_fa6e5a);
         LABELS.put("Saved locally",R.string.ui_saved_locally_f7fe28);
+        LABELS.put("Saved on this device",R.string.ui_saved_on_this_device_87222e);
         LABELS.put("Saved order",R.string.ui_saved_order_8d1c95);
         LABELS.put("Saved passwords",R.string.ui_saved_passwords_b3c61c);
         LABELS.put("Saved videos",R.string.ui_saved_videos_34b676);
@@ -639,6 +669,7 @@ final class I18n {
         LABELS.put("Shuffle off",R.string.ui_shuffle_off_e59f97);
         LABELS.put("Shuffle on",R.string.ui_shuffle_on_785728);
         LABELS.put("Sign in",R.string.ui_sign_in_ada2e9);
+        LABELS.put("Sign in again",R.string.ui_sign_in_again_7842ff);
         LABELS.put("Sign in and manage your session",R.string.ui_sign_in_and_manage_your_session_8ce7d0);
         LABELS.put("Sign in / switch account",R.string.ui_sign_in_switch_account_3e93ad);
         LABELS.put("Sign in to see your YouTube recommendations.",R.string.ui_sign_in_to_see_your_youtube_recommendations_cc4b8e);
@@ -688,7 +719,9 @@ final class I18n {
         LABELS.put(" subscriptions",R.string.ui_subscriptions_f55e91);
         LABELS.put("Subscriptions, playlists and automatic intervals",R.string.ui_subscriptions_playlists_and_automatic_intervals_2fac6d);
         LABELS.put("SurfaceView",R.string.ui_surfaceview_4341cb);
+        LABELS.put("Switch account",R.string.ui_switch_account_a28b02);
         LABELS.put("Switch to the original profile and account to open this notification.",R.string.ui_switch_to_the_original_profile_and_account_to_op_f5f047);
+        LABELS.put("Switching account\u2026",R.string.ui_switching_account_258794);
         LABELS.put("system",R.string.ui_system_317f1e);
         LABELS.put("System",R.string.ui_system_bc0792);
         LABELS.put("Temporary queue. Cleared when you close SimpleToob.",R.string.ui_temporary_queue_cleared_when_you_close_simpletoo_a18afd);
@@ -748,8 +781,10 @@ final class I18n {
         LABELS.put("Use RYD estimates; video IDs are sent to the provider.",R.string.ui_use_ryd_estimates_video_ids_are_sent_to_the_prov_5af642);
         LABELS.put("Use square corners instead of rounded buttons.",R.string.ui_use_square_corners_instead_of_rounded_buttons_451abe);
         LABELS.put("Use this account",R.string.ui_use_this_account_d5d543);
+        LABELS.put("Use this account in SimpleToob?",R.string.ui_use_this_account_in_simpletoob_76b9f5);
         LABELS.put("Use two or three columns on larger windows. Compact cards stay in a list.",R.string.ui_use_two_or_three_columns_on_larger_windows_compa_fb061d);
         LABELS.put("Use view counts already supplied with videos.",R.string.ui_use_view_counts_already_supplied_with_videos_e5141b);
+        LABELS.put("Use without an account",R.string.ui_use_without_an_account_c138ea);
         LABELS.put("Verification code",R.string.ui_verification_code_80f2f2);
         LABELS.put("Verify saved session",R.string.ui_verify_saved_session_7dd5a6);
         LABELS.put("Verify your session",R.string.ui_verify_your_session_d8972f);
@@ -827,24 +862,6 @@ final class I18n {
         LABELS.put("YouTube subscription",R.string.ui_youtube_subscription_a671d2);
         LABELS.put("YouTube URL, embed code or video ID",R.string.ui_youtube_url_embed_code_or_video_id_190223);
         LABELS.put("Zoom",R.string.ui_zoom_9b3cbe);
-        LABELS.put("Switch account",R.string.ui_switch_account_a28b02);
-        LABELS.put("Add Google account",R.string.ui_add_google_account_cf3bdb);
-        LABELS.put("Use without an account",R.string.ui_use_without_an_account_c138ea);
-        LABELS.put("Current account",R.string.ui_current_account_bc97ca);
-        LABELS.put("Saved on this device",R.string.ui_saved_on_this_device_87222e);
-        LABELS.put("Loading saved accounts\u2026",R.string.ui_loading_saved_accounts_a62bc8);
-        LABELS.put("Loading YouTube channels\u2026",R.string.ui_loading_youtube_channels_dba225);
-        LABELS.put("Switching account\u2026",R.string.ui_switching_account_258794);
-        LABELS.put("Loading available accounts\u2026",R.string.ui_loading_available_accounts_3b62c7);
-        LABELS.put("Checking the selected channel\u2026",R.string.ui_checking_the_selected_channel_a5e2dc);
-        LABELS.put("Remove saved account?",R.string.ui_remove_saved_account_faf2b0);
-        LABELS.put("Local playlists, subscriptions and history stay on this device.",R.string.ui_local_playlists_subscriptions_and_history_stay_on_th_715691);
-        LABELS.put("Add an account to keep its session on this device.",R.string.ui_add_an_account_to_keep_its_session_on_this_device_0c22aa);
-        LABELS.put("Saved accounts \u00b7 hold an account to remove it",R.string.ui_saved_accounts_hold_an_account_to_remove_it_6a4a50);
-        LABELS.put("Choose a channel to save and use in SimpleToob.",R.string.ui_choose_a_channel_to_save_and_use_in_simpletoob_de1b2d);
-        LABELS.put("Choose the YouTube channel to use in SimpleToob.",R.string.ui_choose_the_youtube_channel_to_use_in_simpletoob_b7b450);
-        LABELS.put("Use this account in SimpleToob?",R.string.ui_use_this_account_in_simpletoob_76b9f5);
-        LABELS.put("Sign in again",R.string.ui_sign_in_again_7842ff);
         // END GENERATED LABELS
     }
     private I18n(){}

@@ -45,6 +45,8 @@
     <string name="ui_account_page_rendering_7420e8" formatted="false">"खाता पेज का रेंडरिंग"</string>
     <string name="ui_account_ready_84a95d" formatted="false">"खाता तैयार है"</string>
     <string name="ui_add_61cc55" formatted="false">"जोड़ें"</string>
+    <string name="ui_add_an_account_to_keep_its_session_on_this_device_0c22aa" formatted="false">"इस डिवाइस पर उसका सत्र रखने के लिए खाता जोड़ें।"</string>
+    <string name="ui_add_google_account_cf3bdb" formatted="false">"Google खाता जोड़ें"</string>
     <string name="ui_add_local_profile_054ba7" formatted="false">"स्थानीय प्रोफ़ाइल जोड़ें"</string>
     <string name="ui_add_to_local_copy_f2829c" formatted="false">"स्थानीय कॉपी में जोड़ें"</string>
     <string name="ui_add_to_playlist_3e241e" formatted="false">"प्लेलिस्ट में जोड़ें"</string>
@@ -55,6 +57,10 @@
     <string name="ui_added_to_youtube_and_local_playlist_667465" formatted="false">"YouTube और स्थानीय प्लेलिस्ट में जोड़ा गया"</string>
     <string name="ui_advance_saved_list_queue_a728dd" formatted="false">"सहेजे गए वीडियो की कतार में आगे बढ़ें"</string>
     <string name="ui_advance_watch_queue_be5b08" formatted="false">"देखने की कतार आगे बढ़ाएँ"</string>
+    <string name="ui_afterburner_389bd2b09766" formatted="false">"चमक की तीव्रता"</string>
+    <string name="ui_afterburner_d3b119e642e3" formatted="false">"Afterburner Tribute"</string>
+    <string name="ui_afterburner_f3437241a9b1" formatted="false">"Afterburner Tribute में कार्बन फ़ाइबर, लाल और नारंगी चमकते किनारे, नीली जेट लपटें और विमानन शैली के आइकन हैं।"</string>
+    <string name="ui_afterburner_f7f158834bb0" formatted="false">"कार्बन फ़ाइबर की तीव्रता"</string>
     <string name="ui_all_d87c44" formatted="false">"सभी"</string>
     <string name="ui_all_settings_942f31" formatted="false">"‹ सभी सेटिंग"</string>
     <string name="ui_allow_refresh_1f344b" formatted="false">"रीफ़्रेश की अनुमति दें"</string>
@@ -129,9 +135,11 @@
     <string name="ui_checking_account_notifications_33fe9f" formatted="false">"खाते की सूचनाएँ जाँची जा रही हैं…"</string>
     <string name="ui_checking_the_account_selected_in_the_sign_in_page_1d9e3a" formatted="false">"साइन-इन पेज पर चुने गए खाते की जाँच की जा रही है।"</string>
     <string name="ui_checking_the_selected_account_09d96d" formatted="false">"चुने हुए खाते की जाँच हो रही है…"</string>
+    <string name="ui_checking_the_selected_channel_a5e2dc" formatted="false">"चुने गए चैनल की जाँच हो रही है…"</string>
     <string name="ui_checking_the_signed_in_account_c368c0" formatted="false">"साइन इन खाते की जाँच हो रही है…"</string>
     <string name="ui_checking_updates_dbb9d5" formatted="false">"अपडेट जाँचे जा रहे हैं…"</string>
     <string name="ui_checks_are_approximate_not_instant_push_up_to_64_c90e66" formatted="false">"सभी सदस्यता चैनल जाँचे जाते हैं, एक समय में अधिकतम दो पेज अनुरोधों के साथ। Android काम रोक दे तो पूरे हुए परिणाम सहेजे जाते हैं। Android या कनेक्शन से पृष्ठभूमि सूचनाओं में देरी हो सकती है।"</string>
+    <string name="ui_choose_a_channel_to_save_and_use_in_simpletoob_de1b2d" formatted="false">"SimpleToob में सहेजने और इस्तेमाल करने के लिए चैनल चुनें।"</string>
     <string name="ui_choose_a_playlist_42a83c" formatted="false">"प्लेलिस्ट चुनें"</string>
     <string name="ui_choose_a_playlist_to_start_listening_b0cc63" formatted="false">"सुनना शुरू करने के लिए प्लेलिस्ट चुनें।"</string>
     <string name="ui_choose_a_youtube_channel_91101f" formatted="false">"YouTube चैनल चुनें"</string>
@@ -143,6 +151,7 @@
     <string name="ui_choose_playlist_654ba2" formatted="false">"प्लेलिस्ट चुनें"</string>
     <string name="ui_choose_saved_videos_or_any_local_imported_playli_268eb7" formatted="false">"सहेजे गए वीडियो या स्थानीय/आयातित प्लेलिस्ट चुनें। खाते की ज़रूरत नहीं है।"</string>
     <string name="ui_choose_simpletoob_in_android_s_supported_link_se_1bfe77" formatted="false">"Android की समर्थित लिंक सेटिंग में SimpleToob चुनें।"</string>
+    <string name="ui_choose_the_youtube_channel_to_use_in_simpletoob_b7b450" formatted="false">"SimpleToob में इस्तेमाल करने के लिए YouTube चैनल चुनें।"</string>
     <string name="ui_choose_your_account_or_channel_and_return_to_you_88428e" formatted="false">"साइन-इन पूरा करने से पहले अपना खाता या चैनल चुनें और YouTube पर वापस आएँ।"</string>
     <string name="ui_chunked_media_transfers_99ad33" formatted="false">"मीडिया का खंडों में स्थानांतरण"</string>
     <string name="ui_classic_gloss_80afe3" formatted="false">"क्लासिक चमक"</string>
@@ -198,6 +207,7 @@
     <string name="ui_create_new_playlist_327b33" formatted="false">"नई प्लेलिस्ट बनाएँ"</string>
     <string name="ui_create_on_youtube_a854d8" formatted="false">"YouTube पर बनाएँ"</string>
     <string name="ui_create_playlist_62c988" formatted="false">"प्लेलिस्ट बनाएँ"</string>
+    <string name="ui_current_account_bc97ca" formatted="false">"वर्तमान खाता"</string>
     <string name="ui_custom_081ae3" formatted="false">"कस्टम"</string>
     <string name="ui_custom_accent_07ebc7" formatted="false">"कस्टम ऐक्सेंट"</string>
     <string name="ui_custom_icon_color_258d5c" formatted="false">"कस्टम आइकन रंग"</string>
@@ -372,6 +382,19 @@
     <string name="ui_like_c7e02c" formatted="false">"पसंद"</string>
     <string name="ui_liked_videos_964f36" formatted="false">"पसंद किए गए वीडियो"</string>
     <string name="ui_likes_e9f009" formatted="false">"पसंद"</string>
+    <string name="ui_links_1798c07ddf64" formatted="false">"किसी ऐप का अपना ब्राउज़र लिंक को उसी ऐप में रख सकता है। लिंक Android को सौंपने के लिए ब्राउज़र में खोलें या शेयर करें इस्तेमाल करें।"</string>
+    <string name="ui_links_1d0f3fd0ec36" formatted="false">"Android लिंक सेटिंग पढ़ी नहीं जा सकीं।"</string>
+    <string name="ui_links_21a0cc73934a" formatted="false">"SimpleToob में खुलता है"</string>
+    <string name="ui_links_3e7fa651b16e" formatted="false">"लिंक खोलना बंद है"</string>
+    <string name="ui_links_5b5cdff56bad" formatted="false">"Android सेटिंग में लिंक के डिफ़ॉल्ट ऐप देखें।"</string>
+    <string name="ui_links_632869eebf9f" formatted="false">"Android लिंक सेटिंग"</string>
+    <string name="ui_links_653d83fb296e" formatted="false">"चुनें कि कौन से YouTube लिंक SimpleToob में खुलें।"</string>
+    <string name="ui_links_7c08eef4a6eb" formatted="false">"इन वेबसाइट लिंक को SimpleToob में खोलने के लिए Android को आपकी अनुमति चाहिए।"</string>
+    <string name="ui_links_91dffe6fab62" formatted="false">"Android सेटिंग खोली नहीं जा सकीं।"</string>
+    <string name="ui_links_afcb79929138" formatted="false">"समर्थित लिंक खोलें चालू करें, फिर YouTube डोमेन चुनें।"</string>
+    <string name="ui_links_df12aeba9bb9" formatted="false">"चुना नहीं गया"</string>
+    <string name="ui_links_ef8b30c8d326" formatted="false">"अगर लिंक अभी भी YouTube में खुलते हैं, तो YouTube ऐप के लिए समर्थित लिंक खोलें बंद करें।"</string>
+    <string name="ui_links_f4f8aa65d3fb" formatted="false">"YouTube के लिए पहले से तय ऐप हटाएँ, फिर लिंक खोलते समय SimpleToob चुनें।"</string>
     <string name="ui_listen_c518fb" formatted="false">"सुनें"</string>
     <string name="ui_load_comments_automatically_f9dc50" formatted="false">"टिप्पणियाँ अपने आप लोड करें"</string>
     <string name="ui_load_more_dfe60c" formatted="false">"और लोड करें"</string>
@@ -380,13 +403,16 @@
     <string name="ui_loading_33ce41" formatted="false">"लोड हो रहा है…"</string>
     <string name="ui_loading_8f26c6" formatted="false">"लोड हो रहा है"</string>
     <string name="ui_loading_audio_011ae4" formatted="false">"ऑडियो लोड हो रहा है…"</string>
+    <string name="ui_loading_available_accounts_3b62c7" formatted="false">"उपलब्ध खाते लोड हो रहे हैं…"</string>
     <string name="ui_loading_channel_9913f4" formatted="false">"चैनल लोड हो रहा है…"</string>
     <string name="ui_loading_playlist_0f0b75" formatted="false">"प्लेलिस्ट लोड हो रही है…"</string>
     <string name="ui_loading_providers_and_limits_516512" formatted="false">"लोडिंग, प्रदाता और सीमाएँ"</string>
     <string name="ui_loading_public_comments_3421bc" formatted="false">"सार्वजनिक टिप्पणियाँ लोड हो रही हैं…"</string>
     <string name="ui_loading_ratings_8096fb" formatted="false">"रेटिंग लोड हो रही हैं…"</string>
+    <string name="ui_loading_saved_accounts_a62bc8" formatted="false">"सहेजे गए खाते लोड हो रहे हैं…"</string>
     <string name="ui_loading_saved_notifications_927742" formatted="false">"सहेजी हुई सूचनाएँ लोड हो रही हैं…"</string>
     <string name="ui_loading_video_be9907" formatted="false">"वीडियो लोड हो रहा है…"</string>
+    <string name="ui_loading_youtube_channels_dba225" formatted="false">"YouTube चैनल लोड हो रहे हैं…"</string>
     <string name="ui_local_316699" formatted="false">" · स्थानीय"</string>
     <string name="ui_local_939bb4" formatted="false">"स्थानीय"</string>
     <string name="ui_local_and_youtube_playlists_5e43ac" formatted="false">"स्थानीय और YouTube प्लेलिस्ट"</string>
@@ -395,6 +421,7 @@
     <string name="ui_local_edits_kept_29e455" formatted="false">" · स्थानीय बदलाव रखे गए"</string>
     <string name="ui_local_playlist_name_e2612f" formatted="false">"स्थानीय प्लेलिस्ट का नाम"</string>
     <string name="ui_local_playlists_saved_videos_and_history_stay_on_085a86" formatted="false">"स्थानीय प्लेलिस्ट, सहेजे गए वीडियो और इतिहास इसी डिवाइस पर रहते हैं।"</string>
+    <string name="ui_local_playlists_subscriptions_and_history_stay_on_th_715691" formatted="false">"स्थानीय प्लेलिस्ट, सदस्यताएँ और इतिहास इस डिवाइस पर बने रहेंगे।"</string>
     <string name="ui_local_profiles_008815" formatted="false">"स्थानीय प्रोफ़ाइल"</string>
     <string name="ui_local_profiles_and_saved_data_aef30d" formatted="false">"स्थानीय प्रोफ़ाइल और सहेजा डेटा"</string>
     <string name="ui_long_bd3027" formatted="false">"लंबा"</string>
@@ -561,6 +588,7 @@
     <string name="ui_remove_local_subscription_28dc14" formatted="false">"स्थानीय सदस्यता हटाएँ"</string>
     <string name="ui_remove_local_subscription_ca7c85" formatted="false">"स्थानीय सदस्यता हटाएँ?"</string>
     <string name="ui_remove_optional_ratings_source_6b4e83" formatted="false">"वैकल्पिक रेटिंग स्रोत हटाएँ"</string>
+    <string name="ui_remove_saved_account_faf2b0" formatted="false">"सहेजा गया खाता हटाएँ?"</string>
     <string name="ui_remove_saved_session_d9e024" formatted="false">"सहेजा गया सत्र हटाएँ"</string>
     <string name="ui_remove_this_app_s_saved_session_ea2a70" formatted="false">"इस ऐप का सहेजा गया सत्र हटाएँ?"</string>
     <string name="ui_remove_this_profile_s_session_734108" formatted="false">"इस प्रोफ़ाइल का सत्र हटाएँ?"</string>
@@ -592,9 +620,11 @@
     <string name="ui_save_for_later_d88215" formatted="false">"बाद के लिए सहेजें"</string>
     <string name="ui_save_loaded_videos_to_a_local_playlist_33e342" formatted="false">"लोड हुए वीडियो स्थानीय प्लेलिस्ट में सहेजें"</string>
     <string name="ui_saved_838a49" formatted="false">"सहेजा गया ✓"</string>
+    <string name="ui_saved_accounts_hold_an_account_to_remove_it_6a4a50" formatted="false">"सहेजे गए खाते · हटाने के लिए खाते को दबाकर रखें"</string>
     <string name="ui_saved_c0ae8f" formatted="false">"सहेजे गए"</string>
     <string name="ui_saved_list_updated_fa6e5a" formatted="false">"सहेजी गई सूची अपडेट हुई"</string>
     <string name="ui_saved_locally_f7fe28" formatted="false">"स्थानीय रूप से सहेजा"</string>
+    <string name="ui_saved_on_this_device_87222e" formatted="false">"इस डिवाइस पर सहेजा गया"</string>
     <string name="ui_saved_order_8d1c95" formatted="false">"सहेजे गए वीडियो का क्रम"</string>
     <string name="ui_saved_passwords_b3c61c" formatted="false">"सेव किए गए पासवर्ड"</string>
     <string name="ui_saved_videos_34b676" formatted="false">"सहेजे गए वीडियो"</string>
@@ -629,6 +659,7 @@
     <string name="ui_shuffle_off_e59f97" formatted="false">"शफ़ल बंद"</string>
     <string name="ui_shuffle_on_785728" formatted="false">"शफ़ल चालू"</string>
     <string name="ui_sign_in_ada2e9" formatted="false">"साइन इन"</string>
+    <string name="ui_sign_in_again_7842ff" formatted="false">"फिर से साइन इन करें"</string>
     <string name="ui_sign_in_and_manage_your_session_8ce7d0" formatted="false">"साइन इन करके सत्र सँभालें"</string>
     <string name="ui_sign_in_switch_account_3e93ad" formatted="false">"साइन इन / खाता बदलें"</string>
     <string name="ui_sign_in_to_see_your_youtube_recommendations_cc4b8e" formatted="false">"YouTube सुझाव देखने के लिए साइन इन करें।"</string>
@@ -678,7 +709,9 @@
     <string name="ui_subscriptions_f55e91" formatted="false">" सदस्यताएँ"</string>
     <string name="ui_subscriptions_playlists_and_automatic_intervals_2fac6d" formatted="false">"सदस्यताएँ, प्लेलिस्ट और स्वचालित अंतराल"</string>
     <string name="ui_surfaceview_4341cb" formatted="false">"SurfaceView"</string>
+    <string name="ui_switch_account_a28b02" formatted="false">"खाता बदलें"</string>
     <string name="ui_switch_to_the_original_profile_and_account_to_op_f5f047" formatted="false">"यह सूचना खोलने के लिए मूल प्रोफ़ाइल और खाते पर लौटें।"</string>
+    <string name="ui_switching_account_258794" formatted="false">"खाता बदला जा रहा है…"</string>
     <string name="ui_system_317f1e" formatted="false">"सिस्टम"</string>
     <string name="ui_system_bc0792" formatted="false">"सिस्टम"</string>
     <string name="ui_temporary_queue_cleared_when_you_close_simpletoo_a18afd" formatted="false">"अस्थायी कतार। SimpleToob बंद करने पर साफ़ हो जाती है।"</string>
@@ -738,8 +771,10 @@
     <string name="ui_use_ryd_estimates_video_ids_are_sent_to_the_prov_5af642" formatted="false">"RYD अनुमान लें; वीडियो आईडी प्रदाता को भेजी जाती है।"</string>
     <string name="ui_use_square_corners_instead_of_rounded_buttons_451abe" formatted="false">"गोल कोनों की जगह चौकोर कोने रखें।"</string>
     <string name="ui_use_this_account_d5d543" formatted="false">"यह खाता इस्तेमाल करें"</string>
+    <string name="ui_use_this_account_in_simpletoob_76b9f5" formatted="false">"SimpleToob में इस खाते का इस्तेमाल करें?"</string>
     <string name="ui_use_two_or_three_columns_on_larger_windows_compa_fb061d" formatted="false">"बड़ी विंडो में दो या तीन कॉलम रखें। छोटे कार्ड सूची में रहते हैं।"</string>
     <string name="ui_use_view_counts_already_supplied_with_videos_e5141b" formatted="false">"वीडियो के साथ मिली संख्या का उपयोग करें।"</string>
+    <string name="ui_use_without_an_account_c138ea" formatted="false">"बिना खाते के इस्तेमाल करें"</string>
     <string name="ui_verification_code_80f2f2" formatted="false">"पुष्टि करने का कोड"</string>
     <string name="ui_verify_saved_session_7dd5a6" formatted="false">"सहेजा गया सत्र सत्यापित करें"</string>
     <string name="ui_verify_your_session_d8972f" formatted="false">"अपना सत्र सत्यापित करें"</string>
@@ -817,22 +852,4 @@
     <string name="ui_youtube_subscription_a671d2" formatted="false">"YouTube सदस्यता"</string>
     <string name="ui_youtube_url_embed_code_or_video_id_190223" formatted="false">"YouTube URL, एम्बेड कोड या वीडियो आईडी"</string>
     <string name="ui_zoom_9b3cbe" formatted="false">"ज़ूम"</string>
-    <string name="ui_switch_account_a28b02" formatted="false">"खाता बदलें"</string>
-    <string name="ui_add_google_account_cf3bdb" formatted="false">"Google खाता जोड़ें"</string>
-    <string name="ui_use_without_an_account_c138ea" formatted="false">"बिना खाते के इस्तेमाल करें"</string>
-    <string name="ui_current_account_bc97ca" formatted="false">"वर्तमान खाता"</string>
-    <string name="ui_saved_on_this_device_87222e" formatted="false">"इस डिवाइस पर सहेजा गया"</string>
-    <string name="ui_loading_saved_accounts_a62bc8" formatted="false">"सहेजे गए खाते लोड हो रहे हैं…"</string>
-    <string name="ui_loading_youtube_channels_dba225" formatted="false">"YouTube चैनल लोड हो रहे हैं…"</string>
-    <string name="ui_switching_account_258794" formatted="false">"खाता बदला जा रहा है…"</string>
-    <string name="ui_loading_available_accounts_3b62c7" formatted="false">"उपलब्ध खाते लोड हो रहे हैं…"</string>
-    <string name="ui_checking_the_selected_channel_a5e2dc" formatted="false">"चुने गए चैनल की जाँच हो रही है…"</string>
-    <string name="ui_remove_saved_account_faf2b0" formatted="false">"सहेजा गया खाता हटाएँ?"</string>
-    <string name="ui_local_playlists_subscriptions_and_history_stay_on_th_715691" formatted="false">"स्थानीय प्लेलिस्ट, सदस्यताएँ और इतिहास इस डिवाइस पर बने रहेंगे।"</string>
-    <string name="ui_add_an_account_to_keep_its_session_on_this_device_0c22aa" formatted="false">"इस डिवाइस पर उसका सत्र रखने के लिए खाता जोड़ें।"</string>
-    <string name="ui_saved_accounts_hold_an_account_to_remove_it_6a4a50" formatted="false">"सहेजे गए खाते · हटाने के लिए खाते को दबाकर रखें"</string>
-    <string name="ui_choose_a_channel_to_save_and_use_in_simpletoob_de1b2d" formatted="false">"SimpleToob में सहेजने और इस्तेमाल करने के लिए चैनल चुनें।"</string>
-    <string name="ui_choose_the_youtube_channel_to_use_in_simpletoob_b7b450" formatted="false">"SimpleToob में इस्तेमाल करने के लिए YouTube चैनल चुनें।"</string>
-    <string name="ui_use_this_account_in_simpletoob_76b9f5" formatted="false">"SimpleToob में इस खाते का इस्तेमाल करें?"</string>
-    <string name="ui_sign_in_again_7842ff" formatted="false">"फिर से साइन इन करें"</string>
 </resources>

@@ -68,9 +68,9 @@ public final class WebSessionActivity extends BaseActivity {
                 ready.setVisibility(View.GONE);page.setVisibility(View.VISIBLE);progress.setVisibility(View.VISIBLE);updateSite(url,"");
             }
             @Override public void finished(WebView page,String url){
-                lastBrowserPage=url;if(nativeMode)return;progress.setVisibility(View.INVISIBLE);updateSite(url,"");
+                lastBrowserPage=url;if(nativeMode||checking)return;progress.setVisibility(View.INVISIBLE);updateSite(url,"");
             }
-            @Override public void progress(WebView page,int percent){if(!nativeMode){progress.setProgress(percent);progress.setVisibility(percent>=100?View.INVISIBLE:View.VISIBLE);}}
+            @Override public void progress(WebView page,int percent){if(!nativeMode&&!checking){progress.setProgress(percent);progress.setVisibility(percent>=100?View.INVISIBLE:View.VISIBLE);}}
             @Override public void issue(WebView page,String error){if(!nativeMode){progress.setVisibility(View.INVISIBLE);updateSite(page.getUrl(),error);}}
             @Override public void closed(boolean mainWindow){
                 if(!mainWindow)return;
@@ -104,10 +104,11 @@ public final class WebSessionActivity extends BaseActivity {
         if(login==null){startActivity(new Intent(this,WebSessionActivity.class).putExtra("url",AccountRoutes.SIGN_IN));finish();return;}
         if(!sameAccount()){updateSite(lastBrowserPage,"The selected account changed. Reopen this window.");return;}
         if(pending!=null){saveAccount();return;}
+        if(nativeMode&&menu!=null){if(!menu.fresh()){requestChoices();return;}if(menu.choices.size()==1)choose(menu,menu.choices.get(0),true);return;}
         if(rendererLost){navigate(AccountRoutes.SIGN_IN);return;}requestChoices();
     }
     private void requestChoices(){
-        if(menu!=null&&!checking){showChoices(menu);return;}
+        if(menu!=null&&!checking&&menu.fresh()){showChoices(menu);return;}if(menu!=null&&!menu.fresh())showBrowser();
         verify(true);
     }
     private void verify(boolean manual){
@@ -119,48 +120,69 @@ public final class WebSessionActivity extends BaseActivity {
             if(browserClosed){progress.setVisibility(View.INVISIBLE);useAccount.setEnabled(true);useAccount.setText(tx("Retry"));updateSite(url,"The sign-in window closed before a YouTube session was available. Tap Retry to reopen it.");}
             else if(manual)updateSite(url,"Finish Google's sign-in steps first. Passwords and security checks are handled by the page.");return;
         }
-        trace("verify-start",page,url,1);checking=true;pending=null;nativeMode=true;ready.setVisibility(View.GONE);choices.setVisibility(View.VISIBLE);choices.bringToFront();choiceNote.setText(tx("Loading available accounts…"));choiceList.setAdapter(null);if(browser!=null){browser.setVisibility(View.INVISIBLE);browser.pause();}useAccount.setEnabled(false);useAccount.setText(tr(R.string.ui_checking_account_d9e59d));progress.setVisibility(View.VISIBLE);final int attempt=++generation;
+        trace("verify-start",page,url,1);checking=true;pending=null;useAccount.setEnabled(false);useAccount.setText(tr(R.string.ui_checking_account_d9e59d));progress.setVisibility(View.VISIBLE);final int attempt=++generation;
         Integer explicit=null;try{explicit=YoutubeAccountProtocol.urlAccount(url);}catch(Exception ignored){}final Integer hint=explicit;
         // Google can finish its work without navigating the top-level window to YouTube.
         // Only the explicit Finish action inspects the scoped cookie store;
         // only a verified identity can reach the account confirmation/save path.
-        if(page==null||!LoginNavigation.selectionContext(url)){dispatchVerification(attempt,null,hint,manual);return;}
-        final Runnable fallback=()->dispatchVerification(attempt,null,hint,manual);
+        if(page==null||!LoginNavigation.selectionContext(url)){dispatchVerification(attempt,null,hint,null,manual);return;}
+        final Runnable fallback=()->dispatchVerification(attempt,null,hint,null,manual);
         // Read only the selected YouTube account metadata. No credentials, form fields or synthetic clicks.
-        String script="(()=>{const g=window.ytcfg;const old=(window.yt||{}).config_||{};if(!g&&!Object.keys(old).length)return null;const get=k=>g?(g.get?g.get(k):(g.data_||{})[k]):old[k];return JSON.stringify({account:get('SESSION_INDEX'),delegated:get('DELEGATED_SESSION_ID')||'',loggedIn:get('LOGGED_IN')});})()";
+        String script="""
+            (()=>{
+                const g=window.ytcfg,old=(window.yt||{}).config_||{};
+                if(!g&&!Object.keys(old).length)return null;
+                const get=k=>g?(g.get?g.get(k):(g.data_||{})[k]):old[k];
+                const context=get('INNERTUBE_CONTEXT'),user=(context||{}).user||{};
+                return JSON.stringify({account:get('SESSION_INDEX'),delegated:get('DELEGATED_SESSION_ID')||user.onBehalfOfUser||'',
+                    loggedIn:get('LOGGED_IN'),context:context||null,visitor:get('VISITOR_DATA')||'',identity:get('ID_TOKEN')||'',agent:navigator.userAgent});
+            })()
+            """;
         final boolean[] dispatched={false};Runnable once=()->{if(!dispatched[0]){dispatched[0]=true;fallback.run();}};
         try{page.evaluateJavascript(script,result->{
-            if(attempt!=generation||dispatched[0])return;dispatched[0]=true;YoutubeAccountProtocol.Session selection=null;
-            try{Object value=new JSONArray("["+result+"]").opt(0);if(value instanceof String){JSONObject meta=new JSONObject((String)value);if(meta.has("loggedIn")&&!meta.optBoolean("loggedIn",true))throw new JSONException("Signed out");if(meta.has("account")&&!meta.isNull("account"))selection=YoutubeAccountProtocol.pageSelection(meta,url,login.browser.cookies.get("https://www.youtube.com/"));}}
-            catch(Exception invalid){checkFailure(attempt,"YouTube hasn't confirmed the selected account. Finish selecting it, then retry.",manual);return;}
-            dispatchVerification(attempt,selection,hint,manual);
+            if(attempt!=generation||!checking||dispatched[0])return;dispatched[0]=true;
+            try{
+                if(result!=null&&result.length()>1024*1024)throw new JSONException("Page context too large");
+                Object value=new JSONArray("["+result+"]").opt(0);JSONObject config=null;YoutubeAccountProtocol.Session selection=null;
+                if(value instanceof String){
+                    JSONObject meta=new JSONObject((String)value);JSONObject context=meta.optJSONObject("context"),client=context==null?null:context.optJSONObject("client");
+                    if(meta.has("loggedIn")&&!meta.isNull("loggedIn")&&!meta.optBoolean("loggedIn",true))throw new AccountBootstrap.Failure(AccountBootstrap.Fault.SIGNED_OUT);
+                    if(client!=null&&Arrays.asList("WEB","MWEB").contains(client.optString("clientName"))&&(meta.has("account")&&!meta.isNull("account")||hint!=null)){
+                        config=AccountBootstrap.browserConfig(meta,url);selection=AccountBootstrap.selection("",config);
+                    }else if(meta.has("account")&&!meta.isNull("account"))selection=YoutubeAccountProtocol.pageSelection(meta,url,"");
+                    if(selection!=null)selection=new YoutubeAccountProtocol.Session("",selection.account,selection.delegated,true,"",meta.optString("agent",""),"");
+                }
+                dispatchVerification(attempt,selection,hint,config,manual);
+            }catch(Exception invalid){String code=LoginTrace.failure(LoginTrace.Check.PAGE_METADATA,invalid);checkFailure(attempt,"Couldn't read the selected account from YouTube. ["+code+"]",manual);}
         });}catch(RuntimeException unavailable){once.run();}
-        events.postDelayed(()->{if(attempt==generation)once.run();},1000);
+        events.postDelayed(()->{if(attempt==generation&&checking)once.run();},2000);
     }
-    private void dispatchVerification(int attempt,YoutubeAccountProtocol.Session selected,Integer hint,boolean manual){
+    private void dispatchVerification(int attempt,YoutubeAccountProtocol.Session selected,Integer hint,JSONObject pageConfig,boolean manual){
         if(attempt!=generation||!checking)return;
         verification=work(app.login,()->{
             YoutubeAccountProtocol.Session seed=selected==null?new YoutubeAccountProtocol.Session("",hint==null?0:hint,"",false):selected;
-            YoutubeAccountProtocol.Session candidate=app.browserEngine.candidate(login,seed);
-            return new YoutubeWebClient(app.sessions,app.prefs).browserPin(profile,revision).inspectBrowserMenu(candidate,hint);
+            YoutubeAccountProtocol.Session candidate=LoginTrace.check(LoginTrace.Check.COOKIE_SNAPSHOT,()->app.browserEngine.candidate(login,seed));
+            LoginTrace.record("session-snapshot",null,0,candidate.selection?1:0);
+            return new YoutubeWebClient(app.sessions,app.prefs).browserPin(profile,revision).inspectBrowserMenu(candidate,hint,pageConfig);
         },result->{
-            if(attempt!=generation||!sameAccount())return;checking=false;showChoices(result);
+            if(attempt!=generation||!checking||!sameAccount())return;checking=false;showChoices(result);
         },failure->checkFailure(attempt,failure,manual));
     }
     private void showChoices(YoutubeWebClient.AccountMenu result){
-        menu=result;pending=null;nativeMode=true;ready.setVisibility(View.GONE);choices.setVisibility(View.VISIBLE);choices.bringToFront();choiceNote.setText(tx("Choose the YouTube channel to use in SimpleToob."));List<AccountSwitcherActivity.Row> rows=new ArrayList<>();for(AccountChoices.Choice choice:result.choices)rows.add(new AccountSwitcherActivity.Row(choice.name,choice.subtitle,choice.avatar,choice.selected));choiceList.setEnabled(true);choiceList.setAdapter(AccountSwitcherActivity.adapter(this,rows));choiceList.setOnItemClickListener((parent,view,position,id)->choose(result,result.choices.get(position)));progress.setVisibility(View.INVISIBLE);useAccount.setEnabled(false);useAccount.setText(tx("Choose an account"));updateSite(null,"Choose an account");
+        menu=result;pending=null;nativeMode=true;if(browser!=null){browser.setVisibility(View.INVISIBLE);browser.pause();}ready.setVisibility(View.GONE);choices.setVisibility(View.VISIBLE);choices.bringToFront();choiceNote.setText(tx("Choose the YouTube channel to use in SimpleToob."));List<AccountSwitcherActivity.Row> rows=new ArrayList<>();for(AccountChoices.Choice choice:result.choices)rows.add(new AccountSwitcherActivity.Row(choice.name,choice.subtitle,choice.avatar,choice.selected));choiceList.setEnabled(true);choiceList.setAdapter(AccountSwitcherActivity.adapter(this,rows));choiceList.setOnItemClickListener((parent,view,position,id)->choose(result,result.choices.get(position)));progress.setVisibility(View.INVISIBLE);useAccount.setEnabled(result.choices.size()==1);useAccount.setText(tx(result.choices.size()==1?"Use this account":"Choose an account"));updateSite(null,"Choose an account");
     }
-    private void choose(YoutubeWebClient.AccountMenu result,AccountChoices.Choice choice){
-        if(checking||saving||!sameAccount())return;checking=true;choiceList.setEnabled(false);choiceNote.setText(tx("Checking the selected channel…"));progress.setVisibility(View.VISIBLE);int attempt=++generation;
-        verification=work(app.login,()->new YoutubeWebClient(app.sessions,app.prefs).pin(profile,revision).inspectChoice(result,choice),verified->{if(attempt!=generation||!sameAccount())return;checking=false;pending=verified;checkedAt=android.os.SystemClock.elapsedRealtime();choiceList.setEnabled(true);choices.setVisibility(View.GONE);ready.setVisibility(View.VISIBLE);ready.bringToFront();accountName.setText(verified.identity.name);note.setText(tx("Use this account in SimpleToob?"));app.avatars.image(verified.identity.avatar,avatar,ui.muted);progress.setVisibility(View.INVISIBLE);useAccount.setEnabled(true);useAccount.setText(tr(R.string.ui_use_this_account_d5d543));trace("verify-ready",currentBrowser(),lastBrowserPage,0);updateSite(null,"Account ready");},failure->{choiceList.setEnabled(true);checkFailure(attempt,failure,true);});
+    private void choose(YoutubeWebClient.AccountMenu result,AccountChoices.Choice choice){choose(result,choice,false);}
+    private void choose(YoutubeWebClient.AccountMenu result,AccountChoices.Choice choice,boolean confirmWhenVerified){
+        if(checking||saving||!sameAccount())return;checking=true;choiceList.setEnabled(false);useAccount.setEnabled(false);choiceNote.setText(tx("Checking the selected channel…"));progress.setVisibility(View.VISIBLE);int attempt=++generation;
+        verification=work(app.login,()->new YoutubeWebClient(app.sessions,app.prefs).browserPin(profile,revision).inspectChoice(result,choice),verified->{if(attempt!=generation||!checking||!sameAccount())return;checking=false;pending=verified;checkedAt=android.os.SystemClock.elapsedRealtime();choiceList.setEnabled(true);choices.setVisibility(View.GONE);ready.setVisibility(View.VISIBLE);ready.bringToFront();accountName.setText(verified.identity.name);note.setText(tx("Use this account in SimpleToob?"));app.avatars.image(verified.identity.avatar,avatar,ui.muted);progress.setVisibility(View.INVISIBLE);useAccount.setEnabled(true);useAccount.setText(tr(R.string.ui_use_this_account_d5d543));trace("verify-ready",currentBrowser(),lastBrowserPage,0);updateSite(null,"Account ready");if(confirmWhenVerified)saveAccount();},failure->{choiceList.setEnabled(true);checkFailure(attempt,failure,true);});
     }
-    private void checkFailure(int attempt,String failure,boolean manual){if(attempt!=generation)return;trace("verify-failed",currentBrowser(),lastBrowserPage,0);checking=false;progress.setVisibility(View.INVISIBLE);if(nativeMode)choiceNote.setText(tx(failure));useAccount.setEnabled(menu==null);useAccount.setText(tx(menu==null?"Try again":"Choose an account"));updateSite(currentBrowser()==null?lastBrowserPage:currentBrowser().getUrl(),failure);}
+    private void checkFailure(int attempt,String failure,boolean manual){if(attempt!=generation||!checking)return;trace("verify-failed",currentBrowser(),lastBrowserPage,0);checking=false;progress.setVisibility(View.INVISIBLE);if(nativeMode)choiceNote.setText(tx(failure));useAccount.setEnabled(menu==null||menu.choices.size()==1);useAccount.setText(tx(menu==null?"Try again":menu.choices.size()==1?"Use this account":"Choose an account"));updateSite(currentBrowser()==null?lastBrowserPage:currentBrowser().getUrl(),failure);}
     private void saveAccount(){
         if(pending==null||saving)return;if(android.os.SystemClock.elapsedRealtime()-checkedAt>120000){pending=null;showChoices(menu);return;}
         trace("account-save-start",currentBrowser(),lastBrowserPage,0);saving=true;useAccount.setEnabled(false);progress.setVisibility(View.VISIBLE);YoutubeWebClient.BrowserAccount selected=pending;String oldOwner=app.sessions.owner();
         work(app.login,()->{
             YoutubeAccountProtocol.Session fresh=selected.session;
-            if(!app.sessions.saveVerified(profile,revision,fresh,selected.identity))throw new YoutubeRepository.ApiException("Account changed during verification; retry.");
+            LoginTrace.check(LoginTrace.Check.SAVE_SESSION,()->{if(!app.sessions.saveVerified(profile,revision,fresh,selected.identity))throw new YoutubeRepository.ApiException("Account changed during verification; retry.");return true;});
             login.committed=fresh.browserProfile.equals(login.browser.name);app.web.invalidate();return selected.identity;
         },identity->{trace("account-save-complete",currentBrowser(),lastBrowserPage,0);saving=false;toast(tr(R.string.ui_signed_in_as_1_s_aff3e2,identity.name));app.imports.accountSelected(!oldOwner.equals(app.sessions.owner()));finish();},failure->{saving=false;useAccount.setEnabled(true);progress.setVisibility(View.INVISIBLE);note.setText(failure);});
     }

@@ -8,6 +8,8 @@ import org.json.*;
 /** Native choices from YouTube's own account-switcher response, never page titles.
  * Website shape: https://github.com/LuanRT/YouTube.js/blob/main/src/parser/classes/AccountItem.ts */
 final class AccountChoices {
+    enum Fault { CHOICE_EXPIRED, CHANNEL_MISMATCH, CHANNEL_DISABLED, ACCOUNT_MISMATCH, ACCOUNT_LIST_UNRECOGNIZED }
+    static final class Failure extends JSONException {final Fault fault;Failure(Fault fault){super(fault.name());this.fault=fault;}}
     static final class Choice {
         final String id,name,subtitle,avatar,marker,channel,delegated,signin;final int account;final boolean selected;
         Choice(String id,String name,String subtitle,String avatar,String marker,String channel,int account,String delegated,boolean selected,String signin){this.id=id;this.name=name;this.subtitle=subtitle;this.avatar=avatar;this.marker=marker;this.channel=channel;this.account=account;this.delegated=delegated;this.selected=selected;this.signin=signin;}
@@ -19,31 +21,72 @@ final class AccountChoices {
         }
     }
     static List<Choice> parse(JSONObject data,YoutubeAccountProtocol.Session base)throws Exception{
-        List<JSONObject> sections=WebJson.objects(data,"accountItemSectionRenderer");
-        if(sections.isEmpty())sections=WebJson.objects(data,"accountItemSection");
-        if(sections.isEmpty())sections=Collections.singletonList(data);
-        LinkedHashMap<String,Choice> out=new LinkedHashMap<>();
+        List<JSONObject> sections=sections(data);if(sections.isEmpty())sections=Collections.singletonList(data);
+        LinkedHashMap<String,Choice> out=new LinkedHashMap<>();Set<JSONObject> grouped=Collections.newSetFromMap(new IdentityHashMap<>());
         for(JSONObject section:sections){
-            boolean currentGroup=false;for(JSONObject row:items(section))if(row.optBoolean("isSelected"))currentGroup=true;
-            for(JSONObject row:items(section)){
-                if(row.optBoolean("isDisabled"))continue;String name=WebJson.text(row.opt("accountName"));if(name.isEmpty())continue;
-                Integer index=index(row);if(index==null&&(sections.size()==1||currentGroup))index=base.account;if(index==null||index<0)continue;
-                boolean selected=row.optBoolean("isSelected")&&index==base.account;String marker=marker(row),page=page(row),channel=channel(row);
-                String delegate=selected?base.delegated:page;
-                if(!selected&&marker.isEmpty()&&channel.isEmpty())continue;
-                String id=index+"|"+marker+"|"+channel;String subtitle=WebJson.text(row.opt("channelHandle"));if(subtitle.isEmpty())subtitle=WebJson.text(row.opt("accountByline"));
-                out.putIfAbsent(id,new Choice(id,name,subtitle,AccountCollections.thumbnail(row.opt("accountPhoto")),marker,channel,index,delegate,selected,signin(row)));
-            }
+            JSONObject header=section.optJSONObject("header");Integer group=header==null?null:index(header);
+            // This request lists channels belonging to the selected Google account. Sections
+            // may group channels by role; an unmarked section is not another Google account.
+            for(JSONObject row:items(section)){grouped.add(row);add(out,row,base,group);}
         }
+        for(JSONObject row:items(data))if(!grouped.contains(row))add(out,row,base,null);
         if(out.isEmpty()){
             String name=YoutubeAccountProtocol.selectedName(data);
             if(!name.isEmpty()&&items(data).isEmpty()){AccountCollections.Identity identity=AccountCollections.identity(data,base.delegated);out.put("current",new Choice("current",name,"",identity.avatar,"",identity.channel,base.account,base.delegated,true,""));}
         }
         return new ArrayList<>(out.values());
     }
-    private static List<JSONObject> items(Object data){List<JSONObject> out=new ArrayList<>();out.addAll(WebJson.objects(data,"accountItem"));out.addAll(WebJson.objects(data,"accountItemRenderer"));return out;}
+    private static void add(Map<String,Choice> out,JSONObject row,YoutubeAccountProtocol.Session base,Integer group)throws Exception{
+        if(row.optBoolean("isDisabled"))return;String name=WebJson.text(row.opt("accountName"));if(name.isEmpty())return;
+        Integer index=index(row);if(index==null)index=group==null?base.account:group;if(index<0)return;
+        boolean selected=row.optBoolean("isSelected")&&index==base.account;String marker=marker(row),page=page(row),channel=channel(row);
+        String delegate=selected?base.delegated:page;if(!selected&&marker.isEmpty()&&channel.isEmpty())return;
+        String id=index+"|"+marker+"|"+channel,subtitle=WebJson.text(row.opt("channelHandle"));if(subtitle.isEmpty())subtitle=WebJson.text(row.opt("accountByline"));
+        out.putIfAbsent(id,new Choice(id,name,subtitle,AccountCollections.thumbnail(row.opt("accountPhoto")),marker,channel,index,delegate,selected,signin(row)));
+    }
+    private static List<JSONObject> sections(Object data){List<JSONObject> out=WebJson.objects(data,"accountItemSectionRenderer");if(out.isEmpty())out=WebJson.objects(data,"accountItemSection");return out;}
+    static List<JSONObject> items(Object data){
+        List<JSONObject> out=new ArrayList<>();Set<JSONObject> seen=Collections.newSetFromMap(new IdentityHashMap<>());
+        for(String key:new String[]{"accountItem","accountItemRenderer"})for(JSONObject row:WebJson.objects(data,key))if(seen.add(row))out.add(row);
+        List<JSONObject> holders=sections(data);if(data instanceof JSONObject&&((JSONObject)data).optJSONArray("contents")!=null)holders.add((JSONObject)data);
+        for(JSONObject section:holders){JSONArray contents=section.optJSONArray("contents");if(contents!=null)for(int i=0;i<contents.length();i++){JSONObject row=contents.optJSONObject(i);if(row!=null&&row.has("accountName")&&row.has("accountPhoto")&&(row.has("isSelected")||row.has("hasChannel"))&&seen.add(row))out.add(row);}}
+        return out;
+    }
+    interface Reader {JSONObject accounts()throws Exception;boolean mobile();void desktop()throws Exception;JSONObject current()throws Exception;}
+    static final class Lookup {final JSONObject response;final List<Choice> choices;Lookup(JSONObject data,List<Choice> choices){response=data;this.choices=choices;}}
+    static Lookup load(Reader reader,YoutubeAccountProtocol.Session base)throws Exception{
+        JSONObject data=reader.accounts();signedIn(data);List<Choice> choices=parse(data,base);shape(data,choices.size());
+        if((choices.isEmpty()||YoutubeAccountProtocol.selectedName(data).isEmpty())&&reader.mobile()){
+            LoginTrace.record("account-list-web-fallback",null,0,1);
+            try{reader.desktop();JSONObject web=reader.accounts();signedIn(web);data=web;choices=parse(data,base);shape(data,choices.size());}
+            catch(Exception error){if(error instanceof AccountBootstrap.Failure&&((AccountBootstrap.Failure)error).fault==AccountBootstrap.Fault.SIGNED_OUT)throw error;LoginTrace.failure(LoginTrace.Check.ACCOUNT_LIST,error);}
+        }
+        if(choices.isEmpty()||YoutubeAccountProtocol.selectedName(data).isEmpty()){
+            LoginTrace.record("account-current-fallback",null,0,1);
+            JSONObject current=reader.current();signedIn(current);attachCurrent(data,current,base);choices=parse(data,base);shape(data,choices.size());
+        }
+        if(choices.isEmpty())throw new Failure(Fault.ACCOUNT_LIST_UNRECOGNIZED);return new Lookup(data,choices);
+    }
+    private static void signedIn(JSONObject data)throws Exception{JSONObject context=data.optJSONObject("responseContext"),web=context==null?null:context.optJSONObject("mainAppWebResponseContext");if(web!=null&&web.optBoolean("loggedOut"))throw new AccountBootstrap.Failure(AccountBootstrap.Fault.SIGNED_OUT);if(data.has("error"))throw new Failure(Fault.ACCOUNT_LIST_UNRECOGNIZED);}
+    static boolean attachCurrent(JSONObject data,JSONObject menu,YoutubeAccountProtocol.Session base)throws Exception{
+        JSONObject header=null;String current="";
+        for(JSONObject candidate:WebJson.objects(menu,"activeAccountHeaderRenderer")){
+            String channel=channel(candidate);if(candidate.optBoolean("isDisabled")||WebJson.text(candidate.opt("accountName")).isEmpty()||channel.isEmpty())continue;
+            if(header!=null&&!current.equals(channel))return false;header=candidate;current=channel;
+        }
+        if(header==null)return false;
+        JSONObject match=null;for(JSONObject row:items(data)){Integer account=index(row);if((account==null||account==base.account)&&current.equals(channel(row))){if(row.optBoolean("isDisabled"))throw new Failure(Fault.CHANNEL_DISABLED);if(match!=null&&!marker(match).equals(marker(row)))return false;match=row;}}
+        if(match!=null){match.put("isSelected",true);return true;}
+        JSONObject row=new JSONObject(header.toString()).put("isSelected",true).put("multiUserSessionIndex",base.account);
+        data.put("simpletoobCurrentAccount",new JSONObject().put("accountItem",row));return true;
+    }
+    private static void shape(JSONObject data,int choices){int flags=(data.has("responseContext")?1:0)|(data.has("actions")?2:0)|(data.has("contents")?4:0)|(!items(data).isEmpty()?8:0)|(!sections(data).isEmpty()?16:0)|(!WebJson.objects(data,"activeAccountHeaderRenderer").isEmpty()?32:0);LoginTrace.record("account-list-shape",null,0,flags);LoginTrace.record("account-list-rows",null,0,items(data).size());LoginTrace.record("account-list-choices",null,0,choices);}
     static JSONObject selected(Object data){JSONObject selected=null;for(JSONObject item:items(data))if(item.optBoolean("isSelected")&&!item.optBoolean("isDisabled")){if(selected!=null&&!marker(selected).equals(marker(item)))return null;selected=item;}return selected;}
     static String selectedMarker(Object data){JSONObject row=selected(data);return row==null?"":marker(row);}
+    static AccountCollections.Identity currentIdentity(JSONObject data,Choice choice,YoutubeAccountProtocol.Session session)throws Exception{
+        AccountCollections.Identity identity=AccountCollections.identity(data,session.delegated);
+        if(!choice.selected||identity.name.isEmpty()||!choice.matches(data,identity))throw new Failure(Fault.CHANNEL_MISMATCH);return identity;
+    }
     static String marker(JSONObject row){String id=page(row);if(!id.isEmpty())return "identity:"+id;String channel=channel(row);return channel.isEmpty()?"":"channel:"+channel;}
     static String page(JSONObject row){
         for(JSONObject token:WebJson.objects(row,"pageIdToken")){String value=token.optString("pageId");if(value.matches("[0-9]{1,40}"))return value;}

@@ -45,6 +45,8 @@
     <string name="ui_account_page_rendering_7420e8" formatted="false">"账号页面渲染"</string>
     <string name="ui_account_ready_84a95d" formatted="false">"账号已就绪"</string>
     <string name="ui_add_61cc55" formatted="false">"添加"</string>
+    <string name="ui_add_an_account_to_keep_its_session_on_this_device_0c22aa" formatted="false">"添加账号，将登录会话保存在此设备上。"</string>
+    <string name="ui_add_google_account_cf3bdb" formatted="false">"添加 Google 账号"</string>
     <string name="ui_add_local_profile_054ba7" formatted="false">"添加本地个人资料"</string>
     <string name="ui_add_to_local_copy_f2829c" formatted="false">"添加到本地副本"</string>
     <string name="ui_add_to_playlist_3e241e" formatted="false">"添加到播放列表"</string>
@@ -55,6 +57,10 @@
     <string name="ui_added_to_youtube_and_local_playlist_667465" formatted="false">"已添加到YouTube和本地播放列表"</string>
     <string name="ui_advance_saved_list_queue_a728dd" formatted="false">"自动播放下一个已保存视频"</string>
     <string name="ui_advance_watch_queue_be5b08" formatted="false">"自动播放待播队列"</string>
+    <string name="ui_afterburner_389bd2b09766" formatted="false">"发光强度"</string>
+    <string name="ui_afterburner_d3b119e642e3" formatted="false">"Afterburner Tribute"</string>
+    <string name="ui_afterburner_f3437241a9b1" formatted="false">"Afterburner Tribute 采用碳纤维纹理、红橙色发光边框、蓝色尾焰点缀和航空风格图标。"</string>
+    <string name="ui_afterburner_f7f158834bb0" formatted="false">"碳纤维纹理强度"</string>
     <string name="ui_all_d87c44" formatted="false">"全部"</string>
     <string name="ui_all_settings_942f31" formatted="false">"‹ 全部设置"</string>
     <string name="ui_allow_refresh_1f344b" formatted="false">"允许刷新"</string>
@@ -129,9 +135,11 @@
     <string name="ui_checking_account_notifications_33fe9f" formatted="false">"正在检查账号通知…"</string>
     <string name="ui_checking_the_account_selected_in_the_sign_in_page_1d9e3a" formatted="false">"正在验证登录页面上选择的帐号。"</string>
     <string name="ui_checking_the_selected_account_09d96d" formatted="false">"正在检查所选账号…"</string>
+    <string name="ui_checking_the_selected_channel_a5e2dc" formatted="false">"正在验证所选频道…"</string>
     <string name="ui_checking_the_signed_in_account_c368c0" formatted="false">"正在检查已登录账号…"</string>
     <string name="ui_checking_updates_dbb9d5" formatted="false">"正在检查更新…"</string>
     <string name="ui_checks_are_approximate_not_instant_push_up_to_64_c90e66" formatted="false">"检查所有订阅频道，同时最多请求两个页面。Android 暂停任务时会保存已完成的结果。后台提醒可能因 Android 或网络而延迟。"</string>
+    <string name="ui_choose_a_channel_to_save_and_use_in_simpletoob_de1b2d" formatted="false">"选择要保存并在 SimpleToob 中使用的频道。"</string>
     <string name="ui_choose_a_playlist_42a83c" formatted="false">"选择播放列表"</string>
     <string name="ui_choose_a_playlist_to_start_listening_b0cc63" formatted="false">"选择播放列表以开始收听。"</string>
     <string name="ui_choose_a_youtube_channel_91101f" formatted="false">"选择YouTube频道"</string>
@@ -143,6 +151,7 @@
     <string name="ui_choose_playlist_654ba2" formatted="false">"选择播放列表"</string>
     <string name="ui_choose_saved_videos_or_any_local_imported_playli_268eb7" formatted="false">"选择已保存视频或本地/已导入播放列表，无需账号。"</string>
     <string name="ui_choose_simpletoob_in_android_s_supported_link_se_1bfe77" formatted="false">"在 Android 的支持链接设置中选择 SimpleToob。"</string>
+    <string name="ui_choose_the_youtube_channel_to_use_in_simpletoob_b7b450" formatted="false">"选择要在 SimpleToob 中使用的 YouTube 频道。"</string>
     <string name="ui_choose_your_account_or_channel_and_return_to_you_88428e" formatted="false">"请选择账号或频道，返回 YouTube 后再完成登录。"</string>
     <string name="ui_chunked_media_transfers_99ad33" formatted="false">"分块媒体传输"</string>
     <string name="ui_classic_gloss_80afe3" formatted="false">"经典光泽"</string>
@@ -198,6 +207,7 @@
     <string name="ui_create_new_playlist_327b33" formatted="false">"创建新播放列表"</string>
     <string name="ui_create_on_youtube_a854d8" formatted="false">"在YouTube上创建"</string>
     <string name="ui_create_playlist_62c988" formatted="false">"创建播放列表"</string>
+    <string name="ui_current_account_bc97ca" formatted="false">"当前账号"</string>
     <string name="ui_custom_081ae3" formatted="false">"自定义"</string>
     <string name="ui_custom_accent_07ebc7" formatted="false">"自定义强调色"</string>
     <string name="ui_custom_icon_color_258d5c" formatted="false">"自定义图标颜色"</string>
@@ -372,6 +382,19 @@
     <string name="ui_like_c7e02c" formatted="false">"喜欢"</string>
     <string name="ui_liked_videos_964f36" formatted="false">"喜欢的视频"</string>
     <string name="ui_likes_e9f009" formatted="false">"喜欢"</string>
+    <string name="ui_links_1798c07ddf64" formatted="false">"应用的内置浏览器可能会在该应用内打开链接。请使用其“在浏览器中打开”或“分享”功能将链接交给 Android 处理。"</string>
+    <string name="ui_links_1d0f3fd0ec36" formatted="false">"无法读取 Android 链接设置。"</string>
+    <string name="ui_links_21a0cc73934a" formatted="false">"在 SimpleToob 中打开"</string>
+    <string name="ui_links_3e7fa651b16e" formatted="false">"链接打开已停用"</string>
+    <string name="ui_links_5b5cdff56bad" formatted="false">"请在 Android 设置中查看链接默认应用。"</string>
+    <string name="ui_links_632869eebf9f" formatted="false">"Android 链接设置"</string>
+    <string name="ui_links_653d83fb296e" formatted="false">"选择在 SimpleToob 中打开的 YouTube 链接。"</string>
+    <string name="ui_links_7c08eef4a6eb" formatted="false">"Android 需要您授权 SimpleToob 打开这些网站链接。"</string>
+    <string name="ui_links_91dffe6fab62" formatted="false">"无法打开 Android 设置。"</string>
+    <string name="ui_links_afcb79929138" formatted="false">"启用“打开支持的链接”，然后选择 YouTube 域名。"</string>
+    <string name="ui_links_df12aeba9bb9" formatted="false">"未选择"</string>
+    <string name="ui_links_ef8b30c8d326" formatted="false">"如果链接仍在 YouTube 中打开，请关闭 YouTube 应用的“打开支持的链接”。"</string>
+    <string name="ui_links_f4f8aa65d3fb" formatted="false">"清除现有的 YouTube 默认打开方式，然后在打开链接时选择 SimpleToob。"</string>
     <string name="ui_listen_c518fb" formatted="false">"收听"</string>
     <string name="ui_load_comments_automatically_f9dc50" formatted="false">"自动加载评论"</string>
     <string name="ui_load_more_dfe60c" formatted="false">"加载更多"</string>
@@ -380,13 +403,16 @@
     <string name="ui_loading_33ce41" formatted="false">"正在加载…"</string>
     <string name="ui_loading_8f26c6" formatted="false">"正在加载"</string>
     <string name="ui_loading_audio_011ae4" formatted="false">"正在加载音频…"</string>
+    <string name="ui_loading_available_accounts_3b62c7" formatted="false">"正在加载可用账号…"</string>
     <string name="ui_loading_channel_9913f4" formatted="false">"正在加载频道…"</string>
     <string name="ui_loading_playlist_0f0b75" formatted="false">"正在加载播放列表…"</string>
     <string name="ui_loading_providers_and_limits_516512" formatted="false">"加载、提供方与上限"</string>
     <string name="ui_loading_public_comments_3421bc" formatted="false">"正在加载公开评论…"</string>
     <string name="ui_loading_ratings_8096fb" formatted="false">"正在加载评分…"</string>
+    <string name="ui_loading_saved_accounts_a62bc8" formatted="false">"正在加载已保存的账号…"</string>
     <string name="ui_loading_saved_notifications_927742" formatted="false">"正在加载已保存的通知…"</string>
     <string name="ui_loading_video_be9907" formatted="false">"正在加载视频…"</string>
+    <string name="ui_loading_youtube_channels_dba225" formatted="false">"正在加载 YouTube 频道…"</string>
     <string name="ui_local_316699" formatted="false">" · 本地"</string>
     <string name="ui_local_939bb4" formatted="false">"本地"</string>
     <string name="ui_local_and_youtube_playlists_5e43ac" formatted="false">"本地与YouTube播放列表"</string>
@@ -395,6 +421,7 @@
     <string name="ui_local_edits_kept_29e455" formatted="false">" · 保留本地编辑"</string>
     <string name="ui_local_playlist_name_e2612f" formatted="false">"本地播放列表名称"</string>
     <string name="ui_local_playlists_saved_videos_and_history_stay_on_085a86" formatted="false">"本地播放列表、已保存视频和历史记录会保留在此设备。"</string>
+    <string name="ui_local_playlists_subscriptions_and_history_stay_on_th_715691" formatted="false">"本地播放列表、订阅和历史记录会保留在此设备上。"</string>
     <string name="ui_local_profiles_008815" formatted="false">"本地个人资料"</string>
     <string name="ui_local_profiles_and_saved_data_aef30d" formatted="false">"本地个人资料与已保存数据"</string>
     <string name="ui_long_bd3027" formatted="false">"长"</string>
@@ -561,6 +588,7 @@
     <string name="ui_remove_local_subscription_28dc14" formatted="false">"移除本地订阅"</string>
     <string name="ui_remove_local_subscription_ca7c85" formatted="false">"移除本地订阅？"</string>
     <string name="ui_remove_optional_ratings_source_6b4e83" formatted="false">"移除可选评分来源"</string>
+    <string name="ui_remove_saved_account_faf2b0" formatted="false">"移除已保存的账号？"</string>
     <string name="ui_remove_saved_session_d9e024" formatted="false">"移除已保存会话"</string>
     <string name="ui_remove_this_app_s_saved_session_ea2a70" formatted="false">"移除此应用保存的会话？"</string>
     <string name="ui_remove_this_profile_s_session_734108" formatted="false">"移除此个人资料的会话？"</string>
@@ -592,9 +620,11 @@
     <string name="ui_save_for_later_d88215" formatted="false">"保存以稍后观看"</string>
     <string name="ui_save_loaded_videos_to_a_local_playlist_33e342" formatted="false">"将已加载视频保存到本地列表"</string>
     <string name="ui_saved_838a49" formatted="false">"已保存 ✓"</string>
+    <string name="ui_saved_accounts_hold_an_account_to_remove_it_6a4a50" formatted="false">"已保存的账号 · 长按账号可移除"</string>
     <string name="ui_saved_c0ae8f" formatted="false">"已保存"</string>
     <string name="ui_saved_list_updated_fa6e5a" formatted="false">"已保存列表已更新"</string>
     <string name="ui_saved_locally_f7fe28" formatted="false">"已保存到本地"</string>
+    <string name="ui_saved_on_this_device_87222e" formatted="false">"已保存在此设备上"</string>
     <string name="ui_saved_order_8d1c95" formatted="false">"已保存视频排序"</string>
     <string name="ui_saved_passwords_b3c61c" formatted="false">"已保存的密码"</string>
     <string name="ui_saved_videos_34b676" formatted="false">"已保存视频"</string>
@@ -629,6 +659,7 @@
     <string name="ui_shuffle_off_e59f97" formatted="false">"随机播放关闭"</string>
     <string name="ui_shuffle_on_785728" formatted="false">"随机播放开启"</string>
     <string name="ui_sign_in_ada2e9" formatted="false">"登录"</string>
+    <string name="ui_sign_in_again_7842ff" formatted="false">"重新登录"</string>
     <string name="ui_sign_in_and_manage_your_session_8ce7d0" formatted="false">"登录并管理会话"</string>
     <string name="ui_sign_in_switch_account_3e93ad" formatted="false">"登录或切换账号"</string>
     <string name="ui_sign_in_to_see_your_youtube_recommendations_cc4b8e" formatted="false">"登录以查看你的YouTube推荐。"</string>
@@ -678,7 +709,9 @@
     <string name="ui_subscriptions_f55e91" formatted="false">"个订阅"</string>
     <string name="ui_subscriptions_playlists_and_automatic_intervals_2fac6d" formatted="false">"订阅、播放列表与自动间隔"</string>
     <string name="ui_surfaceview_4341cb" formatted="false">"SurfaceView"</string>
+    <string name="ui_switch_account_a28b02" formatted="false">"切换账号"</string>
     <string name="ui_switch_to_the_original_profile_and_account_to_op_f5f047" formatted="false">"请切换回原来的个人资料和账号以打开此通知。"</string>
+    <string name="ui_switching_account_258794" formatted="false">"正在切换账号…"</string>
     <string name="ui_system_317f1e" formatted="false">"系统"</string>
     <string name="ui_system_bc0792" formatted="false">"系统"</string>
     <string name="ui_temporary_queue_cleared_when_you_close_simpletoo_a18afd" formatted="false">"临时队列，关闭 SimpleToob 后清空。"</string>
@@ -738,8 +771,10 @@
     <string name="ui_use_ryd_estimates_video_ids_are_sent_to_the_prov_5af642" formatted="false">"使用RYD估算，视频ID会发送给提供方。"</string>
     <string name="ui_use_square_corners_instead_of_rounded_buttons_451abe" formatted="false">"使用直角而非圆角。"</string>
     <string name="ui_use_this_account_d5d543" formatted="false">"使用此账号"</string>
+    <string name="ui_use_this_account_in_simpletoob_76b9f5" formatted="false">"在 SimpleToob 中使用此账号？"</string>
     <string name="ui_use_two_or_three_columns_on_larger_windows_compa_fb061d" formatted="false">"较大窗口使用两列或三列，紧凑卡片仍使用列表。"</string>
     <string name="ui_use_view_counts_already_supplied_with_videos_e5141b" formatted="false">"使用视频已提供的观看次数。"</string>
+    <string name="ui_use_without_an_account_c138ea" formatted="false">"不登录使用"</string>
     <string name="ui_verification_code_80f2f2" formatted="false">"验证码"</string>
     <string name="ui_verify_saved_session_7dd5a6" formatted="false">"验证已保存会话"</string>
     <string name="ui_verify_your_session_d8972f" formatted="false">"验证你的会话"</string>
@@ -817,22 +852,4 @@
     <string name="ui_youtube_subscription_a671d2" formatted="false">"YouTube订阅"</string>
     <string name="ui_youtube_url_embed_code_or_video_id_190223" formatted="false">"YouTube网址、嵌入代码或视频ID"</string>
     <string name="ui_zoom_9b3cbe" formatted="false">"缩放"</string>
-    <string name="ui_switch_account_a28b02" formatted="false">"切换账号"</string>
-    <string name="ui_add_google_account_cf3bdb" formatted="false">"添加 Google 账号"</string>
-    <string name="ui_use_without_an_account_c138ea" formatted="false">"不登录使用"</string>
-    <string name="ui_current_account_bc97ca" formatted="false">"当前账号"</string>
-    <string name="ui_saved_on_this_device_87222e" formatted="false">"已保存在此设备上"</string>
-    <string name="ui_loading_saved_accounts_a62bc8" formatted="false">"正在加载已保存的账号…"</string>
-    <string name="ui_loading_youtube_channels_dba225" formatted="false">"正在加载 YouTube 频道…"</string>
-    <string name="ui_switching_account_258794" formatted="false">"正在切换账号…"</string>
-    <string name="ui_loading_available_accounts_3b62c7" formatted="false">"正在加载可用账号…"</string>
-    <string name="ui_checking_the_selected_channel_a5e2dc" formatted="false">"正在验证所选频道…"</string>
-    <string name="ui_remove_saved_account_faf2b0" formatted="false">"移除已保存的账号？"</string>
-    <string name="ui_local_playlists_subscriptions_and_history_stay_on_th_715691" formatted="false">"本地播放列表、订阅和历史记录会保留在此设备上。"</string>
-    <string name="ui_add_an_account_to_keep_its_session_on_this_device_0c22aa" formatted="false">"添加账号，将登录会话保存在此设备上。"</string>
-    <string name="ui_saved_accounts_hold_an_account_to_remove_it_6a4a50" formatted="false">"已保存的账号 · 长按账号可移除"</string>
-    <string name="ui_choose_a_channel_to_save_and_use_in_simpletoob_de1b2d" formatted="false">"选择要保存并在 SimpleToob 中使用的频道。"</string>
-    <string name="ui_choose_the_youtube_channel_to_use_in_simpletoob_b7b450" formatted="false">"选择要在 SimpleToob 中使用的 YouTube 频道。"</string>
-    <string name="ui_use_this_account_in_simpletoob_76b9f5" formatted="false">"在 SimpleToob 中使用此账号？"</string>
-    <string name="ui_sign_in_again_7842ff" formatted="false">"重新登录"</string>
 </resources>

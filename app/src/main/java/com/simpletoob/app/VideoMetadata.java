@@ -111,6 +111,7 @@ final class ChannelUrls {
 // YoutubeLinks
 // -----------------------------------------------------------------------------
 final class YoutubeLinks {
+    static final List<String> HOSTS=Collections.unmodifiableList(Arrays.asList("youtube.com","www.youtube.com","m.youtube.com","music.youtube.com","youtu.be","www.youtu.be","youtube-nocookie.com","www.youtube-nocookie.com"));
     static final class Target {
         final String video,playlist,channel,screen,query;
         final long position;
@@ -119,7 +120,7 @@ final class YoutubeLinks {
     private YoutubeLinks(){}
     static Target parse(String input){return parse(input,0);}
     private static Target parse(String input,int depth){
-        if(input==null||input.length()>8192||depth>2)return null;
+        if(input==null||input.length()>8192||depth>4)return null;
         try{
             String text=input.trim();
             if(text.startsWith("intent:")){
@@ -146,12 +147,17 @@ final class YoutubeLinks {
             }
             if(!(scheme.equals("https")||scheme.equals("http"))||uri.getUserInfo()!=null||uri.getHost()==null||uri.getPort()!=-1&&uri.getPort()!=80&&uri.getPort()!=443)return null;
             String host=uri.getHost().toLowerCase(Locale.ROOT);
-            if(!Arrays.asList("youtube.com","www.youtube.com","m.youtube.com","music.youtube.com","youtu.be","www.youtu.be","youtube-nocookie.com","www.youtube-nocookie.com").contains(host))return null;
+            if(!HOSTS.contains(host))return null;
+            Map<String,String> params=params(uri.getRawQuery());String path=Objects.toString(uri.getPath(),"");
+            if(path.equals("/attribution_link")||path.equals("/redirect")){
+                String destination=params.getOrDefault(path.equals("/attribution_link")?"u":"q",params.getOrDefault("url",""));
+                if(destination.startsWith("/")&&!destination.startsWith("//"))destination="https://www.youtube.com"+destination;
+                return parse(destination,depth+1);
+            }
             // Normalize only recognized YouTube hosts. Never send an intent to a package supplied by a link.
             String normalized="https://"+(host.equals("www.youtu.be")?"youtu.be":host.equals("youtube-nocookie.com")?"www.youtube-nocookie.com":host)+Objects.toString(uri.getRawPath(),"")+(uri.getRawQuery()==null?"":"?"+uri.getRawQuery());
             String video=VideoIds.parse(normalized);
             if(video!=null)return new Target(video,"","","","",position(uri));
-            Map<String,String> params=params(uri.getRawQuery());String path=Objects.toString(uri.getPath(),"");
             if(params.containsKey("list")&&params.get("list").matches("[A-Za-z0-9_-]{2,160}"))return new Target("","https://www.youtube.com/playlist?list="+params.get("list"),"","","",0);
             String channel=ChannelUrls.parse("https://www.youtube.com"+path.replaceFirst("/(videos|shorts|streams|featured|playlists|community|about|releases)/?$",""));
             if(channel!=null)return new Target("","",channel,"Search","",0);
@@ -161,8 +167,10 @@ final class YoutubeLinks {
         }catch(Exception invalid){return null;}
     }
     static Target shared(String text){
-        Target direct=parse(text);if(direct!=null)return direct;if(text==null||text.length()>8192)return null;
-        for(String word:text.split("\\s+")){Target target=parse(word);if(target!=null)return target;}
+        if(text==null||text.length()>8192)return null;text=text.replace("&amp;","&");
+        Target direct=parse(text.trim().replaceAll("[).,;!?]+$",""));if(direct!=null)return direct;
+        java.util.regex.Matcher urls=Pattern.compile("(?i)(?:https?://|vnd\\.youtube:|youtube:)[^\\s<>\\\"']+").matcher(text);
+        for(int n=0;n<16&&urls.find();n++){String url=urls.group().replace("&amp;","&").replaceAll("[).,;!?]+$","");Target target=parse(url);if(target!=null)return target;}
         String id=VideoIds.parse(text);return id==null?null:new Target(id,"","","","",0);
     }
     private static Map<String,String> params(String query)throws Exception{

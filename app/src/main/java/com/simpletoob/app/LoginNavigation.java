@@ -91,8 +91,30 @@ public final class LoginNavigation {
 // -----------------------------------------------------------------------------
 /** Pure extraction of page-owned request context, never credentials or form inputs. */
 final class AccountBootstrap {
-    static JSONObject config(String html)throws JSONException{JSONObject result=new JSONObject();int at=0;for(int n=0;n<60;n++){int i=html.indexOf("ytcfg.set(",at);if(i<0)break;try{JSONObject part=WebJson.objectAfter(html.substring(i),"ytcfg.set(");Iterator<String> keys=part.keys();while(keys.hasNext()){String key=keys.next();result.put(key,part.get(key));}}catch(JSONException ignored){}at=i+10;}if(!result.has("INNERTUBE_CONTEXT"))throw new JSONException("No account request context");return result;}
-    static YoutubeAccountProtocol.Session selection(String cookies,JSONObject config)throws JSONException{if(config.has("LOGGED_IN")&&!config.optBoolean("LOGGED_IN"))throw new JSONException("Signed out");return new YoutubeAccountProtocol.Session(cookies,YoutubeAccountProtocol.accountIndex(config.opt("SESSION_INDEX")),YoutubeAccountProtocol.delegated(config.opt("DELEGATED_SESSION_ID")),true);}
+    enum Fault { CONTEXT_MISSING, SIGNED_OUT, ACCOUNT_INDEX_MISSING, INVALID_SELECTION }
+    static final class Failure extends JSONException {final Fault fault;Failure(Fault fault){super(fault.name());this.fault=fault;}}
+    static JSONObject config(String html)throws JSONException{JSONObject result=new JSONObject();int at=0;for(int n=0;n<60;n++){int i=html.indexOf("ytcfg.set(",at);if(i<0)break;try{JSONObject part=WebJson.objectAfter(html.substring(i),"ytcfg.set(");Iterator<String> keys=part.keys();while(keys.hasNext()){String key=keys.next();result.put(key,part.get(key));}}catch(JSONException ignored){}at=i+10;}if(!result.has("INNERTUBE_CONTEXT"))throw new Failure(Fault.CONTEXT_MISSING);return result;}
+    static YoutubeAccountProtocol.Session selection(String cookies,JSONObject config)throws JSONException{
+        if(config.has("LOGGED_IN")&&!config.optBoolean("LOGGED_IN"))throw new Failure(Fault.SIGNED_OUT);
+        if(!config.has("SESSION_INDEX")||config.isNull("SESSION_INDEX"))throw new Failure(Fault.ACCOUNT_INDEX_MISSING);
+        try{JSONObject context=config.optJSONObject("INNERTUBE_CONTEXT"),user=context==null?null:context.optJSONObject("user");String delegated=config.optString("DELEGATED_SESSION_ID","");if(delegated.isEmpty()&&user!=null)delegated=user.optString("onBehalfOfUser","");return new YoutubeAccountProtocol.Session(cookies,YoutubeAccountProtocol.accountIndex(config.opt("SESSION_INDEX")),YoutubeAccountProtocol.delegated(delegated),true);}catch(JSONException invalid){throw new Failure(Fault.INVALID_SELECTION);}
+    }
+    static JSONObject browserConfig(JSONObject metadata,String page)throws Exception{
+        if(!LoginNavigation.selectionContext(page))throw new Failure(Fault.CONTEXT_MISSING);
+        JSONObject context=metadata.optJSONObject("context");if(context==null)throw new Failure(Fault.CONTEXT_MISSING);
+        YoutubeAccountProtocol.clientHeaders(context);JSONObject config=new JSONObject().put("INNERTUBE_CONTEXT",new JSONObject(context.toString()));
+        Object account=metadata.opt("account");if(account==null||account==JSONObject.NULL)account=YoutubeAccountProtocol.urlAccount(page);
+        if(account!=null)config.put("SESSION_INDEX",account);
+        if(metadata.has("loggedIn")&&!metadata.isNull("loggedIn"))config.put("LOGGED_IN",metadata.opt("loggedIn"));
+        config.put("DELEGATED_SESSION_ID",metadata.optString("delegated","")).put("VISITOR_DATA",metadata.optString("visitor","")).put("ID_TOKEN",metadata.optString("identity",""));return config;
+    }
+    /** Change only page-client capabilities; keep the authenticated user/channel and visitor. */
+    static JSONObject desktopContext(JSONObject current,JSONObject desktop)throws Exception{
+        JSONObject source=desktop.getJSONObject("INNERTUBE_CONTEXT"),client=source.getJSONObject("client");
+        if(!"WEB".equals(client.optString("clientName")))throw new Failure(Fault.CONTEXT_MISSING);YoutubeAccountProtocol.clientHeaders(source);
+        JSONObject result=new JSONObject(current.toString()),replacement=new JSONObject(client.toString()),old=result.optJSONObject("client");
+        replacement.remove("visitorData");if(old!=null&&old.has("visitorData"))replacement.put("visitorData",old.opt("visitorData"));result.put("client",replacement);return result;
+    }
 }
 
 // -----------------------------------------------------------------------------

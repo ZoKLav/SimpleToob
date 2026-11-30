@@ -28,6 +28,7 @@ final class BrowserEngine {
 
     BrowserEngine(Context c,SessionVault v){context=c.getApplicationContext();vault=v;storage=c.getSharedPreferences("browser_engine",Context.MODE_PRIVATE);v.browser(this);}
     void invalidate(){committed.clear();}
+    String desktopAgent()throws Exception{initialize();return agent;}
     static final class BrowserSession {
         final String name,agent;final WebTransport.Cookies cookies;final NativeCookies nativeCookies;
         BrowserSession(String n,String a,WebTransport.Cookies c){name=n;agent=a;cookies=c;nativeCookies=c instanceof NativeCookies?(NativeCookies)c:null;}
@@ -71,7 +72,7 @@ final class BrowserEngine {
     }
     BrowserSession session(YoutubeAccountProtocol.Session saved,boolean candidate)throws Exception{
         initialize();Login current=login;
-        if(candidate&&current!=null&&current.browser.name.equals(saved.browserProfile))return current.browser;
+        if(candidate&&current!=null&&current.browser.name.equals(saved.browserProfile))return saved.userAgent.isEmpty()||saved.userAgent.equals(current.browser.agent)?current.browser:new BrowserSession(current.browser.name,saved.userAgent,current.browser.cookies);
         if(candidate){
             if(!saved.browserProfile.isEmpty())throw new IOException("That sign-in attempt has ended. Reopen the account window.");
             return new BrowserSession("stb-"+UUID.randomUUID(),saved.userAgent.isEmpty()?agent:saved.userAgent,new WebTransport.CookieJar(saved.cookieState.isEmpty()?legacyState(saved.cookies):saved.cookieState));
@@ -129,7 +130,7 @@ final class BrowserEngine {
         web.setImportantForAutofill(android.view.View.IMPORTANT_FOR_AUTOFILL_YES);
     }
     void remember(Login owner,String url){if(owner!=null&&owner.browser.nativeCookies!=null)owner.browser.nativeCookies.remember(url);}
-    YoutubeAccountProtocol.Session candidate(Login owner,YoutubeAccountProtocol.Session selected)throws Exception{check(owner.profile,owner.revision);return owner.browser.describe(selected);}
+    YoutubeAccountProtocol.Session candidate(Login owner,YoutubeAccountProtocol.Session selected)throws Exception{check(owner.profile,owner.revision);YoutubeAccountProtocol.Session snapshot=owner.browser.describe(selected);String selectedAgent=selected.userAgent.isEmpty()?snapshot.userAgent:selected.userAgent;if(selectedAgent.length()>512||selectedAgent.contains("\r")||selectedAgent.contains("\n"))throw new IOException("Invalid browser identity");return new YoutubeAccountProtocol.Session(snapshot.cookies,snapshot.account,snapshot.delegated,snapshot.selection,snapshot.browserProfile,selectedAgent,snapshot.cookieState);}
     void end(Login owner,boolean saved){
         if(owner==null)return;if(login!=null&&login!=owner&&login.browser.name.equals(owner.browser.name))return;owner.committed=saved;if(login==owner)login=null;
         if(owner.browser.name.equals(storage.getString("pending_name","")))storage.edit().remove("pending_profile").remove("pending_revision").remove("pending_name").apply();
@@ -179,8 +180,8 @@ final class BrowserEngine {
         String snapshot()throws Exception{
             WebTransport.CookieJar jar=new WebTransport.CookieJar();List<String> copy;synchronized(urls){copy=new ArrayList<>(urls);}
             for(String url:copy){
-                if(attributes){for(String cookie:CookieManagerCompat.getCookieInfo(manager,url))jar.put(url,cookie);}
-                else{String raw=get(url);for(String part:raw.split(";"))if(part.indexOf('=')>0)jar.put(url,part.trim()+"; Path=/; Secure");}
+                if(attributes)try{for(String cookie:CookieManagerCompat.getCookieInfo(manager,url))jar.put(url,cookie);}catch(RuntimeException unavailable){/* Some providers cannot export attributes for every scoped profile. */}
+                jar.fillMissing(url,get(url));
             }
             return jar.snapshot();
         }

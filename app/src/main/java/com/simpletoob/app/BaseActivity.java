@@ -45,7 +45,7 @@ abstract class BaseActivity extends Activity {
                 if(!activityDestroyed&&!Thread.currentThread().isInterrupted()) results.post(()-> { if(!isFinishing() && !isDestroyed()) success.accept(result); });
             } catch(Exception e) {
                 if(!activityDestroyed&&!Thread.currentThread().isInterrupted()) {
-                    String message=(e instanceof YoutubeRepository.ApiException||e instanceof HomeRecommendations.FeedException)?e.getMessage():"Couldn't complete that action. Please retry.";
+                    String message=(e instanceof YoutubeRepository.ApiException||e instanceof HomeRecommendations.FeedException||e instanceof LoginTrace.CheckFailure)?e.getMessage():"Couldn't complete that action. Please retry.";
                     results.post(()-> { if(!isFinishing() && !isDestroyed()) failure.accept(tx(message)); });
                 }
             }

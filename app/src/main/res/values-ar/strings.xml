@@ -45,6 +45,8 @@
     <string name="ui_account_page_rendering_7420e8" formatted="false">"عرض صفحة الحساب"</string>
     <string name="ui_account_ready_84a95d" formatted="false">"الحساب جاهز"</string>
     <string name="ui_add_61cc55" formatted="false">"إضافة"</string>
+    <string name="ui_add_an_account_to_keep_its_session_on_this_device_0c22aa" formatted="false">"أضف حسابًا للاحتفاظ بجلسته على هذا الجهاز."</string>
+    <string name="ui_add_google_account_cf3bdb" formatted="false">"إضافة حساب Google"</string>
     <string name="ui_add_local_profile_054ba7" formatted="false">"إضافة ملف محلي"</string>
     <string name="ui_add_to_local_copy_f2829c" formatted="false">"إضافة إلى النسخة المحلية"</string>
     <string name="ui_add_to_playlist_3e241e" formatted="false">"إضافة إلى قائمة تشغيل"</string>
@@ -55,6 +57,10 @@
     <string name="ui_added_to_youtube_and_local_playlist_667465" formatted="false">"أُضيف إلى YouTube وقائمة التشغيل المحلية"</string>
     <string name="ui_advance_saved_list_queue_a728dd" formatted="false">"الانتقال تلقائيًا في طابور المحفوظات"</string>
     <string name="ui_advance_watch_queue_be5b08" formatted="false">"الانتقال تلقائياً في قائمة المشاهدة"</string>
+    <string name="ui_afterburner_389bd2b09766" formatted="false">"شدة التوهج"</string>
+    <string name="ui_afterburner_d3b119e642e3" formatted="false">"Afterburner Tribute"</string>
+    <string name="ui_afterburner_f3437241a9b1" formatted="false">"يجمع Afterburner Tribute بين ألياف الكربون وحواف مضيئة بالأحمر والبرتقالي ولمسات عادم زرقاء وأيقونات مستوحاة من الطيران."</string>
+    <string name="ui_afterburner_f7f158834bb0" formatted="false">"شدة نسيج ألياف الكربون"</string>
     <string name="ui_all_d87c44" formatted="false">"الكل"</string>
     <string name="ui_all_settings_942f31" formatted="false">"‹ جميع الإعدادات"</string>
     <string name="ui_allow_refresh_1f344b" formatted="false">"السماح بالتحديث"</string>
@@ -129,9 +135,11 @@
     <string name="ui_checking_account_notifications_33fe9f" formatted="false">"جارٍ التحقق من إشعارات الحساب…"</string>
     <string name="ui_checking_the_account_selected_in_the_sign_in_page_1d9e3a" formatted="false">"جارٍ التحقق من الحساب المحدد في صفحة تسجيل الدخول."</string>
     <string name="ui_checking_the_selected_account_09d96d" formatted="false">"جارٍ التحقق من الحساب المحدد…"</string>
+    <string name="ui_checking_the_selected_channel_a5e2dc" formatted="false">"جارٍ التحقق من القناة المحددة…"</string>
     <string name="ui_checking_the_signed_in_account_c368c0" formatted="false">"جارٍ فحص الحساب المسجّل…"</string>
     <string name="ui_checking_updates_dbb9d5" formatted="false">"جارٍ التحقق من التحديثات…"</string>
     <string name="ui_checks_are_approximate_not_instant_push_up_to_64_c90e66" formatted="false">"يتم فحص جميع القنوات المشترك بها بطلبَي صفحات متزامنين كحد أقصى. تُحفظ النتائج المكتملة إذا أوقف Android المهمة مؤقتاً. قد يؤخر Android أو الاتصال وصول التنبيهات."</string>
+    <string name="ui_choose_a_channel_to_save_and_use_in_simpletoob_de1b2d" formatted="false">"اختر قناة لحفظها واستخدامها في SimpleToob."</string>
     <string name="ui_choose_a_playlist_42a83c" formatted="false">"اختيار قائمة تشغيل"</string>
     <string name="ui_choose_a_playlist_to_start_listening_b0cc63" formatted="false">"اختر قائمة تشغيل لبدء الاستماع."</string>
     <string name="ui_choose_a_youtube_channel_91101f" formatted="false">"اختيار قناة YouTube"</string>
@@ -143,6 +151,7 @@
     <string name="ui_choose_playlist_654ba2" formatted="false">"اختيار قائمة تشغيل"</string>
     <string name="ui_choose_saved_videos_or_any_local_imported_playli_268eb7" formatted="false">"اختر فيديوهات محفوظة أو قائمة محلية/مستوردة. لا حاجة لحساب."</string>
     <string name="ui_choose_simpletoob_in_android_s_supported_link_se_1bfe77" formatted="false">"اختر SimpleToob في إعدادات الروابط المدعومة في Android."</string>
+    <string name="ui_choose_the_youtube_channel_to_use_in_simpletoob_b7b450" formatted="false">"اختر قناة YouTube لاستخدامها في SimpleToob."</string>
     <string name="ui_choose_your_account_or_channel_and_return_to_you_88428e" formatted="false">"اختر حسابك أو قناتك وعُد إلى YouTube قبل إكمال تسجيل الدخول."</string>
     <string name="ui_chunked_media_transfers_99ad33" formatted="false">"نقل الوسائط على أجزاء"</string>
     <string name="ui_classic_gloss_80afe3" formatted="false">"لمعان كلاسيكي"</string>
@@ -198,6 +207,7 @@
     <string name="ui_create_new_playlist_327b33" formatted="false">"إنشاء قائمة جديدة"</string>
     <string name="ui_create_on_youtube_a854d8" formatted="false">"الإنشاء على YouTube"</string>
     <string name="ui_create_playlist_62c988" formatted="false">"إنشاء قائمة تشغيل"</string>
+    <string name="ui_current_account_bc97ca" formatted="false">"الحساب الحالي"</string>
     <string name="ui_custom_081ae3" formatted="false">"مخصص"</string>
     <string name="ui_custom_accent_07ebc7" formatted="false">"لون تمييز مخصص"</string>
     <string name="ui_custom_icon_color_258d5c" formatted="false">"لون أيقونات مخصص"</string>
@@ -372,6 +382,19 @@
     <string name="ui_like_c7e02c" formatted="false">"أعجبني"</string>
     <string name="ui_liked_videos_964f36" formatted="false">"الفيديوهات التي أعجبتك"</string>
     <string name="ui_likes_e9f009" formatted="false">"الإعجابات"</string>
+    <string name="ui_links_1798c07ddf64" formatted="false">"قد يحتفظ المتصفح المدمج في أحد التطبيقات بالروابط داخله. استخدم فتح في المتصفح أو مشاركة لتمرير الرابط إلى Android."</string>
+    <string name="ui_links_1d0f3fd0ec36" formatted="false">"تعذرت قراءة إعدادات الروابط في Android."</string>
+    <string name="ui_links_21a0cc73934a" formatted="false">"يفتح في SimpleToob"</string>
+    <string name="ui_links_3e7fa651b16e" formatted="false">"فتح الروابط معطل"</string>
+    <string name="ui_links_5b5cdff56bad" formatted="false">"تحقق من التطبيقات الافتراضية للروابط في إعدادات Android."</string>
+    <string name="ui_links_632869eebf9f" formatted="false">"إعدادات الروابط في Android"</string>
+    <string name="ui_links_653d83fb296e" formatted="false">"اختر روابط YouTube التي تفتح في SimpleToob."</string>
+    <string name="ui_links_7c08eef4a6eb" formatted="false">"يتطلب Android موافقتك قبل أن يتمكن SimpleToob من فتح روابط هذه المواقع."</string>
+    <string name="ui_links_91dffe6fab62" formatted="false">"تعذر فتح إعدادات Android."</string>
+    <string name="ui_links_afcb79929138" formatted="false">"فعّل فتح الروابط المتوافقة، ثم اختر نطاقات YouTube."</string>
+    <string name="ui_links_df12aeba9bb9" formatted="false">"غير محدد"</string>
+    <string name="ui_links_ef8b30c8d326" formatted="false">"إذا استمرت الروابط في الفتح في YouTube، فأوقف فتح الروابط المتوافقة لتطبيق YouTube."</string>
+    <string name="ui_links_f4f8aa65d3fb" formatted="false">"امسح التطبيق الافتراضي الحالي لروابط YouTube، ثم اختر SimpleToob عند فتح رابط."</string>
     <string name="ui_listen_c518fb" formatted="false">"استماع"</string>
     <string name="ui_load_comments_automatically_f9dc50" formatted="false">"تحميل التعليقات تلقائيًا"</string>
     <string name="ui_load_more_dfe60c" formatted="false">"تحميل المزيد"</string>
@@ -380,13 +403,16 @@
     <string name="ui_loading_33ce41" formatted="false">"جارٍ التحميل…"</string>
     <string name="ui_loading_8f26c6" formatted="false">"جارٍ التحميل"</string>
     <string name="ui_loading_audio_011ae4" formatted="false">"جارٍ تحميل الصوت…"</string>
+    <string name="ui_loading_available_accounts_3b62c7" formatted="false">"جارٍ تحميل الحسابات المتاحة…"</string>
     <string name="ui_loading_channel_9913f4" formatted="false">"جارٍ تحميل القناة…"</string>
     <string name="ui_loading_playlist_0f0b75" formatted="false">"جارٍ تحميل قائمة التشغيل…"</string>
     <string name="ui_loading_providers_and_limits_516512" formatted="false">"التحميل والمزوّدون والحدود"</string>
     <string name="ui_loading_public_comments_3421bc" formatted="false">"جارٍ تحميل التعليقات العامة…"</string>
     <string name="ui_loading_ratings_8096fb" formatted="false">"جارٍ تحميل التقييمات…"</string>
+    <string name="ui_loading_saved_accounts_a62bc8" formatted="false">"جارٍ تحميل الحسابات المحفوظة…"</string>
     <string name="ui_loading_saved_notifications_927742" formatted="false">"جارٍ تحميل الإشعارات المحفوظة…"</string>
     <string name="ui_loading_video_be9907" formatted="false">"جارٍ تحميل الفيديو…"</string>
+    <string name="ui_loading_youtube_channels_dba225" formatted="false">"جارٍ تحميل قنوات YouTube…"</string>
     <string name="ui_local_316699" formatted="false">" · محلي"</string>
     <string name="ui_local_939bb4" formatted="false">"محلي"</string>
     <string name="ui_local_and_youtube_playlists_5e43ac" formatted="false">"قوائم محلية ومن YouTube"</string>
@@ -395,6 +421,7 @@
     <string name="ui_local_edits_kept_29e455" formatted="false">" · حُفظت التعديلات المحلية"</string>
     <string name="ui_local_playlist_name_e2612f" formatted="false">"اسم القائمة المحلية"</string>
     <string name="ui_local_playlists_saved_videos_and_history_stay_on_085a86" formatted="false">"تبقى القوائم المحلية والفيديوهات المحفوظة والسجل على هذا الجهاز."</string>
+    <string name="ui_local_playlists_subscriptions_and_history_stay_on_th_715691" formatted="false">"تبقى قوائم التشغيل والاشتراكات والسجل المحلية على هذا الجهاز."</string>
     <string name="ui_local_profiles_008815" formatted="false">"الملفات المحلية"</string>
     <string name="ui_local_profiles_and_saved_data_aef30d" formatted="false">"الملفات المحلية والبيانات المحفوظة"</string>
     <string name="ui_long_bd3027" formatted="false">"طويلة"</string>
@@ -561,6 +588,7 @@
     <string name="ui_remove_local_subscription_28dc14" formatted="false">"إزالة الاشتراك المحلي"</string>
     <string name="ui_remove_local_subscription_ca7c85" formatted="false">"إزالة الاشتراك المحلي؟"</string>
     <string name="ui_remove_optional_ratings_source_6b4e83" formatted="false">"إزالة مصدر التقييمات الاختياري"</string>
+    <string name="ui_remove_saved_account_faf2b0" formatted="false">"إزالة الحساب المحفوظ؟"</string>
     <string name="ui_remove_saved_session_d9e024" formatted="false">"إزالة الجلسة المحفوظة"</string>
     <string name="ui_remove_this_app_s_saved_session_ea2a70" formatted="false">"إزالة جلسة التطبيق المحفوظة؟"</string>
     <string name="ui_remove_this_profile_s_session_734108" formatted="false">"إزالة جلسة هذا الملف؟"</string>
@@ -592,9 +620,11 @@
     <string name="ui_save_for_later_d88215" formatted="false">"الحفظ لوقت لاحق"</string>
     <string name="ui_save_loaded_videos_to_a_local_playlist_33e342" formatted="false">"حفظ الفيديوهات المحمّلة في قائمة محلية"</string>
     <string name="ui_saved_838a49" formatted="false">"محفوظ ✓"</string>
+    <string name="ui_saved_accounts_hold_an_account_to_remove_it_6a4a50" formatted="false">"الحسابات المحفوظة · اضغط مطولًا على حساب لإزالته"</string>
     <string name="ui_saved_c0ae8f" formatted="false">"المحفوظات"</string>
     <string name="ui_saved_list_updated_fa6e5a" formatted="false">"حُدّثت قائمة المحفوظات"</string>
     <string name="ui_saved_locally_f7fe28" formatted="false">"محفوظ محليًا"</string>
+    <string name="ui_saved_on_this_device_87222e" formatted="false">"محفوظ على هذا الجهاز"</string>
     <string name="ui_saved_order_8d1c95" formatted="false">"ترتيب المحفوظات"</string>
     <string name="ui_saved_passwords_b3c61c" formatted="false">"كلمات المرور المحفوظة"</string>
     <string name="ui_saved_videos_34b676" formatted="false">"الفيديوهات المحفوظة"</string>
@@ -629,6 +659,7 @@
     <string name="ui_shuffle_off_e59f97" formatted="false">"العشوائي متوقف"</string>
     <string name="ui_shuffle_on_785728" formatted="false">"العشوائي مفعّل"</string>
     <string name="ui_sign_in_ada2e9" formatted="false">"تسجيل الدخول"</string>
+    <string name="ui_sign_in_again_7842ff" formatted="false">"تسجيل الدخول مجددًا"</string>
     <string name="ui_sign_in_and_manage_your_session_8ce7d0" formatted="false">"تسجيل الدخول وإدارة جلستك"</string>
     <string name="ui_sign_in_switch_account_3e93ad" formatted="false">"الدخول / تبديل الحساب"</string>
     <string name="ui_sign_in_to_see_your_youtube_recommendations_cc4b8e" formatted="false">"سجّل الدخول لعرض توصيات YouTube."</string>
@@ -678,7 +709,9 @@
     <string name="ui_subscriptions_f55e91" formatted="false">" اشتراك"</string>
     <string name="ui_subscriptions_playlists_and_automatic_intervals_2fac6d" formatted="false">"الاشتراكات والقوائم والفواصل التلقائية"</string>
     <string name="ui_surfaceview_4341cb" formatted="false">"SurfaceView"</string>
+    <string name="ui_switch_account_a28b02" formatted="false">"تبديل الحساب"</string>
     <string name="ui_switch_to_the_original_profile_and_account_to_op_f5f047" formatted="false">"عُد إلى الملف والحساب الأصليين لفتح هذا الإشعار."</string>
+    <string name="ui_switching_account_258794" formatted="false">"جارٍ تبديل الحساب…"</string>
     <string name="ui_system_317f1e" formatted="false">"النظام"</string>
     <string name="ui_system_bc0792" formatted="false">"النظام"</string>
     <string name="ui_temporary_queue_cleared_when_you_close_simpletoo_a18afd" formatted="false">"قائمة مؤقتة تُمسح عند إغلاق SimpleToob."</string>
@@ -738,8 +771,10 @@
     <string name="ui_use_ryd_estimates_video_ids_are_sent_to_the_prov_5af642" formatted="false">"استخدام تقديرات RYD؛ تُرسل معرّفات الفيديو إلى المزوّد."</string>
     <string name="ui_use_square_corners_instead_of_rounded_buttons_451abe" formatted="false">"استخدام زوايا مربعة بدل المستديرة."</string>
     <string name="ui_use_this_account_d5d543" formatted="false">"استخدام هذا الحساب"</string>
+    <string name="ui_use_this_account_in_simpletoob_76b9f5" formatted="false">"استخدام هذا الحساب في SimpleToob؟"</string>
     <string name="ui_use_two_or_three_columns_on_larger_windows_compa_fb061d" formatted="false">"استخدام عمودين أو ثلاثة في النوافذ الكبيرة. تبقى البطاقات المدمجة في قائمة."</string>
     <string name="ui_use_view_counts_already_supplied_with_videos_e5141b" formatted="false">"استخدام أعداد المشاهدات المرفقة بالفيديوهات."</string>
+    <string name="ui_use_without_an_account_c138ea" formatted="false">"الاستخدام بدون حساب"</string>
     <string name="ui_verification_code_80f2f2" formatted="false">"رمز التحقق"</string>
     <string name="ui_verify_saved_session_7dd5a6" formatted="false">"التحقق من الجلسة المحفوظة"</string>
     <string name="ui_verify_your_session_d8972f" formatted="false">"تحقق من جلستك"</string>
@@ -817,22 +852,4 @@
     <string name="ui_youtube_subscription_a671d2" formatted="false">"اشتراك YouTube"</string>
     <string name="ui_youtube_url_embed_code_or_video_id_190223" formatted="false">"رابط YouTube أو رمز تضمين أو معرّف فيديو"</string>
     <string name="ui_zoom_9b3cbe" formatted="false">"تكبير"</string>
-    <string name="ui_switch_account_a28b02" formatted="false">"تبديل الحساب"</string>
-    <string name="ui_add_google_account_cf3bdb" formatted="false">"إضافة حساب Google"</string>
-    <string name="ui_use_without_an_account_c138ea" formatted="false">"الاستخدام بدون حساب"</string>
-    <string name="ui_current_account_bc97ca" formatted="false">"الحساب الحالي"</string>
-    <string name="ui_saved_on_this_device_87222e" formatted="false">"محفوظ على هذا الجهاز"</string>
-    <string name="ui_loading_saved_accounts_a62bc8" formatted="false">"جارٍ تحميل الحسابات المحفوظة…"</string>
-    <string name="ui_loading_youtube_channels_dba225" formatted="false">"جارٍ تحميل قنوات YouTube…"</string>
-    <string name="ui_switching_account_258794" formatted="false">"جارٍ تبديل الحساب…"</string>
-    <string name="ui_loading_available_accounts_3b62c7" formatted="false">"جارٍ تحميل الحسابات المتاحة…"</string>
-    <string name="ui_checking_the_selected_channel_a5e2dc" formatted="false">"جارٍ التحقق من القناة المحددة…"</string>
-    <string name="ui_remove_saved_account_faf2b0" formatted="false">"إزالة الحساب المحفوظ؟"</string>
-    <string name="ui_local_playlists_subscriptions_and_history_stay_on_th_715691" formatted="false">"تبقى قوائم التشغيل والاشتراكات والسجل المحلية على هذا الجهاز."</string>
-    <string name="ui_add_an_account_to_keep_its_session_on_this_device_0c22aa" formatted="false">"أضف حسابًا للاحتفاظ بجلسته على هذا الجهاز."</string>
-    <string name="ui_saved_accounts_hold_an_account_to_remove_it_6a4a50" formatted="false">"الحسابات المحفوظة · اضغط مطولًا على حساب لإزالته"</string>
-    <string name="ui_choose_a_channel_to_save_and_use_in_simpletoob_de1b2d" formatted="false">"اختر قناة لحفظها واستخدامها في SimpleToob."</string>
-    <string name="ui_choose_the_youtube_channel_to_use_in_simpletoob_b7b450" formatted="false">"اختر قناة YouTube لاستخدامها في SimpleToob."</string>
-    <string name="ui_use_this_account_in_simpletoob_76b9f5" formatted="false">"استخدام هذا الحساب في SimpleToob؟"</string>
-    <string name="ui_sign_in_again_7842ff" formatted="false">"تسجيل الدخول مجددًا"</string>
 </resources>
