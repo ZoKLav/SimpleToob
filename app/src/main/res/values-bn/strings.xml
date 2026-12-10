@@ -790,7 +790,6 @@
     <string name="ui_video_layout_443be9da8322" formatted="false">"ভিডিও তালিকার বিন্যাস"</string>
     <string name="ui_video_layout_56d0c37e07d4" formatted="false">"উইন্ডো বড় হলে স্বয়ংক্রিয় বিন্যাসে কলাম বাড়ে। হোম, সার্চ, চ্যানেল, সংরক্ষিত ভিডিও, ইতিহাস, প্লেলিস্ট ও দেখার কিউতে এটি প্রযোজ্য।"</string>
     <string name="ui_video_layout_68da3c5de428" formatted="false">"ফোনের কলাম"</string>
-    <string name="ui_video_layout_6fddd6f49739" formatted="false">"সারির সংখ্যা ঘনত্বের লক্ষ্য। লেখা পাঠযোগ্য রাখতে থাম্বনেইল কিছুটা কাটা যেতে পারে। উইন্ডো বেশি সরু হলে কলাম কমে যায়।"</string>
     <string name="ui_video_layout_85d87ec50194" formatted="false">"ভিডিও কার্ডের ব্যবধান (dp)"</string>
     <string name="ui_video_layout_8aee4acb7bf3" formatted="false">"বড় পর্দার কলাম"</string>
     <string name="ui_video_layout_a8d8f1c4f0e6" formatted="false">"পছন্দের দৃশ্যমান সারি"</string>
@@ -867,4 +866,6 @@
     <string name="ui_grid_a1d52553ae" formatted="false">"স্বাভাবিক ভিডিও বিন্যাস আবার চেষ্টা করুন"</string>
     <string name="ui_grid_94331dffc1" formatted="false">"YouTube ভিডিও"</string>
     <string name="ui_grid_1076016fcd" formatted="false">"ভিডিও গ্রিডে ত্রুটি হয়েছে। সাধারণ তালিকা ব্যবহার করা হচ্ছে। বিস্তারিত ডায়াগনস্টিকসে সংরক্ষিত আছে।"</string>
+    <string name="ui_video_grid_current_columns">"এই উইন্ডোতে %1$s ব্যবহার হচ্ছে। হাতে নির্ধারিত কলামের সংখ্যা ঠিক রাখা হয়; স্বয়ংক্রিয় বিন্যাস উইন্ডোর প্রস্থ অনুসরণ করে।"</string>
+    <string name="ui_video_grid_row_count_help" formatted="false">"সারির সংখ্যা কার্ডের কাঙ্ক্ষিত উচ্চতা নির্ধারণ করে। স্ক্রল করার সময় আংশিক সারি দেখা যেতে পারে; লেখা পাঠযোগ্য রাখাকে অগ্রাধিকার দেওয়া হয়।"</string>
 </resources>

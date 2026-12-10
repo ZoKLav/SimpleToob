@@ -800,7 +800,6 @@ final class I18n {
         LABELS.put("Video list layout",R.string.ui_video_layout_443be9da8322);
         LABELS.put("Automatic layout adds columns as the window grows. Applies to Home, search, channels, Saved, history, playlists and the watch queue.",R.string.ui_video_layout_56d0c37e07d4);
         LABELS.put("Phone columns",R.string.ui_video_layout_68da3c5de428);
-        LABELS.put("Rows are a density target. Thumbnails may be cropped; readable text takes priority. Columns scale down if the window is too narrow.",R.string.ui_video_layout_6fddd6f49739);
         LABELS.put("Video card spacing (dp)",R.string.ui_video_layout_85d87ec50194);
         LABELS.put("Large-screen columns",R.string.ui_video_layout_8aee4acb7bf3);
         LABELS.put("Preferred visible rows",R.string.ui_video_layout_a8d8f1c4f0e6);
@@ -877,6 +876,8 @@ final class I18n {
         LABELS.put("Retry normal video layout",R.string.ui_grid_a1d52553ae);
         LABELS.put("YouTube video",R.string.ui_grid_94331dffc1);
         LABELS.put("Video grid failed. Using a basic list. Details are saved in diagnostics.",R.string.ui_grid_1076016fcd);
+        LABELS.put("This window uses %1$s. Manual column counts are exact; Automatic follows the window width.",R.string.ui_video_grid_current_columns);
+        LABELS.put("Rows set the target card height. Scrolling can show partial rows; readable text takes priority.",R.string.ui_video_grid_row_count_help);
         // END GENERATED LABELS
     }
     private I18n(){}

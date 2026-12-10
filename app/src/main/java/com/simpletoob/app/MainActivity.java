@@ -219,7 +219,7 @@ public final class MainActivity extends BaseActivity {
     private void chooseVideoLayout(Runnable changed){String[] values={VideoLayoutPolicy.AUTO,VideoLayoutPolicy.SINGLE,VideoLayoutPolicy.COMPACT};choose(tx("Video list layout"),values,VideoLayoutPolicy.mode(app.prefs),value->{app.prefs.put("video_layout",value);Diagnostics.retryGrid(this);changed.run();});}
     private void layoutNumber(LinearLayout panel,String title,String key,int fallback,int[] choices){
         int current=app.prefs.number(key,fallback);String[] labels=new String[choices.length];int selected=0;for(int n=0;n<choices.length;n++){labels[n]=choices[n]==0?tx("Automatic"):Integer.toString(choices[n]);if(choices[n]==current)selected=n;}final int checked=selected;
-        setting(panel,tx(title),current==0?tx("Automatic"):Integer.toString(current),()->ui.dialog().setTitle(tx(title)).setSingleChoiceItems(labels,checked,(dialog,index)->{dialog.dismiss();app.prefs.put(key,choices[index]);recreate();}).setNegativeButton(tx("Cancel"),null).show());
+        setting(panel,tx(title),current==0?tx("Automatic"):Integer.toString(current),()->ui.dialog().setTitle(tx(title)).setSingleChoiceItems(labels,checked,(dialog,index)->{dialog.dismiss();app.prefs.put(key,choices[index]);if((key.equals("video_phone_columns")||key.equals("video_wide_columns"))&&choices[index]>1&&VideoLayoutPolicy.SINGLE.equals(VideoLayoutPolicy.mode(app.prefs)))app.prefs.put("video_layout",VideoLayoutPolicy.AUTO);recreate();}).setNegativeButton(tx("Cancel"),null).show());
     }
     private void reflowVideos(){if(browseList instanceof VideoGrid)((VideoGrid)browseList).reflow();}
     private void themeStrength(LinearLayout panel,String label,String key,int fallback){
@@ -265,8 +265,10 @@ public final class MainActivity extends BaseActivity {
     private void extraSettings(LinearLayout p){
         section(p,"Interface and controls");setting(p,tx("Video list layout"),tx(VideoLayoutPolicy.mode(app.prefs)),()->chooseVideoLayout(this::recreate));
         p.addView(ui.note(tx("Automatic layout adds columns as the window grows. Applies to Home, search, channels, Saved, history, playlists and the watch queue.")));
-        layoutNumber(p,"Phone columns","video_phone_columns",0,new int[]{0,1,2,3});layoutNumber(p,"Large-screen columns","video_wide_columns",0,new int[]{0,1,2,3,4,5,6});
-        layoutNumber(p,"Preferred visible rows","video_visible_rows",0,new int[]{0,2,3,4,5,6});p.addView(ui.note(tx("Rows are a density target. Thumbnails may be cropped; readable text takes priority. Columns scale down if the window is too narrow.")));
+        int layoutWidth=root.getWidth()>0?Math.round((root.getWidth()-root.getPaddingLeft()-root.getPaddingRight())/ui.theme.density):getResources().getConfiguration().screenWidthDp;boolean wide=layoutWidth>=600;
+        p.addView(ui.note(tr(R.string.ui_video_grid_current_columns,tx(wide?"Large-screen columns":"Phone columns"))));
+        if(wide){layoutNumber(p,"Large-screen columns","video_wide_columns",0,new int[]{0,1,2,3,4,5,6});layoutNumber(p,"Phone columns","video_phone_columns",0,new int[]{0,1,2,3});}else{layoutNumber(p,"Phone columns","video_phone_columns",0,new int[]{0,1,2,3});layoutNumber(p,"Large-screen columns","video_wide_columns",0,new int[]{0,1,2,3,4,5,6});}
+        layoutNumber(p,"Preferred visible rows","video_visible_rows",0,new int[]{0,2,3,4,5,6});p.addView(ui.note(tx("Rows set the target card height. Scrolling can show partial rows; readable text takes priority.")));
         layoutNumber(p,"Minimum card width (dp)","video_card_width",260,new int[]{180,220,260,300,340,400});layoutNumber(p,"Video card spacing (dp)","video_spacing",12,new int[]{0,4,8,12,16,24});layoutNumber(p,"Video title lines","video_title_lines",2,new int[]{1,2,3,4});
         option(p,tr(R.string.ui_font_family_54a184),"font_family","sans-serif",new String[]{"sans-serif","serif","monospace"},true);
         option(p,tr(R.string.ui_app_font_size_adcb66),"font_scale","100",new String[]{"85","100","115","130","145"},true);

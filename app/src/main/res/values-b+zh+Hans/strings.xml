@@ -790,7 +790,6 @@
     <string name="ui_video_layout_443be9da8322" formatted="false">"视频列表布局"</string>
     <string name="ui_video_layout_56d0c37e07d4" formatted="false">"自动布局会随窗口变宽增加列数，适用于首页、搜索、频道、已保存视频、历史记录、播放列表和待播队列。"</string>
     <string name="ui_video_layout_68da3c5de428" formatted="false">"手机列数"</string>
-    <string name="ui_video_layout_6fddd6f49739" formatted="false">"行数为密度目标。缩略图可能被裁剪，以优先保证文字可读。窗口过窄时会减少列数。"</string>
     <string name="ui_video_layout_85d87ec50194" formatted="false">"视频卡片间距（dp）"</string>
     <string name="ui_video_layout_8aee4acb7bf3" formatted="false">"大屏列数"</string>
     <string name="ui_video_layout_a8d8f1c4f0e6" formatted="false">"期望可见行数"</string>
@@ -867,4 +866,6 @@
     <string name="ui_grid_a1d52553ae" formatted="false">"重试常规视频布局"</string>
     <string name="ui_grid_94331dffc1" formatted="false">"YouTube 视频"</string>
     <string name="ui_grid_1076016fcd" formatted="false">"视频网格出错，已切换为基本列表。详情已保存在诊断中。"</string>
+    <string name="ui_video_grid_current_columns">"此窗口使用%1$s。手动列数为指定值；自动模式根据窗口宽度调整。"</string>
+    <string name="ui_video_grid_row_count_help" formatted="false">"行数用于设置卡片的目标高度。滚动时可能出现不完整的行；优先保证文字可读。"</string>
 </resources>

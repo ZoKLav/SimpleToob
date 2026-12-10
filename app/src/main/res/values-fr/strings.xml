@@ -790,7 +790,6 @@
     <string name="ui_video_layout_443be9da8322" formatted="false">"Disposition des listes vidéo"</string>
     <string name="ui_video_layout_56d0c37e07d4" formatted="false">"La disposition automatique ajoute des colonnes lorsque la fenêtre s’agrandit. Elle s’applique à l’accueil, aux recherches, aux chaînes, aux vidéos enregistrées, à l’historique, aux playlists et à la file de lecture."</string>
     <string name="ui_video_layout_68da3c5de428" formatted="false">"Colonnes sur téléphone"</string>
-    <string name="ui_video_layout_6fddd6f49739" formatted="false">"Les lignes définissent une densité souhaitée. Les miniatures peuvent être recadrées pour préserver la lisibilité. Le nombre de colonnes diminue si la fenêtre est trop étroite."</string>
     <string name="ui_video_layout_85d87ec50194" formatted="false">"Espacement des cartes vidéo (dp)"</string>
     <string name="ui_video_layout_8aee4acb7bf3" formatted="false">"Colonnes sur grand écran"</string>
     <string name="ui_video_layout_a8d8f1c4f0e6" formatted="false">"Nombre de lignes visibles souhaité"</string>
@@ -867,4 +866,6 @@
     <string name="ui_grid_a1d52553ae" formatted="false">"Réessayer la disposition vidéo normale"</string>
     <string name="ui_grid_94331dffc1" formatted="false">"Vidéo YouTube"</string>
     <string name="ui_grid_1076016fcd" formatted="false">"La grille vidéo a échoué. Une liste simple est utilisée. Les détails sont enregistrés dans les diagnostics."</string>
+    <string name="ui_video_grid_current_columns">"Cette fenêtre utilise %1$s. Le nombre de colonnes manuel est exact ; Automatique suit la largeur de la fenêtre."</string>
+    <string name="ui_video_grid_row_count_help" formatted="false">"Les lignes définissent la hauteur souhaitée des cartes. Le défilement peut afficher des lignes partielles ; la lisibilité du texte reste prioritaire."</string>
 </resources>

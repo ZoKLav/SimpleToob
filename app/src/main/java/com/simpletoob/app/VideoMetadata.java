@@ -198,10 +198,12 @@ final class VideoLayoutPolicy {
         int width=Math.max(1,widthDp),gap=clamp(spacing,0,24),available=Math.max(1,width-24);boolean compact=COMPACT.equals(mode);
         if(SINGLE.equals(mode))return 1;
         int requested=clamp(width>=600?wide:phone,0,6),readable=compact?264:156;
+        if(requested>0)return requested;
         if(requested==0){if(width<600)return 1;int target=Math.max(compact?320:180,clamp(minimum,180,480));requested=Math.max(1,(available+gap)/(target+gap));}
         return clamp(requested,1,Math.max(1,Math.min(6,(available+gap)/(readable+gap))));
     }
-    static int rowHeight(int heightDp,int rows,int spacing){return rows<=0||heightDp<=0?0:Math.max(1,(heightDp-(clamp(rows,1,6)-1)*clamp(spacing,0,24))/clamp(rows,1,6));}
+    static int rowHeight(int heightDp,int rows,int spacing){return rowHeightPixels(heightDp,rows,clamp(spacing,0,24));}
+    static int rowHeightPixels(int height,int rows,int gap){if(rows<=0||height<=0)return 0;int count=clamp(rows,1,6),available=height-(count-1)*Math.max(0,gap);return Math.max(1,(available+count-1)/count);}
     static int thumbnailHeight(int widthDp,int rowHeightDp,int metadataDp){int natural=Math.max(1,widthDp)*9/16;return rowHeightDp<=0?natural:Math.min(natural,Math.max(72,rowHeightDp-Math.max(0,metadataDp)));}
     static String signature(Prefs p){return mode(p)+"|"+p.number("video_phone_columns",0)+"|"+p.number("video_wide_columns",0)+"|"+p.number("video_visible_rows",0)+"|"+p.number("video_card_width",260)+"|"+p.number("video_spacing",12)+"|"+p.number("video_title_lines",2);}
 }

@@ -790,7 +790,6 @@
     <string name="ui_video_layout_443be9da8322" formatted="false">"वीडियो सूची का लेआउट"</string>
     <string name="ui_video_layout_56d0c37e07d4" formatted="false">"विंडो बड़ी होने पर अपने आप कॉलम बढ़ते हैं। यह होम, खोज, चैनल, सहेजे गए वीडियो, इतिहास, प्लेलिस्ट और वीडियो कतार पर लागू होता है।"</string>
     <string name="ui_video_layout_68da3c5de428" formatted="false">"फ़ोन पर कॉलम"</string>
-    <string name="ui_video_layout_6fddd6f49739" formatted="false">"पंक्तियों की संख्या घनत्व का लक्ष्य है। पाठ पढ़ने योग्य रखने के लिए थंबनेल काटे जा सकते हैं। विंडो बहुत संकरी होने पर कॉलम कम होते हैं।"</string>
     <string name="ui_video_layout_85d87ec50194" formatted="false">"वीडियो कार्ड के बीच की दूरी (dp)"</string>
     <string name="ui_video_layout_8aee4acb7bf3" formatted="false">"बड़ी स्क्रीन पर कॉलम"</string>
     <string name="ui_video_layout_a8d8f1c4f0e6" formatted="false">"दिखाई देने वाली पसंदीदा पंक्तियाँ"</string>
@@ -867,4 +866,6 @@
     <string name="ui_grid_a1d52553ae" formatted="false">"सामान्य वीडियो लेआउट फिर आज़माएँ"</string>
     <string name="ui_grid_94331dffc1" formatted="false">"YouTube वीडियो"</string>
     <string name="ui_grid_1076016fcd" formatted="false">"वीडियो ग्रिड में त्रुटि हुई। साधारण सूची का उपयोग हो रहा है। विवरण डायग्नोस्टिक्स में सहेजे गए हैं।"</string>
+    <string name="ui_video_grid_current_columns">"यह विंडो %1$s का उपयोग करती है। मैन्युअल कॉलम संख्या सटीक है; अपने आप मोड विंडो की चौड़ाई के अनुसार चलता है।"</string>
+    <string name="ui_video_grid_row_count_help" formatted="false">"पंक्तियाँ कार्ड की लक्षित ऊँचाई तय करती हैं। स्क्रॉल करने पर अधूरी पंक्तियाँ दिख सकती हैं; पाठ पढ़ने योग्य रखना प्राथमिकता है।"</string>
 </resources>

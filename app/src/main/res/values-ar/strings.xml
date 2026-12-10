@@ -790,7 +790,6 @@
     <string name="ui_video_layout_443be9da8322" formatted="false">"تخطيط قوائم الفيديو"</string>
     <string name="ui_video_layout_56d0c37e07d4" formatted="false">"يضيف التخطيط التلقائي أعمدة عند اتساع النافذة. ينطبق على الرئيسية والبحث والقنوات والمحفوظات والسجل وقوائم التشغيل وطابور المشاهدة."</string>
     <string name="ui_video_layout_68da3c5de428" formatted="false">"الأعمدة على الهاتف"</string>
-    <string name="ui_video_layout_6fddd6f49739" formatted="false">"عدد الصفوف هدف للكثافة. قد تُقتص الصور المصغرة للحفاظ على وضوح النص. يقل عدد الأعمدة إذا كانت النافذة ضيقة جدًا."</string>
     <string name="ui_video_layout_85d87ec50194" formatted="false">"تباعد بطاقات الفيديو (dp)"</string>
     <string name="ui_video_layout_8aee4acb7bf3" formatted="false">"الأعمدة على الشاشات الكبيرة"</string>
     <string name="ui_video_layout_a8d8f1c4f0e6" formatted="false">"عدد الصفوف المرئية المفضل"</string>
@@ -867,4 +866,6 @@
     <string name="ui_grid_a1d52553ae" formatted="false">"إعادة محاولة تخطيط الفيديو العادي"</string>
     <string name="ui_grid_94331dffc1" formatted="false">"فيديو YouTube"</string>
     <string name="ui_grid_1076016fcd" formatted="false">"تعطلت شبكة الفيديو. تُستخدم قائمة بسيطة. حُفظت التفاصيل في التشخيصات."</string>
+    <string name="ui_video_grid_current_columns">"تستخدم هذه النافذة %1$s. عدد الأعمدة اليدوي دقيق؛ ويتبع الوضع التلقائي عرض النافذة."</string>
+    <string name="ui_video_grid_row_count_help" formatted="false">"تحدد الصفوف الارتفاع المستهدف للبطاقات. قد يُظهر التمرير صفوفًا جزئية؛ وتبقى أولوية وضوح النص."</string>
 </resources>

@@ -48,7 +48,7 @@ public final class PlayerActivity extends BaseActivity {
     private final List<String> queue=new ArrayList<>();
     private String localQueue="";
     private int queueIndex=-1,generation,commentGeneration;
-    private boolean foreground,saved,subscribed,played,seeking,captionEnabled,watchQueueMode,queueStartRequested;
+    private boolean foreground,saved,subscribed,played,seeking,captionEnabled,watchQueueMode,playlistPlayback,queueStartRequested;
     private String commentNext="";
     private boolean commentLoading;
     private long restoredPosition=-1,lastCheckpoint;
@@ -62,8 +62,22 @@ public final class PlayerActivity extends BaseActivity {
         if(rendererTest)getIntent().putExtra("video",new Video("test_clip__","Local renderer test","SimpleToob","","","Generated color bars and a 440 Hz tone. No network requests.","",2).json().toString());
         localQueue=Objects.toString(getIntent().getStringExtra("local_playlist"),"");
         watchQueueMode=!rendererTest&&localQueue.isEmpty()&&(getIntent().getBooleanExtra("watch_queue",false)||!getIntent().hasExtra("queue"));
-        queueStartRequested=state==null&&getIntent().getBooleanExtra("play_queue",false);
-        try{video=Video.fromJson(new JSONObject(state==null?getIntent().getStringExtra("video"):state.getString("video")));String raw=state==null?getIntent().getStringExtra("queue"):state.getString("queue");if(!watchQueueMode&&raw!=null){JSONArray a=new JSONArray(raw);for(int i=0;i<a.length();i++)if(VideoIds.valid(a.optString(i)))queue.add(a.optString(i));}queueIndex=queue.indexOf(video.id);if(state!=null)restoredPosition=state.getLong("position",0);}catch(Exception e){finish();return;}
+        playlistPlayback=getIntent().getBooleanExtra("play_playlist",false);
+        queueStartRequested=playlistPlayback||state==null&&getIntent().getBooleanExtra("play_queue",false);
+        try{
+            video=Video.fromJson(new JSONObject(state==null?getIntent().getStringExtra("video"):state.getString("video")));
+            String raw=state==null?getIntent().getStringExtra("queue"):state.getString("queue");
+            if(!watchQueueMode&&raw!=null){
+                JSONArray entries=new JSONArray(raw);
+                for(int i=0;i<entries.length();i++){
+                    String id=entries.optString(i);
+                    if(VideoIds.valid(id))queue.add(id);
+                }
+            }
+            int index=state==null?getIntent().getIntExtra("queue_index",-1):state.getInt("queue_index",-1);
+            queueIndex=index>=0&&index<queue.size()&&queue.get(index).equals(video.id)?index:queue.indexOf(video.id);
+            if(state!=null)restoredPosition=state.getLong("position",0);
+        }catch(Exception e){finish();return;}
         if(state!=null){downloadId=state.getString("downloadId","");downloadChoice=state.getString("downloadChoice","");downloadTrack=state.getString("downloadTrack","");downloadTitle=state.getString("downloadTitle","");}else if(getIntent().hasExtra("position"))restoredPosition=Math.max(0,getIntent().getLongExtra("position",0));
         root=ui.column();ui.root(root);
         frame=new FrameLayout(this);frame.setBackgroundColor(Color.BLACK);if((rendererTest?getIntent().getStringExtra("test_surface")==null?app.prefs.text("surface","SurfaceView"):getIntent().getStringExtra("test_surface"):app.prefs.text("surface","SurfaceView")).equals("TextureView")){texture=new TextureView(this);frame.addView(texture,new FrameLayout.LayoutParams(-1,-1));}else{surface=new SurfaceView(this);surface.setTag("native_video_surface");frame.addView(surface,new FrameLayout.LayoutParams(-1,-1,Gravity.CENTER));}
@@ -131,11 +145,33 @@ public final class PlayerActivity extends BaseActivity {
         player.addAnalyticsListener(analyticsListener);
         playbackListener=new Player.Listener(){
             @Override public void onEvents(Player p,Player.Events events){if(!currentPlayer(attempt,playback))return;app.videoActive=p.getPlayWhenReady()&&(p.getPlaybackState()==Player.STATE_READY||p.getPlaybackState()==Player.STATE_BUFFERING);}
-            @Override public void onPlaybackStateChanged(int state){if(attempt!=playerGeneration)return;if(state==Player.STATE_BUFFERING)message(tr(R.string.ui_buffering_014b2d));if(state==Player.STATE_READY){transportCenter.setVisibility(View.VISIBLE);play.setEnabled(true);status.setText("");status.setVisibility(View.GONE);Diagnostics.record("ready");}if(state==Player.STATE_ENDED){checkpoint(0);showControls();if(foreground&&app.prefs.flag("loop_video",false)){player.seekTo(0);player.play();}else if(foreground&&app.prefs.flag(watchQueueMode?"watch_queue_autoplay":"queue_autoplay",watchQueueMode))move(1);}}
+            @Override public void onPlaybackStateChanged(int state){
+                if(attempt!=playerGeneration)return;
+                if(state==Player.STATE_BUFFERING)message(tr(R.string.ui_buffering_014b2d));
+                if(state==Player.STATE_READY){
+                    transportCenter.setVisibility(View.VISIBLE);
+                    play.setEnabled(true);
+                    status.setText("");
+                    status.setVisibility(View.GONE);
+                    Diagnostics.record("ready");
+                }
+                if(state!=Player.STATE_ENDED)return;
+                checkpoint(0);
+                showControls();
+                if(!foreground)return;
+                if(playlistPlayback){
+                    move(1);
+                }else if(app.prefs.flag("loop_video",false)){
+                    player.seekTo(0);
+                    player.play();
+                }else if(app.prefs.flag(watchQueueMode?"watch_queue_autoplay":"queue_autoplay",watchQueueMode)){
+                    move(1);
+                }
+            }
             @Override public void onIsPlayingChanged(boolean active){if(attempt!=playerGeneration)return;app.videoActive=active;if(active){played=true;if(watchQueueMode&&video!=null)app.watchQueues.profile(profile).select(video.id);if(video!=null&&!video.id.equals(markedViewed)){markedViewed=video.id;app.updates.markViewed(viewedProfile,video.id);}if(app.prefs.flag("keep_awake",true))getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);}else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);}
             @Override public void onRenderedFirstFrame(){if(attempt!=playerGeneration)return;renderedFrame=true;overlay.setVisibility(View.GONE);showControls();Diagnostics.record("first video frame rendered");}
             @Override public void onPlayerError(PlaybackException error){if(attempt!=playerGeneration)return;Diagnostics.record("error "+error.getErrorCodeName());renderedFrame=false;message(tr(R.string.ui_playback_failed_1_s_tap_player_options_to_retry_a0f7a9, error.getErrorCodeName()));play.setEnabled(false);showControls();
-                if(app.prefs.flag("format_fallback",true)&&fallbackCount<2&&media!=null){for(YoutubeRepository.Choice other:media.choices)if(!attempted.contains(other.videoUrl)){fallbackCount++;long position=player==null?0:player.getCurrentPosition();handler.post(()->{if(attempt==playerGeneration)startMedia(other,position,foreground&&app.prefs.flag("autoplay_video",true));});break;}}
+                if(app.prefs.flag("format_fallback",true)&&fallbackCount<2&&media!=null){for(YoutubeRepository.Choice other:media.choices)if(!attempted.contains(other.videoUrl)){fallbackCount++;long position=player==null?0:player.getCurrentPosition();boolean retryPlaying=playlistPlayback?playback.getPlayWhenReady():app.prefs.flag("autoplay_video",true);handler.post(()->{if(attempt==playerGeneration)startMedia(other,position,foreground&&retryPlaying);});break;}}
             }
             @Override public void onVideoSizeChanged(VideoSize size){if(!currentPlayer(attempt,playback))return;videoSize=size;transform();}
             @Override public void onCues(CueGroup group){if(!currentPlayer(attempt,playback))return;StringBuilder b=new StringBuilder();if(captionEnabled)for(Cue c:group.cues)if(c.text!=null){if(b.length()>0)b.append('\n');b.append(c.text);}caption.setText(b.toString());}
@@ -173,7 +209,7 @@ public final class PlayerActivity extends BaseActivity {
     private void chooseQuality(){if(media==null||media.choices.isEmpty())return;String[] names=media.choices.stream().map(c->c.label).toArray(String[]::new);ui.dialog().setTitle(tr(R.string.ui_video_quality_baf4d0)).setItems(names,(d,i)->{long at=player==null?0:player.getCurrentPosition();boolean running=player!=null&&player.getPlayWhenReady();checkpoint(at);startMedia(media.choices.get(i),at,running);}).show();}
     private void move(int delta){
         Video target;if(watchQueueMode){target=app.watchQueues.profile(profile).next(video.id,delta);if(target==null)return;}else{int index=queueIndex+delta;if(index<0||index>=queue.size())return;queueIndex=index;target=Video.link(queue.get(index));}
-        checkpoint(player==null?0:player.getCurrentPosition());release();played=false;video=target;restoredPosition=-1;queueStartRequested=watchQueueMode;title.setText(video.title);meta.setText(video.channel);updateVideoStats();app.avatars.bind(video.channelId,video.channelAvatar,channelAvatar,ui.muted,true);
+        checkpoint(player==null?0:player.getCurrentPosition());release();played=false;video=target;restoredPosition=-1;queueStartRequested=watchQueueMode||playlistPlayback;title.setText(video.title);meta.setText(video.channel);updateVideoStats();app.avatars.bind(video.channelId,video.channelAvatar,channelAvatar,ui.muted,true);
         commentRows.clear();commentAdapter.notifyDataSetChanged();commentsStatus.setText("");commentPreview.setText(tr(R.string.ui_read_comments_or_add_your_own_af7033));commentMore.setVisibility(View.GONE);commentGeneration++;commentLoading=false;commentNext="";if(commentRequest!=null)commentRequest.cancel(true);refreshButtons();load(true);requestRatings(-1);if(app.prefs.flag("comments_auto",true))handler.post(()->loadComments("",false));
     }
     private void loadComments(String page,boolean append){
@@ -215,7 +251,7 @@ public final class PlayerActivity extends BaseActivity {
     }
     @Override protected void onResume(){super.onResume();if(!profile.equals(app.sessions.profile())){finish();return;}foreground=true;refreshButtons();handler.removeCallbacks(tick);handler.post(tick);}
     @Override protected void onPause(){foreground=false;handler.removeCallbacks(tick);if(player!=null){checkpoint(player.getCurrentPosition());player.pause();}super.onPause();}
-    @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);b.putString("video",video.json().toString());b.putString("downloadId",downloadId);b.putString("downloadChoice",downloadChoice);b.putString("downloadTrack",downloadTrack);b.putString("downloadTitle",downloadTitle);b.putLong("position",player==null?0:player.getCurrentPosition());if(!watchQueueMode&&localQueue.isEmpty()){JSONArray q=new JSONArray();for(String id:queue)q.put(id);b.putString("queue",q.toString());}}
+    @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);b.putString("video",video.json().toString());b.putString("downloadId",downloadId);b.putString("downloadChoice",downloadChoice);b.putString("downloadTrack",downloadTrack);b.putString("downloadTitle",downloadTitle);b.putLong("position",player==null?0:player.getCurrentPosition());if(!watchQueueMode&&localQueue.isEmpty()){JSONArray q=new JSONArray();for(String id:queue)q.put(id);b.putString("queue",q.toString());b.putInt("queue_index",queueIndex);}}
     @Override protected void onDestroy(){generation++;commentGeneration++;if(commentsDialog!=null)commentsDialog.dismiss();handler.removeCallbacksAndMessages(null);if(sponsorRequest!=null)sponsorRequest.close();if(sponsorWork!=null)sponsorWork.cancel(true);if(extraction!=null)extraction.cancel(true);if(commentRequest!=null)commentRequest.cancel(true);release();super.onDestroy();}
     @Override public void onBackPressed(){if(fullscreen!=null)toggleFullscreen();else super.onBackPressed();}
     private void share(){Intent i=new Intent(Intent.ACTION_SEND);i.setType("text/plain");i.putExtra(Intent.EXTRA_TEXT,"https://www.youtube.com/watch?v="+video.id);startActivity(Intent.createChooser(i,"Share video"));}

@@ -138,7 +138,7 @@ final class Ui {
 /** Reflows existing rows from the measured viewport; resizing never reloads the feed. */
 final class VideoGrid extends GridView {
     private final BaseActivity activity;private final float density;private String plan="";private boolean queued,applyingAnchor,simple;private int pendingPosition=-1,pendingOffset,serial,appliedSerial;
-    int columns=1,rowHeightDp,widthDp;
+    int columns=1,rowHeightDp,rowHeightPx,widthDp;
     private final Runnable layoutTask=()->{queued=false;reflow();};
     VideoGrid(BaseActivity activity){
         super(activity);this.activity=activity;density=activity.getResources().getDisplayMetrics().density;simple=Diagnostics.gridRecovery(activity);
@@ -164,19 +164,19 @@ final class VideoGrid extends GridView {
     boolean simpleRows(){return simple;}
     void recover(RuntimeException failure,String stage){
         if(simple)throw failure;simple=true;Diagnostics.gridFailure(activity,failure,stage);serial++;plan="";
-        post(()->{if(!isAttachedToWindow())return;android.widget.ListAdapter rows=getAdapter();setNumColumns(1);columns=1;rowHeightDp=0;if(rows!=null)setAdapter(rows);schedule();activity.toast("Video grid failed. Using a basic list. Details are saved in diagnostics.");});
+        post(()->{if(!isAttachedToWindow())return;android.widget.ListAdapter rows=getAdapter();setNumColumns(1);columns=1;rowHeightDp=0;rowHeightPx=0;if(rows!=null)setAdapter(rows);schedule();activity.toast("Video grid failed. Using a basic list. Details are saved in diagnostics.");});
     }
     void reflow(){try{updateLayout();}catch(RuntimeException failure){recover(failure,"resize");}}
     private void updateLayout(){
         if(getWidth()<=0)return;Prefs prefs=activity.app.prefs;String mode=VideoLayoutPolicy.mode(prefs);int spacing=VideoLayoutPolicy.clamp(prefs.number("video_spacing",12),0,24);
         simple=Diagnostics.gridRecovery(activity);
         widthDp=Math.max(1,Math.round(getWidth()/density));int wanted=VideoLayoutPolicy.columns(widthDp,mode,prefs.number("video_phone_columns",0),prefs.number("video_wide_columns",0),prefs.number("video_card_width",260),spacing);
-        int height=Math.max(1,Math.round((getHeight()-getPaddingTop()-getPaddingBottom())/density));int rows=VideoLayoutPolicy.rowHeight(height,prefs.number("video_visible_rows",0),spacing);
+        int height=Math.max(1,getHeight()-getPaddingTop()-getPaddingBottom());int rows=VideoLayoutPolicy.rowHeightPixels(height,prefs.number("video_visible_rows",0),activity.ui.dp(spacing));
         if(simple){wanted=1;rows=0;}
         String next=widthDp+"|"+wanted+"|"+rows+"|"+simple+"|"+VideoLayoutPolicy.signature(prefs);boolean changed=!next.equals(plan);
         if(!changed&&pendingPosition<0)return;
         int position=Math.max(0,pendingPosition>=0?pendingPosition:getFirstVisiblePosition()),offset=pendingPosition>=0?pendingOffset:getChildAt(0)==null?0:getChildAt(0).getTop()-getPaddingTop();
-        columns=wanted;rowHeightDp=rows;plan=next;int request=++serial;
+        columns=wanted;rowHeightPx=rows;rowHeightDp=Math.round(rows/density);plan=next;int request=++serial;
         if(changed){setNumColumns(wanted);setHorizontalSpacing(activity.ui.dp(spacing));setVerticalSpacing(activity.ui.dp(spacing));if(getAdapter() instanceof BaseAdapter)((BaseAdapter)getAdapter()).notifyDataSetChanged();}
         if(getAdapter()==null||getAdapter().getCount()==0){pendingPosition=-1;return;}
         pendingPosition=position;pendingOffset=offset;
@@ -205,7 +205,7 @@ class VideoCards extends BaseAdapter {
     }
     private View bind(int position,View recycled,VideoGrid grid){
         boolean compact=getItemViewType(position)==1;Holder h=recycled==null||!(recycled.getTag() instanceof Holder)?null:(Holder)recycled.getTag();if(h==null||h.compact!=compact)h=create(compact,grid);
-        int width=grid.cardWidthDp();h.outer.setMinimumHeight(ui.dp(grid.rowHeightDp));int titleLines=VideoLayoutPolicy.clamp(prefs.number("video_title_lines",2),1,4);h.title.setMaxLines(titleLines);h.title.setMinLines(titleLines);
+        int width=grid.cardWidthDp();h.outer.setMinimumHeight(grid.rowHeightPx);int titleLines=VideoLayoutPolicy.clamp(prefs.number("video_title_lines",2),1,4);h.title.setMaxLines(titleLines);h.title.setMinLines(titleLines);
         if(compact){int imageWidth=VideoLayoutPolicy.clamp(Math.round(width*.28f),72,128);h.art.getLayoutParams().width=ui.dp(imageWidth);}
         h.art.metadataDp=Math.round(titleLines*(15*ui.fontScale+3)+24+(prefs.flag("card_channel",true)?20:0)+(prefs.flag("card_views",true)||prefs.flag("card_date",true)?34:0));
         h.avatar.setVisibility(!compact||width>=420?View.VISIBLE:View.GONE);

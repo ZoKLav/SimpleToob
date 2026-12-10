@@ -790,7 +790,6 @@
     <string name="ui_video_layout_443be9da8322" formatted="false">"Video list layout"</string>
     <string name="ui_video_layout_56d0c37e07d4" formatted="false">"Automatic layout adds columns as the window grows. Applies to Home, search, channels, Saved, history, playlists and the watch queue."</string>
     <string name="ui_video_layout_68da3c5de428" formatted="false">"Phone columns"</string>
-    <string name="ui_video_layout_6fddd6f49739" formatted="false">"Rows are a density target. Thumbnails may be cropped; readable text takes priority. Columns scale down if the window is too narrow."</string>
     <string name="ui_video_layout_85d87ec50194" formatted="false">"Video card spacing (dp)"</string>
     <string name="ui_video_layout_8aee4acb7bf3" formatted="false">"Large-screen columns"</string>
     <string name="ui_video_layout_a8d8f1c4f0e6" formatted="false">"Preferred visible rows"</string>
@@ -867,4 +866,6 @@
     <string name="ui_grid_a1d52553ae" formatted="false">"Retry normal video layout"</string>
     <string name="ui_grid_94331dffc1" formatted="false">"YouTube video"</string>
     <string name="ui_grid_1076016fcd" formatted="false">"Video grid failed. Using a basic list. Details are saved in diagnostics."</string>
+    <string name="ui_video_grid_current_columns">"This window uses %1$s. Manual column counts are exact; Automatic follows the window width."</string>
+    <string name="ui_video_grid_row_count_help" formatted="false">"Rows set the target card height. Scrolling can show partial rows; readable text takes priority."</string>
 </resources>

@@ -790,7 +790,6 @@
     <string name="ui_video_layout_443be9da8322" formatted="false">"Diseño de las listas de vídeos"</string>
     <string name="ui_video_layout_56d0c37e07d4" formatted="false">"El diseño automático añade columnas al ampliar la ventana. Se aplica a Inicio, búsquedas, canales, guardados, historial, listas y cola de reproducción."</string>
     <string name="ui_video_layout_68da3c5de428" formatted="false">"Columnas en el teléfono"</string>
-    <string name="ui_video_layout_6fddd6f49739" formatted="false">"Las filas indican la densidad deseada. Las miniaturas pueden recortarse para mantener el texto legible. Se reducen las columnas si la ventana es demasiado estrecha."</string>
     <string name="ui_video_layout_85d87ec50194" formatted="false">"Espacio entre tarjetas de vídeo (dp)"</string>
     <string name="ui_video_layout_8aee4acb7bf3" formatted="false">"Columnas en pantallas grandes"</string>
     <string name="ui_video_layout_a8d8f1c4f0e6" formatted="false">"Filas visibles preferidas"</string>
@@ -867,4 +866,6 @@
     <string name="ui_grid_a1d52553ae" formatted="false">"Reintentar el diseño de vídeos normal"</string>
     <string name="ui_grid_94331dffc1" formatted="false">"Vídeo de YouTube"</string>
     <string name="ui_grid_1076016fcd" formatted="false">"La cuadrícula de vídeos falló. Se usa una lista básica. Los detalles se guardan en los diagnósticos."</string>
+    <string name="ui_video_grid_current_columns">"Esta ventana usa %1$s. Los números de columnas manuales son exactos; Automático se adapta al ancho de la ventana."</string>
+    <string name="ui_video_grid_row_count_help" formatted="false">"Las filas determinan la altura deseada de las tarjetas. Al desplazarte pueden verse filas parciales; se prioriza que el texto sea legible."</string>
 </resources>
