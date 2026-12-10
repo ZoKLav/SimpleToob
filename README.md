@@ -1,6 +1,6 @@
 # SimpleToob
 
-## Version 0.15.3
+## Version 0.15.4
 
 I built SimpleToob for people who want to watch YouTube without surrendering the interface to a marketing department. It has native video playback, local subscriptions and playlists, downloads, comments, background audio, optional account integration, and enough customization to keep somebody else's design committee out of your way.
 
@@ -13,7 +13,7 @@ The official YouTube app is not required, and there is no personal API key or Go
 | Requirement | Version |
 | --- | --- |
 | Minimum Android version | Android 8.0 Oreo, API 26 |
-| Current version | 0.15.3 |
+| Current version | 0.15.4 |
 
 SponsorBlock, upload notifications, and account notifications start disabled. Uploading videos is deliberately left out; I built this client for watching and listening.
 
@@ -246,6 +246,10 @@ I keep the release history below. The feature descriptions above describe the cu
 
 <details>
 <summary>Full release history</summary>
+
+## 0.15.4 - Fix missing Play All button from playlists
+
+- Added Play All button to playlists
 
 ## 0.15.3 - Fix Home grid crashes in touch mode
 
